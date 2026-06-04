@@ -1,7 +1,7 @@
 import { err, ok, type Result } from '@hukukos/core';
 import type { AuthorityType, JurisdictionCode, LegalDomain, LegalWorkflowType } from '@hukukos/legal-dsl';
 import type { Template } from './types.js';
-import { TemplateRegistry } from './registry.js';
+import type { TemplateRegistry } from './registry.js';
 
 export interface SelectionCriteria {
   jurisdiction: JurisdictionCode;
