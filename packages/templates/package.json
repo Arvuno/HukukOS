@@ -1,8 +1,8 @@
 {
   "name": "@hukukos/templates",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Legal document templates with placeholders and source pinning",
+  "description": "Versioned, jurisdiction-aware legal petition templates for HukukOS",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -10,26 +10,24 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    },
-    "./built-in": {
-      "types": "./dist/built-in.d.ts",
-      "import": "./dist/built-in.js"
     }
   },
-  "files": ["dist", "src"],
+  "files": ["dist", "src", "README.md"],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && pnpm run postbuild",
+    "postbuild": "node -e \"import('node:fs').then(fs => { fs.cpSync('src/registry', 'dist/registry', { recursive: true }); })\"",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run",
     "clean": "rimraf .turbo dist coverage"
   },
   "dependencies": {
+    "@hukukos/core": "workspace:*",
+    "@hukukos/legal-dsl": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "@hukukos/config": "workspace:*",
-    "@hukukos/core": "workspace:*",
     "rimraf": "^6.0.1",
     "typescript": "^5.7.3",
     "vitest": "^2.1.8"

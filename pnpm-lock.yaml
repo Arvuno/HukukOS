@@ -528,6 +528,12 @@ importers:
 
   packages/templates:
     dependencies:
+      '@hukukos/core':
+        specifier: workspace:*
+        version: link:../core
+      '@hukukos/legal-dsl':
+        specifier: workspace:*
+        version: link:../legal-dsl
       zod:
         specifier: ^3.24.1
         version: 3.25.76
@@ -535,9 +541,6 @@ importers:
       '@hukukos/config':
         specifier: workspace:*
         version: link:../config
-      '@hukukos/core':
-        specifier: workspace:*
-        version: link:../core
       rimraf:
         specifier: ^6.0.1
         version: 6.1.3
