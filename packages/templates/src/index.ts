@@ -1,3 +1,2 @@
-export * from './template.js';
-export * from './built-in.js';
-export * from './render.js';
+// Public surface is being rebuilt — see docs/superpowers/specs/2026-06-04-petition-template-system-design.md
+export const PLACEHOLDER = true;
