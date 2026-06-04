@@ -11,7 +11,7 @@ const baseSection = {
   citation_required: false,
   generator_instruction: 'g',
   validation_rules: [],
-} as const;
+};
 
 function buildTemplate(overrides: Partial<Template> = {}): Template {
   return TemplateSchema.parse({
