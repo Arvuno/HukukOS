@@ -1,0 +1,35 @@
+{
+  "name": "@hukukos/document-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Document generation for HukukOS — DOCX output with source-grounded citations",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "clean": "rimraf .turbo dist coverage"
+  },
+  "dependencies": {
+    "@hukukos/core": "workspace:*",
+    "@hukukos/legal-dsl": "workspace:*",
+    "@hukukos/templates": "workspace:*",
+    "docx": "^9.1.0"
+  },
+  "devDependencies": {
+    "@hukukos/config": "workspace:*",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

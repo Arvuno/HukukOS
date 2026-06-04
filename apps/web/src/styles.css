@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --hukukos-bg: 250 250 249;
+    --hukukos-fg: 23 23 23;
+    --hukukos-accent: 30 58 95;
+  }
+
+  html.dark {
+    --hukukos-bg: 17 19 28;
+    --hukukos-fg: 232 232 240;
+  }
+
+  body {
+    background-color: rgb(var(--hukukos-bg));
+    color: rgb(var(--hukukos-fg));
+    font-family: 'Source Serif 4', 'Georgia', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}

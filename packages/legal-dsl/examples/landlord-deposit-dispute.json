@@ -1,0 +1,266 @@
+{
+  "id": "mtr_lld0001",
+  "schemaVersion": "1.0",
+  "jurisdiction": "TR",
+  "createdAt": "2026-05-02T08:00:00.000Z",
+  "updatedAt": "2026-05-02T09:15:00.000Z",
+  "title": "Depozito iadesi anlaşmazlığı — eski ev sahibi",
+  "primaryDomain": "landlord_tenant",
+  "secondaryDomains": [],
+  "workflow": {
+    "type": "rental_dispute_notice",
+    "state": "drafting",
+    "history": [
+      { "from": "draft_intake", "to": "classified", "at": "2026-05-02T08:20:00.000Z", "actor": { "kind": "agent" } },
+      { "from": "classified", "to": "drafting", "at": "2026-05-02T09:00:00.000Z", "actor": { "kind": "agent" } }
+    ]
+  },
+  "intake": {
+    "rawInput": "Ankara Çankaya'daki kiralık daireden 1 Mart 2026'da çıktım. 60.000 TL depozito vermiştim. Ev sahibi 30 gündür depozitomu iade etmiyor, telefonlara çıkmıyor. Daireyi temiz teslim ettim, tutanak da var. Param geri istiyorum.",
+    "normalizedSummary": "Kiracı, kira sözleşmesi sona erdikten sonra depozitosunu iade alamadığını bildiriyor.",
+    "language": "tr",
+    "channel": "web",
+    "submitterKind": "citizen",
+    "desiredOutcome": "60.000 TL depozitonun yasal faiziyle iadesi.",
+    "workingTitle": "Depozito iadesi",
+    "submittedAt": "2026-05-02T08:00:00.000Z",
+    "containsPII": true,
+    "metadata": {}
+  },
+  "parties": [
+    {
+      "id": "pty_lld0001",
+      "role": "claimant",
+      "kind": "natural_person",
+      "displayName": "B.K.",
+      "isSelf": true,
+      "jurisdiction": "TR",
+      "identifiers": [],
+      "metadata": {}
+    },
+    {
+      "id": "pty_lld0002",
+      "role": "respondent",
+      "kind": "natural_person",
+      "displayName": "M.Ö. (Ev Sahibi)",
+      "isSelf": false,
+      "jurisdiction": "TR",
+      "identifiers": [],
+      "metadata": {}
+    }
+  ],
+  "facts": [
+    {
+      "id": "fct_lld0001",
+      "kind": "transaction",
+      "summary": "Kiracı 60.000 TL depozito ödedi.",
+      "narrative": "1 Mart 2025'de kira sözleşmesi imzalandı ve 60.000 TL depozito banka havalesiyle ev sahibine ödendi.",
+      "occurredAt": "2025-03-01T00:00:00.000Z",
+      "involvedPartyIds": ["pty_lld0001", "pty_lld0002"],
+      "supportingEvidenceIds": ["evd_lld0001", "evd_lld0002"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_lld0002",
+      "kind": "event",
+      "summary": "Daire temiz teslim edildi, çıkış tutanağı imzalandı.",
+      "narrative": "1 Mart 2026'da daire eksiksiz ve temiz şekilde teslim edildi. Karşılıklı imzalı çıkış tutanağı düzenlendi.",
+      "occurredAt": "2026-03-01T10:00:00.000Z",
+      "involvedPartyIds": ["pty_lld0001", "pty_lld0002"],
+      "supportingEvidenceIds": ["evd_lld0003"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_lld0003",
+      "kind": "communication",
+      "summary": "30 günden uzun süredir iade yok, ev sahibine ulaşılamıyor.",
+      "narrative": "Çıkıştan bu yana en az 8 kez ev sahibi aranmış, mesajlar yanıtsız kalmıştır. Son mesaj 25 Nisan 2026 tarihlidir.",
+      "occurredAtDescription": "1 Mart - 2 Mayıs 2026 arası",
+      "involvedPartyIds": ["pty_lld0001", "pty_lld0002"],
+      "supportingEvidenceIds": ["evd_lld0004"],
+      "asserted": true,
+      "metadata": {}
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evd_lld0001",
+      "type": "contract",
+      "label": "Kira sözleşmesi 2025-03-01",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "rent/contract-2025-03-01.pdf", "contentType": "application/pdf" },
+      "supportsFactIds": ["fct_lld0001"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["sözleşme"],
+      "metadata": {}
+    },
+    {
+      "id": "evd_lld0002",
+      "type": "bank_record",
+      "label": "Depozito EFT dekontu 60.000 TL",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "rent/eft-2025-03-01.pdf", "contentType": "application/pdf" },
+      "supportsFactIds": ["fct_lld0001"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["dekont"],
+      "metadata": {}
+    },
+    {
+      "id": "evd_lld0003",
+      "type": "official_response",
+      "label": "Çıkış tutanağı 2026-03-01",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "rent/checkout-2026-03-01.pdf", "contentType": "application/pdf" },
+      "supportsFactIds": ["fct_lld0002"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["tutanak"],
+      "metadata": {}
+    },
+    {
+      "id": "evd_lld0004",
+      "type": "sms",
+      "label": "İletişim denemeleri ekran görüntüleri",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "rent/contact-attempts.zip", "contentType": "application/zip" },
+      "supportsFactIds": ["fct_lld0003"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["iletişim"],
+      "metadata": {}
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_lld0001",
+      "kind": "restitution",
+      "title": "60.000 TL depozitonun iadesi",
+      "description": "TBK uyarınca depozito tutarının yasal faiziyle birlikte iadesi.",
+      "amount": { "amount": "60000.00", "currency": "TRY" },
+      "supportingFactIds": ["fct_lld0001", "fct_lld0002", "fct_lld0003"],
+      "supportingLegalSourceIds": ["src_lld0001"],
+      "ordinal": 0,
+      "metadata": {}
+    }
+  ],
+  "issues": [
+    {
+      "id": "iss_lld0001",
+      "domain": "landlord_tenant",
+      "code": "deposit_withholding",
+      "title": "Haksız depozito alıkonulması",
+      "description": "TBK m. 342 gereği güvence bedelinin sözleşmenin sona ermesinden sonra makul süre içinde iadesi gereklidir.",
+      "triggeringFactIds": ["fct_lld0002", "fct_lld0003"],
+      "agentConfidence": 0.9,
+      "reviewed": false,
+      "metadata": {}
+    }
+  ],
+  "routing": [
+    {
+      "id": "rtg_lld0001",
+      "authority": "OPPOSING_PARTY_DIRECT",
+      "jurisdiction": "TR",
+      "channel": "notary",
+      "rationale": "İlk adım: noter aracılığıyla ihtarname.",
+      "confidence": 0.92,
+      "isPrimary": true,
+      "notes": "İhtar sonrası 7 günde ödeme yapılmazsa icra takibi açılır."
+    },
+    {
+      "id": "rtg_lld0002",
+      "authority": "CIVIL_COURT",
+      "jurisdiction": "TR",
+      "channel": "uyap",
+      "rationale": "Sulh Hukuk Mahkemesinde alacak davası.",
+      "confidence": 0.75,
+      "isPrimary": false
+    }
+  ],
+  "legalSources": [
+    {
+      "id": "src_lld0001",
+      "ref": { "statute": { "source": "mevzuat", "number": "6098", "kind": "kanun" }, "article": "342" },
+      "label": "TBK m. 342",
+      "passageQuote": "Konut ve çatılı işyeri kiralarında sözleşmeyle kiracıya güvence verme borcu getirilmişse, bu güvence... sözleşme sona erdikten sonra kiracıya iade edilir.",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf",
+      "usage": "primary_basis"
+    }
+  ],
+  "precedents": [],
+  "petitionSections": [
+    {
+      "id": "sec_lld0001",
+      "type": "addressing_authority",
+      "title": "MUHATAP",
+      "body": "SAYIN M.Ö.'YE (Eski Ev Sahibi)",
+      "ordinal": 0,
+      "metadata": {}
+    },
+    {
+      "id": "sec_lld0002",
+      "type": "facts",
+      "title": "OLAYLAR",
+      "body": "1) 1 Mart 2025'te kira sözleşmesi imzalanmış ve 60.000 TL depozito ödenmiştir. 2) 1 Mart 2026'da daire temiz ve eksiksiz teslim edilmiştir. 3) İade için yapılan iletişim denemelerine yanıt verilmemiştir.",
+      "ordinal": 1,
+      "refersToFactIds": ["fct_lld0001", "fct_lld0002", "fct_lld0003"],
+      "refersToEvidenceIds": ["evd_lld0001", "evd_lld0002", "evd_lld0003", "evd_lld0004"],
+      "metadata": {}
+    },
+    {
+      "id": "sec_lld0003",
+      "type": "legal_basis",
+      "title": "HUKUKİ DAYANAK",
+      "body": "TBK m. 342 — Güvence bedelinin sözleşme sona erdikten sonra iadesi yasal bir yükümlülüktür.",
+      "ordinal": 2,
+      "refersToLegalSourceIds": ["src_lld0001"],
+      "metadata": {}
+    },
+    {
+      "id": "sec_lld0004",
+      "type": "request",
+      "title": "TALEP",
+      "body": "Bu ihtarın tarafınıza tebliğinden itibaren 7 gün içinde 60.000 TL depozito bedelinin yasal faiziyle birlikte iadesini talep ederim. Aksi takdirde icra takibi ve dava yoluna başvurulacaktır.",
+      "ordinal": 3,
+      "refersToClaimIds": ["clm_lld0001"],
+      "metadata": {}
+    }
+  ],
+  "riskFlags": [
+    {
+      "id": "rsk_lld0001",
+      "level": "low",
+      "category": "deadline_imminent",
+      "title": "Zamanaşımı süresi 10 yıl",
+      "description": "Alacak için TBK genel zamanaşımı süresi 10 yıldır; acil bir risk yok ama erken başvuru tavsiye edilir.",
+      "acknowledged": false,
+      "metadata": {}
+    }
+  ],
+  "missingQuestions": [
+    {
+      "id": "qst_lld0001",
+      "kind": "yes_no",
+      "prompt": "Ev sahibinin adresini biliyor musunuz? Noter ihtarı için gereklidir.",
+      "required": true,
+      "materialiseAs": "party",
+      "resolved": false,
+      "metadata": {}
+    }
+  ],
+  "outputs": [
+    {
+      "id": "out_lld0001",
+      "workflowType": "cease_and_desist_notice",
+      "format": "docx",
+      "language": "tr",
+      "title": "Depozito İade İhtarnamesi",
+      "status": "pending",
+      "isDraft": true,
+      "composedFromSectionIds": ["sec_lld0001", "sec_lld0002", "sec_lld0003", "sec_lld0004"],
+      "metadata": {}
+    }
+  ],
+  "tags": ["kira", "depozito", "ihtar"],
+  "metadata": { "exampleId": "landlord-deposit-dispute" }
+}

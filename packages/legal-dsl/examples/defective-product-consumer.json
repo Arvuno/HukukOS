@@ -1,0 +1,108 @@
+{
+  "id": "mtr_dpc0001",
+  "schemaVersion": "1.0",
+  "jurisdiction": "TR",
+  "createdAt": "2026-05-15T11:00:00.000Z",
+  "updatedAt": "2026-05-15T11:30:00.000Z",
+  "title": "Garanti süresi içinde arızalanan akıllı telefon — iade talebi",
+  "primaryDomain": "consumer_law",
+  "secondaryDomains": [],
+  "workflow": {
+    "type": "consumer_arbitration_application",
+    "state": "drafting",
+    "history": [
+      { "from": "draft_intake", "to": "classified", "at": "2026-05-15T11:10:00.000Z", "actor": { "kind": "agent" } },
+      { "from": "classified", "to": "drafting", "at": "2026-05-15T11:25:00.000Z", "actor": { "kind": "agent" } }
+    ]
+  },
+  "intake": {
+    "rawInput": "2 ay önce mağazadan 35.000 TL'ye akıllı telefon aldım. 1 ay sonra ekran kendiliğinden bozuldu, dokunmatik çalışmıyor. Servise götürdüm, 'kullanıcı hatası' dediler ve onarmayı reddettiler. Düşürme veya darbe yok. İade veya yenisiyle değişim istiyorum.",
+    "normalizedSummary": "Tüketici, garanti süresi içinde arızalanan telefon için ayıplı mal hükümlerine dayanarak iade/değişim talep ediyor.",
+    "language": "tr",
+    "channel": "web",
+    "submitterKind": "citizen",
+    "desiredOutcome": "Ücretsiz onarım veya bedel iadesi.",
+    "workingTitle": "Ayıplı telefon — iade",
+    "submittedAt": "2026-05-15T11:00:00.000Z",
+    "containsPII": true,
+    "metadata": {}
+  },
+  "parties": [
+    { "id": "pty_dpc0001", "role": "claimant", "kind": "natural_person", "displayName": "C.D.", "isSelf": true, "jurisdiction": "TR", "identifiers": [], "metadata": {} },
+    { "id": "pty_dpc0002", "role": "respondent", "kind": "legal_entity", "displayName": "Y Elektronik Tic. A.Ş.", "isSelf": false, "jurisdiction": "TR", "identifiers": [], "metadata": {} }
+  ],
+  "facts": [
+    {
+      "id": "fct_dpc0001",
+      "kind": "transaction",
+      "summary": "35.000 TL ödenerek akıllı telefon satın alındı.",
+      "narrative": "15 Mart 2026'da Y Elektronik mağazasından 35.000 TL bedelle akıllı telefon satın alındı. Garanti belgesi düzenlendi.",
+      "occurredAt": "2026-03-15T15:30:00.000Z",
+      "involvedPartyIds": ["pty_dpc0001", "pty_dpc0002"],
+      "supportingEvidenceIds": ["evd_dpc0001", "evd_dpc0002"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_dpc0002",
+      "kind": "damage",
+      "summary": "1 ay sonra ekran kendiliğinden arızalandı.",
+      "narrative": "15 Nisan 2026'da telefon ekranı dokunmatik tepkisi vermeyi bıraktı. Cihaz hiç düşürülmedi, fiziksel darbe almadı.",
+      "occurredAt": "2026-04-15T20:00:00.000Z",
+      "involvedPartyIds": ["pty_dpc0001"],
+      "supportingEvidenceIds": ["evd_dpc0003"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_dpc0003",
+      "kind": "document_received",
+      "summary": "Yetkili servis 'kullanıcı hatası' raporu ile onarımı reddetti.",
+      "narrative": "20 Nisan 2026'da yetkili teknik servis cihazı inceledi ve onarımı 'kullanıcı hatası' gerekçesiyle reddetti. Servis raporu fotoğraflı delil içermiyor.",
+      "occurredAt": "2026-04-20T14:00:00.000Z",
+      "involvedPartyIds": ["pty_dpc0001", "pty_dpc0002"],
+      "supportingEvidenceIds": ["evd_dpc0004"],
+      "asserted": true,
+      "disputed": true,
+      "metadata": {}
+    }
+  ],
+  "evidence": [
+    { "id": "evd_dpc0001", "type": "invoice", "label": "Satış faturası 2026-03-15", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "consumer/invoice-2026-03-15.pdf", "contentType": "application/pdf" }, "supportsFactIds": ["fct_dpc0001"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["fatura"], "metadata": {} },
+    { "id": "evd_dpc0002", "type": "contract", "label": "Garanti belgesi", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "consumer/warranty.pdf", "contentType": "application/pdf" }, "supportsFactIds": ["fct_dpc0001"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["garanti"], "metadata": {} },
+    { "id": "evd_dpc0003", "type": "video", "label": "Dokunmatik arıza videosu", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "consumer/defect.mp4", "contentType": "video/mp4" }, "supportsFactIds": ["fct_dpc0002"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["arıza"], "metadata": {} },
+    { "id": "evd_dpc0004", "type": "official_response", "label": "Servis arıza inceleme raporu", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "consumer/service-report.pdf", "contentType": "application/pdf" }, "supportsFactIds": ["fct_dpc0003"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["servis"], "metadata": {} }
+  ],
+  "claims": [
+    { "id": "clm_dpc0001", "kind": "restitution", "title": "Bedel iadesi", "description": "TKHK m. 11 uyarınca ayıplı maldan dolayı bedelin iadesi.", "amount": { "amount": "35000.00", "currency": "TRY" }, "supportingFactIds": ["fct_dpc0001", "fct_dpc0002", "fct_dpc0003"], "supportingLegalSourceIds": ["src_dpc0001"], "ordinal": 0, "metadata": {} },
+    { "id": "clm_dpc0002", "kind": "specific_performance", "title": "Ayıpsız yenisi ile değişim", "description": "Alternatif olarak ayıpsız ürünle değişim talep edilir.", "supportingFactIds": ["fct_dpc0002"], "supportingLegalSourceIds": ["src_dpc0001"], "ordinal": 1, "metadata": {} }
+  ],
+  "issues": [
+    { "id": "iss_dpc0001", "domain": "consumer_law", "code": "defective_product", "title": "Ayıplı mal", "description": "TKHK m. 8 ve m. 11 kapsamında ayıplı mal hükümleri uygulanır.", "triggeringFactIds": ["fct_dpc0002", "fct_dpc0003"], "agentConfidence": 0.87, "reviewed": false, "metadata": {} }
+  ],
+  "routing": [
+    { "id": "rtg_dpc0001", "authority": "CONSUMER_ARBITRATION_COMMITTEE", "authorityLabel": "İl Tüketici Hakem Heyeti", "jurisdiction": "TR", "channel": "online_portal", "endpoint": "https://tuketicisikayeti.ticaret.gov.tr/", "rationale": "Uyuşmazlık parasal sınır içinde olduğundan İl Tüketici Hakem Heyeti yetkilidir.", "confidence": 0.92, "isPrimary": true },
+    { "id": "rtg_dpc0002", "authority": "TRADE_MINISTRY", "jurisdiction": "TR", "channel": "online_portal", "rationale": "Paralel Ticaret Bakanlığı şikayeti.", "confidence": 0.6, "isPrimary": false }
+  ],
+  "legalSources": [
+    { "id": "src_dpc0001", "ref": { "statute": { "source": "mevzuat", "number": "6502", "kind": "kanun" }, "article": "11" }, "label": "TKHK m. 11", "passageQuote": "Malın ayıplı olduğunun anlaşılması halinde tüketici... satılanı geri vermeye hazır olduğunu bildirerek sözleşmeden dönme... haklarından birini kullanmakta serbesttir.", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6502.pdf", "usage": "primary_basis" }
+  ],
+  "precedents": [],
+  "petitionSections": [
+    { "id": "sec_dpc0001", "type": "addressing_authority", "title": "MUHATAP", "body": "ANKARA İL TÜKETİCİ HAKEM HEYETİ BAŞKANLIĞI'NA", "ordinal": 0, "metadata": {} },
+    { "id": "sec_dpc0002", "type": "facts", "title": "OLAYLAR", "body": "1) 15 Mart 2026'da 35.000 TL bedelle telefon satın alınmıştır. 2) 1 ay içinde dokunmatik arızası ortaya çıkmıştır. 3) Yetkili servis somut delil sunmaksızın 'kullanıcı hatası' deyip onarımı reddetmiştir.", "ordinal": 1, "refersToFactIds": ["fct_dpc0001", "fct_dpc0002", "fct_dpc0003"], "refersToEvidenceIds": ["evd_dpc0001", "evd_dpc0002", "evd_dpc0003", "evd_dpc0004"], "metadata": {} },
+    { "id": "sec_dpc0003", "type": "legal_basis", "title": "HUKUKİ DAYANAK", "body": "6502 sayılı TKHK m. 8 ve m. 11 — ayıplı mal hükümleri tüketiciye iade, değişim veya onarım hakkı tanır.", "ordinal": 2, "refersToLegalSourceIds": ["src_dpc0001"], "metadata": {} },
+    { "id": "sec_dpc0004", "type": "request", "title": "TALEP", "body": "Öncelikli olarak 35.000 TL bedel iadesi, ikincil olarak ayıpsız yenisi ile değişim talep edilmektedir.", "ordinal": 3, "refersToClaimIds": ["clm_dpc0001", "clm_dpc0002"], "metadata": {} }
+  ],
+  "riskFlags": [
+    { "id": "rsk_dpc0001", "level": "medium", "category": "insufficient_evidence", "title": "Bağımsız bilirkişi raporu yok", "description": "Servisin 'kullanıcı hatası' raporu çürütülemezse hakem heyeti aleyhe karar verebilir.", "mitigation": "Bağımsız bilirkişi raporu temini önerilir.", "acknowledged": false, "metadata": {} }
+  ],
+  "missingQuestions": [
+    { "id": "qst_dpc0001", "kind": "yes_no", "prompt": "Cihazı satın aldıktan sonra herhangi bir yazılım güncellemesi sonrası mı arızalandı?", "required": false, "materialiseAs": "fact", "resolved": false, "metadata": {} }
+  ],
+  "outputs": [
+    { "id": "out_dpc0001", "workflowType": "consumer_arbitration_application", "format": "docx", "language": "tr", "title": "Tüketici Hakem Heyeti Başvurusu", "status": "pending", "isDraft": true, "composedFromSectionIds": ["sec_dpc0001", "sec_dpc0002", "sec_dpc0003", "sec_dpc0004"], "metadata": {} }
+  ],
+  "tags": ["tüketici", "ayıplı_mal", "iade"],
+  "metadata": { "exampleId": "defective-product-consumer" }
+}

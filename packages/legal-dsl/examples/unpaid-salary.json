@@ -1,0 +1,82 @@
+{
+  "id": "mtr_sal0001",
+  "schemaVersion": "1.0",
+  "jurisdiction": "TR",
+  "createdAt": "2026-05-20T13:00:00.000Z",
+  "updatedAt": "2026-05-20T13:45:00.000Z",
+  "title": "Ödenmeyen maaş ve fazla mesai alacağı",
+  "primaryDomain": "labor_law",
+  "secondaryDomains": [],
+  "workflow": {
+    "type": "employment_complaint",
+    "state": "drafting",
+    "history": [
+      { "from": "draft_intake", "to": "classified", "at": "2026-05-20T13:10:00.000Z", "actor": { "kind": "agent" } },
+      { "from": "classified", "to": "drafting", "at": "2026-05-20T13:30:00.000Z", "actor": { "kind": "agent" } }
+    ]
+  },
+  "intake": {
+    "rawInput": "Şubat ve Mart 2026 maaşlarımı işveren ödemedi. Toplam yaklaşık 90.000 TL alacağım var. Ayrıca son 6 aydır haftada en az 12 saat fazla mesai yapıyorum ama mesai ücreti ödenmiyor. 1 Mayıs 2026'da haklı nedenle istifa ettim. Tüm alacaklarımı ve kıdem tazminatımı istiyorum.",
+    "normalizedSummary": "İşçi, ödenmemiş maaş, fazla mesai ve kıdem tazminatı talebiyle başvuruyor.",
+    "language": "tr",
+    "channel": "web",
+    "submitterKind": "citizen",
+    "desiredOutcome": "Maaş, fazla mesai ve kıdem tazminatının tahsili.",
+    "workingTitle": "Ödenmeyen maaş",
+    "submittedAt": "2026-05-20T13:00:00.000Z",
+    "containsPII": true,
+    "metadata": {}
+  },
+  "parties": [
+    { "id": "pty_sal0001", "role": "claimant", "kind": "natural_person", "displayName": "D.E.", "isSelf": true, "jurisdiction": "TR", "identifiers": [], "metadata": {} },
+    { "id": "pty_sal0002", "role": "respondent", "kind": "legal_entity", "displayName": "Z İnşaat Ltd. Şti.", "isSelf": false, "jurisdiction": "TR", "identifiers": [], "metadata": {} }
+  ],
+  "facts": [
+    { "id": "fct_sal0001", "kind": "event", "summary": "Şubat ve Mart 2026 maaşları ödenmedi.", "narrative": "Şubat ve Mart 2026 maaşları işveren tarafından bordro düzenlenmesine rağmen banka hesabına yatırılmamıştır. Toplam 90.000 TL net.", "occurredAtDescription": "Şubat - Mart 2026", "involvedPartyIds": ["pty_sal0001", "pty_sal0002"], "supportingEvidenceIds": ["evd_sal0001", "evd_sal0002"], "asserted": true, "metadata": {} },
+    { "id": "fct_sal0002", "kind": "event", "summary": "6 aydır haftada 12+ saat ödenmeyen fazla mesai.", "narrative": "Kasım 2025'ten itibaren her hafta en az 12 saat fazla mesai yapılmış, ancak fazla mesai ücreti ödenmemiştir. PDKS kayıtları mevcuttur.", "occurredAtDescription": "Kasım 2025 - Mayıs 2026", "involvedPartyIds": ["pty_sal0001", "pty_sal0002"], "supportingEvidenceIds": ["evd_sal0003"], "asserted": true, "metadata": {} },
+    { "id": "fct_sal0003", "kind": "communication", "summary": "1 Mayıs 2026'da haklı nedenle istifa edildi.", "narrative": "İş Kanunu m. 24 kapsamında haklı nedenle istifa dilekçesi 1 Mayıs 2026'da işverene tebliğ edilmiştir.", "occurredAt": "2026-05-01T09:00:00.000Z", "involvedPartyIds": ["pty_sal0001", "pty_sal0002"], "supportingEvidenceIds": ["evd_sal0004"], "asserted": true, "metadata": {} }
+  ],
+  "evidence": [
+    { "id": "evd_sal0001", "type": "payment_receipt", "label": "Şubat 2026 bordro", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "labor/payslip-2026-02.pdf", "contentType": "application/pdf" }, "supportsFactIds": ["fct_sal0001"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["bordro"], "metadata": {} },
+    { "id": "evd_sal0002", "type": "bank_record", "label": "Banka hesap özeti Şubat-Mart 2026", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "labor/bank-2026-q1.pdf", "contentType": "application/pdf" }, "supportsFactIds": ["fct_sal0001"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["banka"], "metadata": {} },
+    { "id": "evd_sal0003", "type": "official_response", "label": "PDKS kayıtları (giriş-çıkış)", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "labor/pdks.csv", "contentType": "text/csv" }, "supportsFactIds": ["fct_sal0002"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["pdks"], "metadata": {} },
+    { "id": "evd_sal0004", "type": "contract", "label": "Haklı nedenle istifa dilekçesi", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "labor/resignation.pdf", "contentType": "application/pdf" }, "supportsFactIds": ["fct_sal0003"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["istifa"], "metadata": {} }
+  ],
+  "claims": [
+    { "id": "clm_sal0001", "kind": "monetary_compensation", "title": "Ödenmeyen maaş alacağı", "description": "İş Kanunu m. 32 uyarınca ödenmeyen Şubat ve Mart 2026 maaşlarının yasal faiziyle tahsili.", "amount": { "amount": "90000.00", "currency": "TRY" }, "supportingFactIds": ["fct_sal0001"], "supportingLegalSourceIds": ["src_sal0001"], "ordinal": 0, "metadata": {} },
+    { "id": "clm_sal0002", "kind": "monetary_compensation", "title": "Fazla mesai ücreti", "description": "İş Kanunu m. 41 uyarınca ödenmeyen fazla mesai ücretinin %50 zamlı olarak tahsili.", "supportingFactIds": ["fct_sal0002"], "supportingLegalSourceIds": ["src_sal0002"], "ordinal": 1, "metadata": {} },
+    { "id": "clm_sal0003", "kind": "monetary_compensation", "title": "Kıdem tazminatı", "description": "Haklı nedenle fesih sonucu kıdem tazminatı talebi.", "supportingFactIds": ["fct_sal0003"], "supportingLegalSourceIds": ["src_sal0003"], "ordinal": 2, "metadata": {} }
+  ],
+  "issues": [
+    { "id": "iss_sal0001", "domain": "labor_law", "code": "unpaid_wages", "title": "Ödenmeyen ücret", "triggeringFactIds": ["fct_sal0001"], "agentConfidence": 0.95, "reviewed": false, "metadata": {} },
+    { "id": "iss_sal0002", "domain": "labor_law", "code": "overtime_violation", "title": "Ödenmeyen fazla mesai", "triggeringFactIds": ["fct_sal0002"], "agentConfidence": 0.85, "reviewed": false, "metadata": {} },
+    { "id": "iss_sal0003", "domain": "labor_law", "code": "severance_dispute", "title": "Kıdem tazminatı uyuşmazlığı", "triggeringFactIds": ["fct_sal0003"], "agentConfidence": 0.8, "reviewed": false, "metadata": {} }
+  ],
+  "routing": [
+    { "id": "rtg_sal0001", "authority": "EMPLOYMENT_AGENCY", "authorityLabel": "Çalışma ve İş Kurumu — Arabuluculuk", "jurisdiction": "TR", "channel": "online_portal", "rationale": "İş davalarında dava şartı olarak arabuluculuk zorunludur.", "confidence": 0.95, "isPrimary": true, "deadlineAt": "2026-08-01T00:00:00.000Z" },
+    { "id": "rtg_sal0002", "authority": "CIVIL_COURT", "authorityLabel": "İş Mahkemesi", "jurisdiction": "TR", "channel": "uyap", "rationale": "Arabuluculuk anlaşmazlıkla sonuçlanırsa iş mahkemesinde dava.", "confidence": 0.85, "isPrimary": false }
+  ],
+  "legalSources": [
+    { "id": "src_sal0001", "ref": { "statute": { "source": "mevzuat", "number": "4857", "kind": "kanun" }, "article": "32" }, "label": "İş K. m. 32", "passageQuote": "Ücret, prim, ikramiye ve bu nitelikteki her çeşit istihkak kural olarak, Türk parası ile işyerinde veya... bir banka hesabına ödenir.", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf", "usage": "primary_basis" },
+    { "id": "src_sal0002", "ref": { "statute": { "source": "mevzuat", "number": "4857", "kind": "kanun" }, "article": "41" }, "label": "İş K. m. 41", "passageQuote": "Fazla çalışma için ödenecek ücret normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir.", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf", "usage": "primary_basis" },
+    { "id": "src_sal0003", "ref": { "statute": { "source": "mevzuat", "number": "1475", "kind": "kanun" }, "article": "14" }, "label": "1475 sayılı İş K. m. 14", "passageQuote": "Hizmet akdinin... haklı sebepe dayanarak işçi tarafından feshi... hallerinde işçi kıdem tazminatına hak kazanır.", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1475.pdf", "usage": "primary_basis" }
+  ],
+  "precedents": [],
+  "petitionSections": [
+    { "id": "sec_sal0001", "type": "addressing_authority", "title": "MUHATAP", "body": "ANKARA İŞ MAHKEMESİ HAKİMLİĞİ'NE (ARABULUCULUK ÖNCESİ TASLAK)", "ordinal": 0, "metadata": {} },
+    { "id": "sec_sal0002", "type": "facts", "title": "OLAYLAR", "body": "1) Şubat ve Mart 2026 maaşları toplam 90.000 TL ödenmemiştir. 2) Son 6 ayda ödenmeyen fazla mesai mevcuttur. 3) 1 Mayıs 2026'da haklı nedenle istifa edilmiştir.", "ordinal": 1, "refersToFactIds": ["fct_sal0001", "fct_sal0002", "fct_sal0003"], "metadata": {} },
+    { "id": "sec_sal0003", "type": "legal_basis", "title": "HUKUKİ DAYANAK", "body": "4857 sayılı İş Kanunu m. 32, m. 41 ve 1475 sayılı Kanun m. 14.", "ordinal": 2, "refersToLegalSourceIds": ["src_sal0001", "src_sal0002", "src_sal0003"], "metadata": {} },
+    { "id": "sec_sal0004", "type": "request", "title": "TALEP", "body": "90.000 TL maaş, hesaplanacak fazla mesai ve kıdem tazminatının yasal faiziyle tahsili.", "ordinal": 3, "refersToClaimIds": ["clm_sal0001", "clm_sal0002", "clm_sal0003"], "metadata": {} }
+  ],
+  "riskFlags": [
+    { "id": "rsk_sal0001", "level": "high", "category": "deadline_imminent", "title": "Arabuluculuk zorunlu", "description": "İş Mahkemesi'ne dava açılmadan önce arabuluculuk dava şartıdır. Atlanırsa dava usul yönünden reddedilir.", "mitigation": "Arabuluculuk başvurusu öncelikli yapılmalı.", "acknowledged": false, "metadata": {} }
+  ],
+  "missingQuestions": [
+    { "id": "qst_sal0001", "kind": "amount", "prompt": "Aylık brüt ücretiniz nedir? (Fazla mesai ve tazminat hesabı için gereklidir.)", "required": true, "materialiseAs": "fact", "resolved": false, "metadata": {} }
+  ],
+  "outputs": [
+    { "id": "out_sal0001", "workflowType": "employment_complaint", "format": "docx", "language": "tr", "title": "Arabuluculuk Başvuru Dilekçesi", "status": "pending", "isDraft": true, "composedFromSectionIds": ["sec_sal0001", "sec_sal0002", "sec_sal0003", "sec_sal0004"], "metadata": {} }
+  ],
+  "tags": ["iş_hukuku", "maaş", "fazla_mesai", "kıdem"],
+  "metadata": { "exampleId": "unpaid-salary" }
+}

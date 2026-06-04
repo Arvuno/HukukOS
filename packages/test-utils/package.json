@@ -1,0 +1,29 @@
+{
+  "name": "@hukukos/test-utils",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared test helpers and fixtures for HukukOS",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "clean": "rimraf .turbo dist coverage"
+  },
+  "devDependencies": {
+    "@hukukos/config": "workspace:*",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "id": "mtr_iys0001",
+  "schemaVersion": "1.0",
+  "jurisdiction": "TR",
+  "createdAt": "2026-04-12T09:30:00.000Z",
+  "updatedAt": "2026-04-12T10:05:00.000Z",
+  "title": "Bankadan İYS opt-out sonrası ısrarlı pazarlama aramaları",
+  "primaryDomain": "commercial_electronic_communication",
+  "secondaryDomains": ["kvkk_data_protection", "banking_complaint"],
+  "workflow": {
+    "type": "btk_iys_complaint",
+    "state": "drafting",
+    "history": [
+      {
+        "from": "draft_intake",
+        "to": "classifying",
+        "at": "2026-04-12T09:35:00.000Z",
+        "reason": "Keyword match: İYS + pazarlama",
+        "actor": { "kind": "agent", "id": "intake-bot" }
+      },
+      {
+        "from": "classifying",
+        "to": "classified",
+        "at": "2026-04-12T09:40:00.000Z",
+        "actor": { "kind": "agent", "id": "intake-bot" }
+      },
+      {
+        "from": "classified",
+        "to": "drafting",
+        "at": "2026-04-12T10:00:00.000Z",
+        "actor": { "kind": "agent", "id": "draft-bot" }
+      }
+    ]
+  },
+  "intake": {
+    "rawInput": "X Bankası'na 12 Mart 2026'da İYS üzerinden ticari ileti onayımı geri çektim. Buna rağmen son 3 haftada en az 11 kez pazarlama aradılar ve kredi kartı teklif ettiler. Aramaların ekran görüntülerini ve çağrı kayıtlarını ekliyorum. Aramaların durmasını ve yasal yaptırım uygulanmasını istiyorum.",
+    "normalizedSummary": "Banka, İYS opt-out'a rağmen ısrarlı kredi kartı pazarlama aramaları yapıyor.",
+    "language": "tr",
+    "channel": "web",
+    "submitterKind": "citizen",
+    "desiredOutcome": "Aramaların derhal durdurulması ve idari yaptırım.",
+    "workingTitle": "X Bankası İYS ihlali",
+    "submittedAt": "2026-04-12T09:30:00.000Z",
+    "containsPII": true,
+    "metadata": {}
+  },
+  "parties": [
+    {
+      "id": "pty_iys0001",
+      "role": "claimant",
+      "kind": "natural_person",
+      "displayName": "A.Y.",
+      "isSelf": true,
+      "jurisdiction": "TR",
+      "identifiers": [],
+      "contact": { "email": "ay@example.com" },
+      "metadata": {}
+    },
+    {
+      "id": "pty_iys0002",
+      "role": "respondent",
+      "kind": "legal_entity",
+      "displayName": "X Bankası A.Ş.",
+      "legalName": "X Bankası Anonim Şirketi",
+      "isSelf": false,
+      "jurisdiction": "TR",
+      "identifiers": [{ "kind": "mersis", "value": "0000000000000001", "jurisdiction": "TR", "verified": false }],
+      "metadata": {}
+    }
+  ],
+  "facts": [
+    {
+      "id": "fct_iys0001",
+      "kind": "event",
+      "summary": "İYS üzerinden ticari ileti onayı geri çekildi.",
+      "narrative": "12 Mart 2026 tarihinde İleti Yönetim Sistemi (iys.org.tr) üzerinden X Bankası'na verilmiş tüm ticari ileti onayları çekildi. Sistem üzerinden onay ret bildirimi alındı.",
+      "occurredAt": "2026-03-12T14:00:00.000Z",
+      "involvedPartyIds": ["pty_iys0001", "pty_iys0002"],
+      "supportingEvidenceIds": ["evd_iys0001"],
+      "asserted": true,
+      "disputed": false,
+      "tags": ["iys", "opt_out"],
+      "metadata": {}
+    },
+    {
+      "id": "fct_iys0002",
+      "kind": "communication",
+      "summary": "Opt-out sonrası 11 ısrarlı pazarlama araması.",
+      "narrative": "13 Mart - 12 Nisan 2026 arasında, opt-out'tan sonra en az 11 kez X Bankası numaralı hatlardan kredi kartı pazarlama araması alındı. Aramalar farklı çağrı merkezi numaralarından geldi.",
+      "occurredAtDescription": "13 Mart - 12 Nisan 2026 arası",
+      "involvedPartyIds": ["pty_iys0001", "pty_iys0002"],
+      "supportingEvidenceIds": ["evd_iys0002", "evd_iys0003"],
+      "asserted": true,
+      "disputed": false,
+      "tags": ["spam", "ısrarlı_pazarlama"],
+      "metadata": {}
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evd_iys0001",
+      "type": "screenshot",
+      "label": "İYS opt-out onay ekran görüntüsü 2026-03-12",
+      "occurredAt": "2026-03-12T14:00:00.000Z",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "iys/opt-out-2026-03-12.png", "contentType": "image/png" },
+      "supportsFactIds": ["fct_iys0001"],
+      "source": { "kind": "user_upload" },
+      "tags": ["iys"],
+      "metadata": {},
+      "releaseConsent": true
+    },
+    {
+      "id": "evd_iys0002",
+      "type": "call_log",
+      "label": "Çağrı kayıtları 11 arama",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "iys/call-log-2026-04.csv", "contentType": "text/csv" },
+      "supportsFactIds": ["fct_iys0002"],
+      "source": { "kind": "user_upload" },
+      "tags": ["call_log"],
+      "metadata": {},
+      "releaseConsent": true
+    },
+    {
+      "id": "evd_iys0003",
+      "type": "screenshot",
+      "label": "Pazarlama araması ekran görüntüleri (3 adet)",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "iys/screenshots-2026-04.zip", "contentType": "application/zip" },
+      "supportsFactIds": ["fct_iys0002"],
+      "source": { "kind": "user_upload" },
+      "tags": ["screenshot"],
+      "metadata": {},
+      "releaseConsent": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_iys0001",
+      "kind": "cease_and_desist",
+      "title": "Pazarlama aramalarının derhal durdurulması",
+      "description": "İYS üzerinden opt-out yapılmış olmasına rağmen yapılan tüm ticari ileti aramalarının derhal durdurulması talep edilmektedir.",
+      "supportingFactIds": ["fct_iys0001", "fct_iys0002"],
+      "supportingLegalSourceIds": ["src_iys0001", "src_iys0002"],
+      "ordinal": 0,
+      "metadata": {}
+    },
+    {
+      "id": "clm_iys0002",
+      "kind": "administrative_remedy",
+      "title": "İdari para cezası uygulanması",
+      "description": "6563 sayılı Kanun ve KVKK kapsamında BTK tarafından X Bankası'na idari para cezası verilmesi.",
+      "supportingFactIds": ["fct_iys0002"],
+      "supportingLegalSourceIds": ["src_iys0001"],
+      "ordinal": 1,
+      "metadata": {}
+    }
+  ],
+  "issues": [
+    {
+      "id": "iss_iys0001",
+      "domain": "commercial_electronic_communication",
+      "code": "iys_opt_out_violation",
+      "title": "Opt-out sonrası ticari ileti gönderimi",
+      "description": "6563 sayılı Kanun m.6 kapsamında onay olmaksızın ticari ileti gönderimi.",
+      "triggeringFactIds": ["fct_iys0001", "fct_iys0002"],
+      "agentConfidence": 0.92,
+      "reviewed": false,
+      "metadata": {}
+    },
+    {
+      "id": "iss_iys0002",
+      "domain": "kvkk_data_protection",
+      "code": "unauthorised_processing",
+      "title": "Onaysız kişisel veri işleme",
+      "description": "Pazarlama amaçlı arama için onay alınmadan iletişim verisinin işlenmesi.",
+      "triggeringFactIds": ["fct_iys0002"],
+      "agentConfidence": 0.78,
+      "reviewed": false,
+      "metadata": {}
+    }
+  ],
+  "routing": [
+    {
+      "id": "rtg_iys0001",
+      "authority": "BTK",
+      "authorityLabel": "Bilgi Teknolojileri ve İletişim Kurumu",
+      "jurisdiction": "TR",
+      "channel": "online_portal",
+      "endpoint": "https://www.btk.gov.tr/iletisim",
+      "rationale": "6563 sayılı Kanun'un denetiminden BTK sorumludur.",
+      "confidence": 0.88,
+      "isPrimary": true
+    },
+    {
+      "id": "rtg_iys0002",
+      "authority": "KVKK_AUTHORITY",
+      "jurisdiction": "TR",
+      "channel": "online_portal",
+      "endpoint": "https://www.kvkk.gov.tr/",
+      "rationale": "Paralel KVKK şikayeti.",
+      "confidence": 0.7,
+      "isPrimary": false
+    }
+  ],
+  "legalSources": [
+    {
+      "id": "src_iys0001",
+      "ref": { "statute": { "source": "mevzuat", "number": "6563", "kind": "kanun" }, "article": "6" },
+      "label": "6563 sayılı Kanun m. 6",
+      "passageQuote": "Ticari elektronik iletiler, alıcılara ancak önceden onayları alınmak kaydıyla gönderilebilir.",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6563.pdf",
+      "usage": "primary_basis"
+    },
+    {
+      "id": "src_iys0002",
+      "ref": { "source": "mevzuat", "number": "6698", "kind": "kanun" },
+      "label": "KVKK",
+      "passageQuote": "Kişisel veriler, ilgili kişinin açık rızası olmaksızın işlenemez.",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf",
+      "usage": "supporting"
+    }
+  ],
+  "precedents": [],
+  "petitionSections": [
+    {
+      "id": "sec_iys0001",
+      "type": "addressing_authority",
+      "title": "MUHATAP",
+      "body": "BİLGİ TEKNOLOJİLERİ VE İLETİŞİM KURUMU BAŞKANLIĞI'NA",
+      "ordinal": 0,
+      "required": true,
+      "metadata": {}
+    },
+    {
+      "id": "sec_iys0002",
+      "type": "facts",
+      "title": "OLAYLAR",
+      "body": "1) 12 Mart 2026'da İYS üzerinden tüm ticari ileti onaylarım geri çekilmiştir. 2) 13 Mart - 12 Nisan 2026 arasında en az 11 kez muhatap banka tarafından pazarlama araması alınmıştır.",
+      "ordinal": 1,
+      "refersToFactIds": ["fct_iys0001", "fct_iys0002"],
+      "refersToEvidenceIds": ["evd_iys0001", "evd_iys0002", "evd_iys0003"],
+      "required": true,
+      "metadata": {}
+    },
+    {
+      "id": "sec_iys0003",
+      "type": "legal_basis",
+      "title": "HUKUKİ DAYANAKLAR",
+      "body": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun m. 6 ve KVKK m. 5 uyarınca onay olmaksızın ticari ileti gönderimi ve onaysız veri işleme yasaktır.",
+      "ordinal": 2,
+      "refersToLegalSourceIds": ["src_iys0001", "src_iys0002"],
+      "required": true,
+      "metadata": {}
+    },
+    {
+      "id": "sec_iys0004",
+      "type": "request",
+      "title": "TALEP",
+      "body": "1) Aramaların derhal durdurulması. 2) 6563 sayılı Kanun kapsamında idari yaptırım uygulanması.",
+      "ordinal": 3,
+      "refersToClaimIds": ["clm_iys0001", "clm_iys0002"],
+      "required": true,
+      "metadata": {}
+    }
+  ],
+  "riskFlags": [
+    {
+      "id": "rsk_iys0001",
+      "level": "medium",
+      "category": "insufficient_evidence",
+      "title": "Çağrı kayıtlarında banka numarası eşleşmesi doğrulanmadı",
+      "description": "Çağrı kayıtları kullanıcı tarafından sağlandı, fakat numaraların X Bankası adına kayıtlı olduğu bağımsız olarak doğrulanmadı.",
+      "mitigation": "BTK numara sahipliği sorgusu istenebilir.",
+      "acknowledged": false,
+      "metadata": {}
+    }
+  ],
+  "missingQuestions": [
+    {
+      "id": "qst_iys0001",
+      "kind": "file_upload",
+      "prompt": "Banka tarafından arama yapılan numaraların listesini paylaşır mısınız?",
+      "rationale": "Numara listesi olmadan BTK'ya yapılacak şikayet eksik kalır.",
+      "required": true,
+      "materialiseAs": "evidence",
+      "resolved": false,
+      "metadata": {}
+    }
+  ],
+  "outputs": [
+    {
+      "id": "out_iys0001",
+      "workflowType": "btk_iys_complaint",
+      "format": "docx",
+      "language": "tr",
+      "title": "BTK Şikayet Dilekçesi - X Bankası İYS İhlali",
+      "status": "pending",
+      "isDraft": true,
+      "composedFromSectionIds": ["sec_iys0001", "sec_iys0002", "sec_iys0003", "sec_iys0004"],
+      "metadata": {}
+    }
+  ],
+  "tags": ["iys", "spam", "banka", "kvkk"],
+  "metadata": { "exampleId": "iys-spam-bank-calls" }
+}

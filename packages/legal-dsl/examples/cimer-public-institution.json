@@ -1,0 +1,75 @@
+{
+  "id": "mtr_cmr0001",
+  "schemaVersion": "1.0",
+  "jurisdiction": "TR",
+  "createdAt": "2026-05-25T15:00:00.000Z",
+  "updatedAt": "2026-05-25T15:30:00.000Z",
+  "title": "Belediye sokak aydınlatması — CİMER şikayeti",
+  "primaryDomain": "administrative_complaint",
+  "secondaryDomains": [],
+  "workflow": {
+    "type": "cimer_complaint",
+    "state": "ready_for_dispatch",
+    "history": [
+      { "from": "draft_intake", "to": "classified", "at": "2026-05-25T15:05:00.000Z", "actor": { "kind": "agent" } },
+      { "from": "classified", "to": "drafting", "at": "2026-05-25T15:15:00.000Z", "actor": { "kind": "agent" } },
+      { "from": "drafting", "to": "ready_for_dispatch", "at": "2026-05-25T15:28:00.000Z", "actor": { "kind": "agent" } }
+    ]
+  },
+  "intake": {
+    "rawInput": "Mahallemizde 3 aydır sokak aydınlatması çalışmıyor. Belediyeye telefonla 5 kez bildirdik, internet sitesinden 2 form gönderdik, hiçbir yanıt alamadık. Karanlıkta yürümek tehlikeli, çocuklar ve yaşlılar mağdur. Bu konuda CİMER'e şikayet etmek istiyorum.",
+    "normalizedSummary": "Vatandaş, 3 aydır arızalı sokak aydınlatması için belediye eylemsizliğini CİMER'e taşımak istiyor.",
+    "language": "tr",
+    "channel": "web",
+    "submitterKind": "citizen",
+    "desiredOutcome": "Aydınlatmanın derhal onarılması ve idari soruşturma.",
+    "workingTitle": "Belediye aydınlatma şikayeti",
+    "submittedAt": "2026-05-25T15:00:00.000Z",
+    "containsPII": true,
+    "metadata": {}
+  },
+  "parties": [
+    { "id": "pty_cmr0001", "role": "claimant", "kind": "natural_person", "displayName": "E.F.", "isSelf": true, "jurisdiction": "TR", "identifiers": [], "metadata": {} },
+    { "id": "pty_cmr0002", "role": "respondent", "kind": "public_authority", "displayName": "Çankaya Belediyesi", "isSelf": false, "jurisdiction": "TR", "identifiers": [], "metadata": {} }
+  ],
+  "facts": [
+    { "id": "fct_cmr0001", "kind": "observation", "summary": "3 aydır sokak aydınlatması arızalı.", "narrative": "Şubat 2026'dan bu yana Çankaya'ya bağlı X Sokak'ta tüm sokak lambaları arızalıdır. Akşamları sokak tamamen karanlıkta kalmaktadır.", "occurredAtDescription": "Şubat 2026'dan itibaren", "involvedPartyIds": ["pty_cmr0001", "pty_cmr0002"], "supportingEvidenceIds": ["evd_cmr0001"], "asserted": true, "metadata": {} },
+    { "id": "fct_cmr0002", "kind": "communication", "summary": "5 telefon ve 2 internet başvurusu yanıtsız kaldı.", "narrative": "Mart-Mayıs 2026 arasında belediye çağrı merkezi 5 kez aranmış ve resmi sitesinden 2 başvuru formu gönderilmiştir. Hiçbirine yanıt verilmemiş, arıza giderilmemiştir.", "occurredAtDescription": "Mart - Mayıs 2026", "involvedPartyIds": ["pty_cmr0001", "pty_cmr0002"], "supportingEvidenceIds": ["evd_cmr0002"], "asserted": true, "metadata": {} }
+  ],
+  "evidence": [
+    { "id": "evd_cmr0001", "type": "photograph", "label": "Karanlık sokak fotoğrafları", "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "cimer/dark-street.zip", "contentType": "application/zip" }, "supportsFactIds": ["fct_cmr0001"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["fotoğraf"], "metadata": {} },
+    { "id": "evd_cmr0002", "type": "official_response", "label": "Belediye başvuru numaraları (5 telefon + 2 form)", "storage": { "kind": "text_inline", "text": "Çağrı merkezi başvuru no: B-2026-03-001, B-2026-04-007, B-2026-04-018, B-2026-05-002, B-2026-05-014. Online form referansı: WEB-2026-03-019, WEB-2026-05-003." }, "supportsFactIds": ["fct_cmr0002"], "source": { "kind": "user_upload" }, "releaseConsent": true, "tags": ["başvuru_numarası"], "metadata": {} }
+  ],
+  "claims": [
+    { "id": "clm_cmr0001", "kind": "specific_performance", "title": "Aydınlatmanın derhal onarılması", "description": "Belediye Kanunu m. 14 kapsamında belediyenin temel hizmet yükümlülüğü gereği aydınlatmanın derhal sağlanması.", "supportingFactIds": ["fct_cmr0001", "fct_cmr0002"], "supportingLegalSourceIds": ["src_cmr0001"], "ordinal": 0, "metadata": {} },
+    { "id": "clm_cmr0002", "kind": "administrative_remedy", "title": "İdari soruşturma açılması", "description": "Hizmet kusuru sebebiyle ilgili müdürlük hakkında idari inceleme.", "supportingFactIds": ["fct_cmr0002"], "ordinal": 1, "metadata": {} }
+  ],
+  "issues": [
+    { "id": "iss_cmr0001", "domain": "administrative_complaint", "code": "public_service_failure", "title": "Belediye hizmet kusuru — aydınlatma", "description": "5393 sayılı Belediye Kanunu m. 14 kapsamında aydınlatma temel belediye hizmetidir.", "triggeringFactIds": ["fct_cmr0001"], "agentConfidence": 0.9, "reviewed": false, "metadata": {} },
+    { "id": "iss_cmr0002", "domain": "administrative_complaint", "code": "administrative_silence", "title": "İdari sessizlik", "description": "Birden fazla başvuruya rağmen yanıt verilmemesi idari sessizliktir.", "triggeringFactIds": ["fct_cmr0002"], "agentConfidence": 0.85, "reviewed": false, "metadata": {} }
+  ],
+  "routing": [
+    { "id": "rtg_cmr0001", "authority": "CIMER", "authorityLabel": "Cumhurbaşkanlığı İletişim Merkezi", "jurisdiction": "TR", "channel": "online_portal", "endpoint": "https://www.cimer.gov.tr/", "rationale": "Belediye sessizliği için CİMER hızlı ve etkin bir kanaldır; başvuru ilgili kuruma yönlendirilir.", "confidence": 0.95, "isPrimary": true },
+    { "id": "rtg_cmr0002", "authority": "ADMINISTRATIVE_COURT", "jurisdiction": "TR", "channel": "uyap", "rationale": "İdari sessizlik 60 günü aşarsa iptal davası açılabilir.", "confidence": 0.6, "isPrimary": false }
+  ],
+  "legalSources": [
+    { "id": "src_cmr0001", "ref": { "statute": { "source": "mevzuat", "number": "5393", "kind": "kanun" }, "article": "14" }, "label": "5393 sayılı Belediye K. m. 14", "passageQuote": "Belediye, mahallî müşterek nitelikte olmak şartıyla... imar, su ve kanalizasyon, ulaşım gibi kentsel alt yapı; coğrafî ve kent bilgi sistemleri; çevre ve çevre sağlığı, temizlik ve katı atık; zabıta, itfaiye, acil yardım, kurtarma ve ambulans; şehir içi trafik; defin ve mezarlıklar; ağaçlandırma, park ve yeşil alanlar; konut; kültür ve sanat, turizm ve tanıtım, gençlik ve spor... hizmetleri yapar veya yaptırır.", "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf", "usage": "primary_basis" }
+  ],
+  "precedents": [],
+  "petitionSections": [
+    { "id": "sec_cmr0001", "type": "addressing_authority", "title": "MUHATAP", "body": "CUMHURBAŞKANLIĞI İLETİŞİM MERKEZİ (CİMER)", "ordinal": 0, "metadata": {} },
+    { "id": "sec_cmr0002", "type": "subject", "title": "KONU", "body": "Çankaya Belediyesi'ne bağlı X Sokak'ta sokak aydınlatması arızası ve birden fazla başvuruya rağmen yanıt verilmemesi hakkında şikayet.", "ordinal": 1, "metadata": {} },
+    { "id": "sec_cmr0003", "type": "facts", "title": "OLAYLAR", "body": "1) Şubat 2026'dan itibaren X Sokak aydınlatması arızalıdır. 2) Mart-Mayıs 2026 arasında belediyeye 5 telefon, 2 online form ile başvurulmuş, hiçbirine yanıt verilmemiş, arıza giderilmemiştir. 3) Karanlık sokak halk sağlığı ve güvenliği açısından risk oluşturmaktadır.", "ordinal": 2, "refersToFactIds": ["fct_cmr0001", "fct_cmr0002"], "refersToEvidenceIds": ["evd_cmr0001", "evd_cmr0002"], "metadata": {} },
+    { "id": "sec_cmr0004", "type": "legal_basis", "title": "HUKUKİ DAYANAK", "body": "5393 sayılı Belediye Kanunu m. 14 — Aydınlatma belediyelerin temel yerel hizmetlerindendir.", "ordinal": 3, "refersToLegalSourceIds": ["src_cmr0001"], "metadata": {} },
+    { "id": "sec_cmr0005", "type": "request", "title": "TALEP", "body": "1) X Sokak aydınlatmasının derhal onarılması. 2) Yanıtsız kalan başvurular için ilgili müdürlük hakkında idari inceleme yapılması.", "ordinal": 4, "refersToClaimIds": ["clm_cmr0001", "clm_cmr0002"], "metadata": {} }
+  ],
+  "riskFlags": [
+    { "id": "rsk_cmr0001", "level": "low", "category": "safety_concern", "title": "Karanlık sokak güvenlik riski", "description": "Aydınlatma yokluğu yaya kazaları ve suç riskini artırır.", "acknowledged": false, "metadata": {} }
+  ],
+  "missingQuestions": [],
+  "outputs": [
+    { "id": "out_cmr0001", "workflowType": "cimer_complaint", "format": "plain_text", "language": "tr", "title": "CİMER Şikayet Metni", "status": "pending", "isDraft": true, "composedFromSectionIds": ["sec_cmr0001", "sec_cmr0002", "sec_cmr0003", "sec_cmr0004", "sec_cmr0005"], "metadata": {} }
+  ],
+  "tags": ["cimer", "belediye", "idari"],
+  "metadata": { "exampleId": "cimer-public-institution" }
+}
