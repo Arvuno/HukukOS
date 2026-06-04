@@ -1,0 +1,70 @@
+{
+  "template_id": "tr-prosecutor-complaint-draft",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "criminal_complaint",
+  "workflow_type": "prosecutor_complaint",
+  "target_authority": "PROSECUTOR_OFFICE",
+  "tone": "lawyer_professional",
+  "title": "Savcılık Suç Duyurusu Taslağı",
+  "description": "Cumhuriyet Başsavcılığı'na yapılacak suç duyurusu dilekçesi taslağı.",
+  "required_fields": [
+    { "name": "ad_soyad", "type": "person", "hint": "Müşteki adı-soyadı" },
+    { "name": "tckn", "type": "string", "hint": "TC kimlik numarası" },
+    { "name": "adres", "type": "address", "hint": "Adres" },
+    { "name": "supheli", "type": "string", "hint": "Şüphelinin bilinen kimliği (bilinmiyorsa 'kimliği tespit edilemeyen' yaz)" },
+    { "name": "sucun_turu", "type": "enum", "hint": "Hakaret / tehdit / dolandırıcılık vs." }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "Başsavcılığa yöneltilen başlık.",
+      "required_facts": [],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'CUMHURİYET BAŞSAVCILIĞI'na yaz."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "Suç türünün belirtilmesi.",
+      "required_facts": ["sucun_turu"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <sucun_turu> suçundan şikâyetçiyim' ifadesiyle başla."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar",
+      "purpose": "Olayın kronolojik ve nesnel anlatımı.",
+      "required_facts": ["supheli"],
+      "allowed_sources": ["statute", "precedent"],
+      "citation_required": true,
+      "generator_instruction": "İlgili TCK maddelerine ve varsa emsal Yargıtay kararlarına atıf yap.",
+      "min_words": 100
+    },
+    {
+      "key": "evidence_list",
+      "title": "Deliller",
+      "purpose": "Ekte sunulan belgelerin listesi.",
+      "required_facts": [],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "Madde madde listele; eksik belgeler için 'temin aşamasında' notu düş."
+    },
+    {
+      "key": "request",
+      "title": "Talep",
+      "purpose": "Soruşturma başlatılması talebi.",
+      "required_facts": [],
+      "allowed_sources": ["statute"],
+      "citation_required": false,
+      "generator_instruction": "5271 sayılı CMK m.158 ve m.160'a atıf yaparak soruşturma başlatılmasını talep et."
+    }
+  ],
+  "safety_notes": [
+    "Suç duyurusu kişisel hak arama yolu değildir; maddi gerçeğin ortaya çıkarılması amaçlanır.",
+    "Yalan şikâyet/iftira suç oluşturabilir (TCK m.267)."
+  ]
+}

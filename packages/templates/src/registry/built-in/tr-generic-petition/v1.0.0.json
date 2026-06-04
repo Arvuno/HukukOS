@@ -1,0 +1,65 @@
+{
+  "template_id": "tr-generic-petition",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "general_petition",
+  "workflow_type": "unspecified",
+  "target_authority": "ANY",
+  "tone": "citizen_friendly",
+  "title": "Genel Dilekçe",
+  "description": "Mahkeme veya kurumlara sunulacak, her işe uyarlanabilen genel amaçlı dilekçe iskeleti (vatandaş dostu dil).",
+  "required_fields": [
+    { "name": "kurum", "type": "string", "hint": "Dilekçenin sunulacağı kurum adı" },
+    { "name": "konu", "type": "string", "hint": "Dilekçenin konusu" },
+    { "name": "tarih", "type": "date", "hint": "Dilekçe tarihi" },
+    { "name": "ad_soyad", "type": "person", "hint": "Başvurucunun adı ve soyadı" },
+    { "name": "adres", "type": "address", "hint": "Başvurucunun iletişim adresi" },
+    { "name": "metin", "type": "string", "hint": "Dilekçenin gövde metni" }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "Hitap başlığı.",
+      "required_facts": ["kurum"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "Kurum adını büyük harflerle yaz, altına tarih ve iletişim bilgilerini ekle."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "Dilekçenin konusunun tek cümlede özeti.",
+      "required_facts": ["konu"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <konu>' formatında yaz."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar ve Talepler",
+      "purpose": "Olayın anlatımı ve talep edilen sonuç.",
+      "required_facts": ["metin"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "Vatandaşın kendi anlatımını olduğu gibi kullan; karmaşık hukuki terim ekleme.",
+      "min_words": 30
+    },
+    {
+      "key": "signature_block",
+      "title": "İmza",
+      "purpose": "Vatandaşın adı-soyadı ve imzası.",
+      "required_facts": ["ad_soyad", "adres"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Saygılarımla,' ifadesinden sonra ad-soyad ve adres yaz."
+    }
+  ],
+  "safety_notes": [
+    "Bu taslak avukat incelemesi gerektirir.",
+    "Somut hukuki sonuç için dilekçeyi bir avukata inceletin."
+  ],
+  "tone_notes": [
+    "Vatandaş dostu bir dil kullanın; karmaşık hukuki terimlerden kaçının."
+  ]
+}

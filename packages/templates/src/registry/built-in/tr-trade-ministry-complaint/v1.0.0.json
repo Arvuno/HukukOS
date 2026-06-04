@@ -1,0 +1,61 @@
+{
+  "template_id": "tr-trade-ministry-complaint",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "consumer_law",
+  "workflow_type": "trade_ministry_complaint",
+  "target_authority": "TRADE_MINISTRY",
+  "tone": "lawyer_professional",
+  "title": "Ticaret Bakanlığı Şikâyeti",
+  "description": "Ticaret Bakanlığı Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü'ne yapılacak şikâyetler için iskelet.",
+  "required_fields": [
+    { "name": "ad_soyad", "type": "person", "hint": "Tüketici adı-soyadı" },
+    { "name": "tckn", "type": "string", "hint": "TC kimlik numarası" },
+    { "name": "satici", "type": "string", "hint": "Şikâyet edilen satıcı/şirket" },
+    { "name": "urun", "type": "string", "hint": "Şikâyete konu ürün veya hizmet" },
+    { "name": "sikayet_konusu", "type": "enum", "hint": "Ayıplı mal / ayıplı hizmet / sözleşme vs." }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "Bakanlık birimine yöneltilen başlık.",
+      "required_facts": ["satici"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'T.C. TİCARET BAKANLIĞI Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğü'ne yaz."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "Şikâyetin kısa özeti.",
+      "required_facts": ["sikayet_konusu", "urun"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <sikayet_konusu> kapsamında <satici> hakkında şikâyet'."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar",
+      "purpose": "Tarih, ürün, tutar, yapılan başvuruların özeti.",
+      "required_facts": [],
+      "allowed_sources": ["statute", "official_response"],
+      "citation_required": true,
+      "generator_instruction": "6502 sayılı Tüketicinin Korunması Hakkında Kanun'un ilgili maddelerine atıf yap.",
+      "min_words": 80
+    },
+    {
+      "key": "request",
+      "title": "Talep",
+      "purpose": "İdari yaptırım talebi ve/veya arabuluculuk talebi.",
+      "required_facts": [],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "Talep edilen yaptırımı ve gerekçesini tek paragrafta belirt."
+    }
+  ],
+  "safety_notes": [
+    "Bu taslak avukat incelemesi gerektirir.",
+    "Bakanlık şikâyeti tüketici hakem heyeti başvurusu için ön koşul olabilir."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "template_id": "tr-bank-internal-complaint",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "banking_complaint",
+  "workflow_type": "bank_complaint",
+  "target_authority": "BANK_INTERNAL_COMPLAINT",
+  "tone": "lawyer_professional",
+  "title": "Banka İç Şikâyet Yazısı",
+  "description": "Bankaların müşteri şikâyet birimine yapılacak yazılı başvurular için iskelet.",
+  "required_fields": [
+    { "name": "ad_soyad", "type": "person", "hint": "Müşteri adı-soyadı" },
+    { "name": "musteri_no", "type": "string", "hint": "Müşteri/hesap numarası" },
+    { "name": "banka_sube", "type": "string", "hint": "Şube adı" },
+    { "name": "sikayet_konusu", "type": "enum", "hint": "Kart aidatı / dolandırıcılık / hesap vs." }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "Banka müşteri şikâyet birimine yöneltilen başlık.",
+      "required_facts": ["banka_sube"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'<banka_sube> MÜŞTERİ ŞİKÂYET BİRİMİ'ne yaz."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "Şikâyetin kısa tanımı.",
+      "required_facts": ["sikayet_konusu"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <sikayet_konusu>' formatında yaz."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar",
+      "purpose": "Tarih, tutar, ilgili işlem kodu.",
+      "required_facts": [],
+      "allowed_sources": ["regulation", "official_response"],
+      "citation_required": true,
+      "generator_instruction": "BDDK ve TCMB düzenlemelerine atıf yap.",
+      "min_words": 60
+    },
+    {
+      "key": "request",
+      "title": "Talep",
+      "purpose": "Bankadan talep edilen aksiyon.",
+      "required_facts": [],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "Yazılı cevap ve aksiyon için 15 iş günü süre ver."
+    }
+  ],
+  "safety_notes": [
+    "Banka 20 iş günü içinde yazılı cevap vermek zorundadır (BDDK).",
+    "Olumsuz yanıt halinde BDDK ve Tüketici Hakem Heyeti yolları açılır."
+  ]
+}

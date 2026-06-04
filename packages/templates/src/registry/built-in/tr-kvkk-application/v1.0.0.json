@@ -1,0 +1,66 @@
+{
+  "template_id": "tr-kvkk-application",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "kvkk_data_protection",
+  "workflow_type": "kvkk_application",
+  "target_authority": "KVKK_AUTHORITY",
+  "tone": "lawyer_professional",
+  "title": "KVKK Başvuru Formu",
+  "description": "6698 sayılı KVKK kapsamında veri sorumlusuna yapılacak başvurular için iskelet.",
+  "required_fields": [
+    { "name": "ad_soyad", "type": "person", "hint": "Başvurucunun adı ve soyadı" },
+    { "name": "tckn", "type": "string", "hint": "TC kimlik numarası" },
+    { "name": "adres", "type": "address", "hint": "Tebligata esas adres" },
+    { "name": "veri_sorumlusu", "type": "string", "hint": "Veri sorumlusunun unvanı" },
+    { "name": "talep_turu", "type": "enum", "hint": "KVKK m.11 kapsamındaki talep türü" }
+  ],
+  "optional_fields": [
+    { "name": "eposta", "type": "string", "hint": "Elektronik tebligat adresi" }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "Veri sorumlusuna yöneltilen başvuru başlığı.",
+      "required_facts": ["veri_sorumlusu"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'<veri_sorumlusu> VERİ SORUMLUSUNA BAŞVURU' yaz."
+    },
+    {
+      "key": "legal_basis",
+      "title": "Hukuki Dayanak",
+      "purpose": "KVKK m.11 ve ilgili mevzuat referansı.",
+      "required_facts": ["talep_turu"],
+      "allowed_sources": ["statute"],
+      "citation_required": true,
+      "generator_instruction": "6698 sayılı Kanun'un 11. maddesine atıf yap."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar",
+      "purpose": "Kişisel veri işleme faaliyetinin özeti.",
+      "required_facts": ["talep_turu"],
+      "allowed_sources": ["official_response"],
+      "citation_required": false,
+      "generator_instruction": "İşlenen veriyi, işleme amacını ve faaliyeti kısaca açıkla."
+    },
+    {
+      "key": "request",
+      "title": "Talep",
+      "purpose": "KVKK m.11 kapsamındaki spesifik talep.",
+      "required_facts": [],
+      "allowed_sources": ["statute"],
+      "citation_required": true,
+      "generator_instruction": "Talebi tek cümlede, 11. madde bentlerinden hangisine dayandığını belirterek yaz."
+    }
+  ],
+  "safety_notes": [
+    "Veri sorumlusu 30 gün içinde cevap vermek zorundadır (KVKK m.13).",
+    "Cevap verilmemesi halinde KVKK Kurulu'na şikâyet yolu açılır."
+  ],
+  "tone_notes": [
+    "Teknik hukuki dil kullanın; talepleri numaralı olarak sıralayın."
+  ]
+}

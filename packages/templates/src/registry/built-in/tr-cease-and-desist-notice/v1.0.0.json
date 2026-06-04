@@ -1,0 +1,60 @@
+{
+  "template_id": "tr-cease-and-desist-notice",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "general_petition",
+  "workflow_type": "cease_and_desist_notice",
+  "target_authority": "OPPOSING_PARTY_DIRECT",
+  "tone": "lawyer_professional",
+  "title": "İhtarname",
+  "description": "Karşı tarafa yasal ihtarname göndermek için dilekçe iskeleti (noter yoluyla gönderilebilir).",
+  "required_fields": [
+    { "name": "karsi_taraf", "type": "string", "hint": "İhtarname gönderilecek kişi veya kurum" },
+    { "name": "konu", "type": "string", "hint": "İhtarname konusu" },
+    { "name": "talep", "type": "string", "hint": "Somut talep" },
+    { "name": "sure_gun", "type": "string", "hint": "Verilen süre (gün)" },
+    { "name": "gonderen", "type": "string", "hint": "İhtarnameyi gönderen kişi veya kurum" }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "İhtarname başlığı.",
+      "required_facts": ["gonderen", "karsi_taraf"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'İHTARNAME' yaz, altına tarafları belirt."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "İhtarname konusunun özeti.",
+      "required_facts": ["konu"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <konu>' formatında yaz."
+    },
+    {
+      "key": "legal_basis",
+      "title": "Hukuki Dayanak",
+      "purpose": "TBK ve ilgili mevzuat referansı.",
+      "required_facts": [],
+      "allowed_sources": ["statute"],
+      "citation_required": true,
+      "generator_instruction": "6098 sayılı TBK m.417 ve ilgili maddelere atıf yap."
+    },
+    {
+      "key": "request",
+      "title": "Talep",
+      "purpose": "Verilen süre içinde yerine getirilmesi gereken talep.",
+      "required_facts": ["talep", "sure_gun"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'<sure_gun> gün içinde yerine getirilmediği takdirde yasal yollara başvurulacaktır' ifadesini ekle."
+    }
+  ],
+  "safety_notes": [
+    "İhtarname gönderimi için noter yolu tercih edilebilir (tebligat ispatı).",
+    "Süreler karşı tarafın tebellüğ tarihinden itibaren işler."
+  ]
+}

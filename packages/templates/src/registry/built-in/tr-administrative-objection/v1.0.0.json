@@ -1,0 +1,70 @@
+{
+  "template_id": "tr-administrative-objection",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "administrative_complaint",
+  "workflow_type": "administrative_objection",
+  "target_authority": "ADMINISTRATIVE_COURT",
+  "tone": "lawyer_professional",
+  "title": "İdari İtiraz Dilekçesi",
+  "description": "İdari işlemlere karşı yapılacak itiraz dilekçesi iskeleti (idari/itiraz merciine veya idare mahkemesine).",
+  "required_fields": [
+    { "name": "ad_soyad", "type": "person", "hint": "İtiraz eden adı-soyadı" },
+    { "name": "tckn", "type": "string", "hint": "TC kimlik numarası" },
+    { "name": "adres", "type": "address", "hint": "Adres" },
+    { "name": "idari_islem", "type": "string", "hint": "İtiraz edilen idari işlem (tarih ve sayı)" },
+    { "name": "idare", "type": "string", "hint": "İşlemi yapan idare" }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "İtiraz mercii veya idare mahkemesine yöneltilen başlık.",
+      "required_facts": ["idare"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'<itiraz_mercii veya idare mahkemesi> BAŞKANLIĞI'na yaz."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "İtiraza konu idari işlem.",
+      "required_facts": ["idari_islem"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <idari_islem> işlemine itiraz' formatında yaz."
+    },
+    {
+      "key": "legal_basis",
+      "title": "Hukuki Dayanak",
+      "purpose": "2577 sayılı İdari Yargılama Usulü Kanunu ve ilgili maddeler.",
+      "required_facts": [],
+      "allowed_sources": ["statute", "precedent"],
+      "citation_required": true,
+      "generator_instruction": "2577 s. Kanun m.7, m.11 ve ilgili düzenlemelere atıf yap."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar ve İtiraz Sebepleri",
+      "purpose": "İdari işlemin neden hukuka aykırı olduğu.",
+      "required_facts": [],
+      "allowed_sources": ["statute", "precedent"],
+      "citation_required": true,
+      "generator_instruction": "Yetki, şekil, sebep, konu unsurlarından hangisine aykırılık varsa onu belirt.",
+      "min_words": 120
+    },
+    {
+      "key": "request",
+      "title": "Talep",
+      "purpose": "İtirazın kabulü ve işlemin iptali/yürütmenin durdurulması.",
+      "required_facts": [],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "Yürütmenin durdurulması talebini ayrıca ve gerekçelendirerek yaz."
+    }
+  ],
+  "safety_notes": [
+    "İdari itiraz süreleri işlemin tebliğinden itibaren 60 gündür (genel kural).",
+    "Bazı işlemlere karşı doğrudan dava açılır; itiraz zorunlu değildir."
+  ]
+}

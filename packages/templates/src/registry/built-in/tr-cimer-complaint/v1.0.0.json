@@ -1,0 +1,70 @@
+{
+  "template_id": "tr-cimer-complaint",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "administrative_complaint",
+  "workflow_type": "cimer_complaint",
+  "target_authority": "CIMER",
+  "tone": "lawyer_professional",
+  "title": "CIMER Şikâyet Dilekçesi",
+  "description": "Cumhurbaşkanlığı İletişim Merkezi (CIMER) üzerinden yapılacak kamu kurumu şikâyetleri için dilekçe iskeleti.",
+  "required_fields": [
+    { "name": "ad_soyad", "type": "person", "hint": "Başvurucunun adı ve soyadı" },
+    { "name": "tckn", "type": "string", "hint": "11 haneli TC kimlik numarası", "example": "12345678901" },
+    { "name": "adres", "type": "address", "hint": "İletişim adresi" },
+    { "name": "kategori", "type": "enum", "hint": "Şikâyet kategorisi" },
+    { "name": "kurum", "type": "string", "hint": "Şikâyet edilen kamu kurumu" },
+    { "name": "olay_ozeti", "type": "string", "hint": "Olayın özeti (maks. 2000 karakter)" }
+  ],
+  "optional_fields": [
+    { "name": "eposta", "type": "string", "hint": "E-posta adresi" },
+    { "name": "telefon", "type": "string", "hint": "Telefon numarası" }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "CIMER'in istediği başlık formatı.",
+      "required_facts": ["ad_soyad", "tckn"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "CIMER başlığını 'CUMHURBAŞKANLIĞI İLETİŞİM MERKEZİ' olarak yaz, altına 'ŞİKÂYET DİLEKÇESİ' ekle."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "Şikâyetin konusunu tek cümlede belirtir.",
+      "required_facts": ["kategori", "kurum"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <kategori> kapsamında <kurum> hakkında şikâyet' formatında yaz."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar",
+      "purpose": "Olayın kronolojik özeti.",
+      "required_facts": ["olay_ozeti"],
+      "allowed_sources": ["regulation", "official_response"],
+      "citation_required": true,
+      "generator_instruction": "Madde madde, tarih sırasına göre yaz.",
+      "min_words": 50,
+      "max_words": 500
+    },
+    {
+      "key": "request",
+      "title": "Talep",
+      "purpose": "Beklenen sonucu belirtir.",
+      "required_facts": [],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Gereğinin yapılmasını saygılarımla arz ederim.' ile bitir."
+    }
+  ],
+  "safety_notes": [
+    "Bu taslak avukat incelemesi gerektirir.",
+    "CIMER şikâyetleri yargı yolu açmaz; bilgilendirme amaçlıdır."
+  ],
+  "tone_notes": [
+    "Resmi ancak vatandaşa anlaşılır bir dil tercih edin."
+  ]
+}

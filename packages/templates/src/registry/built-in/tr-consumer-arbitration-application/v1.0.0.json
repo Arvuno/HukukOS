@@ -1,0 +1,61 @@
+{
+  "template_id": "tr-consumer-arbitration-application",
+  "version": "1.0.0",
+  "jurisdiction": "TR",
+  "domain": "consumer_law",
+  "workflow_type": "consumer_arbitration_application",
+  "target_authority": "CONSUMER_ARBITRATION_COMMITTEE",
+  "tone": "lawyer_professional",
+  "title": "Tüketici Hakem Heyeti Başvurusu",
+  "description": "İl/ilçe tüketici hakem heyetlerine yapılacak başvurular için dilekçe iskeleti.",
+  "required_fields": [
+    { "name": "ad_soyad", "type": "person", "hint": "Tüketici adı-soyadı" },
+    { "name": "tckn", "type": "string", "hint": "TC kimlik numarası" },
+    { "name": "adres", "type": "address", "hint": "Adres" },
+    { "name": "satici", "type": "string", "hint": "Satıcı/şirket" },
+    { "name": "uyusmazlik_tutari", "type": "money", "hint": "TL cinsinden uyuşmazlık tutarı" }
+  ],
+  "sections": [
+    {
+      "key": "header",
+      "title": "Başlık",
+      "purpose": "Yetkili hakem heyetine yöneltilen başlık.",
+      "required_facts": ["satici"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'<il/ilçe> TÜKETİCİ HAKEM HEYETİ BAŞKANLIĞI'na yaz."
+    },
+    {
+      "key": "subject",
+      "title": "Konu",
+      "purpose": "Uyuşmazlığın tek cümlelik özeti.",
+      "required_facts": ["satici", "uyusmazlik_tutari"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "'Konu: <satici> ile yaşanan <konu> uyuşmazlığı'."
+    },
+    {
+      "key": "facts",
+      "title": "Olaylar",
+      "purpose": "Sözleşme, teslimat, ayıp, iade girişimi.",
+      "required_facts": [],
+      "allowed_sources": ["statute", "regulation"],
+      "citation_required": true,
+      "generator_instruction": "6502 s. Kanun m.11 ve ilgili yönetmeliklere atıf yap.",
+      "min_words": 100
+    },
+    {
+      "key": "claims",
+      "title": "Talep Sonucu",
+      "purpose": "Hakem heyetinden talep edilen karar.",
+      "required_facts": ["uyusmazlik_tutari"],
+      "allowed_sources": [],
+      "citation_required": false,
+      "generator_instruction": "Talep edilen tutarı ve faiz başlangıcını açıkça yaz."
+    }
+  ],
+  "safety_notes": [
+    "2026 yılı için 104.000 TL'ye kadar olan uyuşmazlıklar ilçe, üstü il hakem heyetindedir.",
+    "Başvuru öncesi satıcıya yazılı başvuru yapılması tavsiye edilir."
+  ]
+}
