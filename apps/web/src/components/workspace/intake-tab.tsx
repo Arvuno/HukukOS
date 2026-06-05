@@ -113,12 +113,7 @@ export function IntakeTab({ matterId }: IntakeTabProps) {
       {showComposer && (
         <IntakeComposer
           matterId={matterId}
-          onSubmitted={(runId) => {
-            setPinnedRunId(runId);
-            start.mutate(undefined, {
-              onSuccess: (run) => setPinnedRunId(run.id),
-            });
-          }}
+          onSubmitted={(runId) => setPinnedRunId(runId)}
         />
       )}
 
