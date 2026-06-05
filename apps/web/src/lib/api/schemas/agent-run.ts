@@ -1,22 +1,25 @@
 import { z } from 'zod';
 import { Id, IsoDateString, NonEmptyString } from './common';
 
-// Engine-aligned step kinds (from @hukukos/agent-engine).
+// Engine-aligned step kinds (from @hukukos/agent-engine). Exact subset —
+// hand-mirrored (no engine import in browser bundle).
 export const StepKind = z.enum([
-  'intake', 'clarify', 'classify', 'evidence_check',
-  'retrieve', 'draft', 'validate', 'finalize',
+  'classify', 'intake', 'evidence_check', 'retrieve', 'draft',
+  'validate', 'review', 'export', 'clarify', 'tool', 'wait', 'subagent',
 ]);
 export type StepKindT = z.infer<typeof StepKind>;
 
-// Engine-aligned run status.
+// Engine-aligned run status. Exact subset of KNOWN_RUN_STATUSES.
 export const RunStatus = z.enum([
-  'pending', 'running', 'succeeded', 'failed', 'cancelled', 'needs_input',
+  'pending', 'running', 'awaiting_user', 'awaiting_lawyer',
+  'succeeded', 'failed', 'cancelled',
 ]);
 export type RunStatusT = z.infer<typeof RunStatus>;
 
-// Engine-aligned step status.
+// Engine-aligned step status. Exact subset of KNOWN_STEP_STATUSES.
 export const StepStatus = z.enum([
   'pending', 'running', 'succeeded', 'failed', 'skipped',
+  'awaiting_user', 'awaiting_lawyer',
 ]);
 export type StepStatusT = z.infer<typeof StepStatus>;
 
@@ -33,7 +36,7 @@ export const AgentStep = z.object({
   kind: StepKind,
   label: NonEmptyString,
   status: StepStatus,
-  startedAt: IsoDateString.optional(),
+  startedAt: IsoDateString,
   finishedAt: IsoDateString.optional(),
   durationMs: z.number().int().nonnegative().optional(),
   error: z.string().optional(),
@@ -49,11 +52,15 @@ export const AgentRun = z.object({
   persona: Persona,
   workflow: NonEmptyString,
   status: RunStatus,
-  inputSnapshot: z.unknown().optional(),
-  outputSnapshot: z.unknown().optional(),
+  inputSnapshot: z
+    .object({ capturedAt: IsoDateString, value: z.unknown() })
+    .optional(),
+  outputSnapshot: z
+    .object({ capturedAt: IsoDateString, value: z.unknown() })
+    .optional(),
   warnings: z.array(z.string()).default([]),
   errors: z.array(z.string()).default([]),
-  confidence: z.number().min(0).max(1).optional(),
+  confidence: z.number().min(0).max(1),
   createdAt: IsoDateString,
   startedAt: IsoDateString.optional(),
   finishedAt: IsoDateString.optional(),
