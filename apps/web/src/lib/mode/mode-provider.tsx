@@ -50,6 +50,10 @@ export function ModeProvider({ children }: { children: ReactNode }) {
   }, [mode, setMode]);
 
   useEffect(() => {
+    // We write the dataset both in setMode (synchronous, avoids a one-frame
+    // flash with stale density) and in this effect (covers initial hydration
+    // from localStorage and any non-setMode mode changes). The double-write
+    // is cheap and idempotent.
     if (hydrated && typeof document !== 'undefined') {
       document.documentElement.dataset['mode'] = mode;
       document.documentElement.dataset['density'] = densityFor(mode);
