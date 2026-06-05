@@ -8,6 +8,10 @@ export interface ModeStrings {
   modeToggleLawyer: string;
   /** Tooltip on the toggle */
   modeToggleHint: string;
+  /** Tooltip on the toggle when the next mode is citizen */
+  modeToggleSwitchToCitizen: string;
+  /** Tooltip on the toggle when the next mode is lawyer */
+  modeToggleSwitchToLawyer: string;
   /** Citizen-facing primary CTA on a draft document */
   downloadDraftCta: string;
   /** Lawyer-facing primary CTA on a draft document */

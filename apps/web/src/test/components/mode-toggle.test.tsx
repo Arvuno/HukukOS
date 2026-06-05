@@ -45,4 +45,33 @@ describe('ModeToggle', () => {
     });
     expect(window.localStorage.getItem('hukukos.mode')).toBe('lawyer');
   });
+
+  // FOOTGUN-3 regression tests — protect the dataset wiring that
+  // apps/web/src/app/globals.css [data-density=...] rules depend on.
+  it('reads initial mode from localStorage on mount', () => {
+    window.localStorage.setItem('hukukos.mode', 'lawyer');
+    render(
+      <ModeProvider>
+        <ModeToggle />
+      </ModeProvider>,
+    );
+    const button = screen.getByTestId('mode-toggle');
+    expect(button).toHaveAttribute('data-mode', 'lawyer');
+    expect(document.documentElement.getAttribute('data-mode')).toBe('lawyer');
+    expect(document.documentElement.getAttribute('data-density')).toBe('compact');
+  });
+
+  it('writes data-mode and data-density to <html> on toggle', () => {
+    render(
+      <ModeProvider>
+        <ModeToggle />
+      </ModeProvider>,
+    );
+    expect(document.documentElement.getAttribute('data-density')).toBe('comfortable');
+    act(() => {
+      fireEvent.click(screen.getByTestId('mode-toggle'));
+    });
+    expect(document.documentElement.getAttribute('data-mode')).toBe('lawyer');
+    expect(document.documentElement.getAttribute('data-density')).toBe('compact');
+  });
 });

@@ -10,6 +10,7 @@ export function ModeToggle() {
   const { mode, toggle, isLawyer } = useMode();
   const current = strings[mode];
   const next = isLawyer ? current.modeToggleCitizen : current.modeToggleLawyer;
+  const tooltip = isLawyer ? current.modeToggleSwitchToCitizen : current.modeToggleSwitchToLawyer;
 
   return (
     <TooltipProvider delayDuration={150}>
@@ -31,7 +32,7 @@ export function ModeToggle() {
             </span>
           </Button>
         </TooltipTrigger>
-        <TooltipContent side="bottom">{next} moduna geç</TooltipContent>
+        <TooltipContent side="bottom">{tooltip}</TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );
