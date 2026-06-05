@@ -1,0 +1,25 @@
+{
+  "AppShell": {
+    "brand": "HukukOS",
+    "version": "v0.2.0 · Draft",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Sidebar": {
+    "navLabel": "Side menu",
+    "pano": "Dashboard",
+    "isler": "Matters",
+    "kaynakYonetimi": "Legal Sources",
+    "ayarlar": "Settings",
+    "apiAnahtarlari": "API Keys"
+  },
+  "Topbar": {
+    "search": "Search",
+    "user": "Account"
+  },
+  "Common": {
+    "tr": "Türkçe",
+    "en": "English",
+    "language": "Language"
+  }
+}

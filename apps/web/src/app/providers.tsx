@@ -6,6 +6,7 @@ import { useState, type ReactNode } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { ModeProvider } from '@/lib/mode';
 import { MSWProvider } from '@/mocks/provider';
+import { LangProvider } from '@/i18n/lang-provider';
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
@@ -22,10 +23,12 @@ export function Providers({ children }: { children: ReactNode }) {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <QueryClientProvider client={queryClient}>
         <ModeProvider>
-          <MSWProvider>
-            {children}
-            <Toaster richColors position="top-right" />
-          </MSWProvider>
+          <LangProvider>
+            <MSWProvider>
+              {children}
+              <Toaster richColors position="top-right" />
+            </MSWProvider>
+          </LangProvider>
         </ModeProvider>
       </QueryClientProvider>
     </ThemeProvider>

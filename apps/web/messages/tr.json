@@ -1,0 +1,25 @@
+{
+  "AppShell": {
+    "brand": "HukukOS",
+    "version": "v0.2.0 · Taslak",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat"
+  },
+  "Sidebar": {
+    "navLabel": "Yan menü",
+    "pano": "Pano",
+    "isler": "İşler",
+    "kaynakYonetimi": "Kaynak Yönetimi",
+    "ayarlar": "Ayarlar",
+    "apiAnahtarlari": "API Anahtarları"
+  },
+  "Topbar": {
+    "search": "Ara",
+    "user": "Hesap"
+  },
+  "Common": {
+    "tr": "Türkçe",
+    "en": "English",
+    "language": "Dil"
+  }
+}

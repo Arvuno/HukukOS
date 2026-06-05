@@ -3,30 +3,28 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { Briefcase, KeyRound, LayoutDashboard, Library, Menu, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
-const items = [
-  { href: '/pano', label: 'Pano', icon: LayoutDashboard },
-  { href: '/isler', label: 'İşler', icon: Briefcase },
-  { href: '/kaynak-yonetimi', label: 'Kaynak Yönetimi', icon: Library },
-  { href: '/ayarlar', label: 'Ayarlar', icon: Settings },
-  { href: '/api-anahtarlari', label: 'API Anahtarları', icon: KeyRound },
-] as const;
+type Item = { href: string; icon: React.ComponentType<{ className?: string }>; key: 'pano' | 'isler' | 'kaynakYonetimi' | 'ayarlar' | 'apiAnahtarlari' };
+
+const items: Item[] = [
+  { href: '/pano', icon: LayoutDashboard, key: 'pano' },
+  { href: '/isler', icon: Briefcase, key: 'isler' },
+  { href: '/kaynak-yonetimi', icon: Library, key: 'kaynakYonetimi' },
+  { href: '/ayarlar', icon: Settings, key: 'ayarlar' },
+  { href: '/api-anahtarlari', icon: KeyRound, key: 'apiAnahtarlari' },
+];
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const t = useTranslations('Sidebar');
+  const tApp = useTranslations('AppShell');
 
-  // Close the sheet whenever the route changes.
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -34,12 +32,7 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Menüyü aç"
-          className="md:hidden"
-        >
+        <Button variant="ghost" size="icon" aria-label={tApp('openMenu')} className="md:hidden">
           <Menu className="h-5 w-5" aria-hidden />
         </Button>
       </SheetTrigger>
@@ -47,13 +40,10 @@ export function MobileNav() {
         <SheetHeader className="border-b border-border px-4 py-3">
           <SheetTitle className="font-serif text-base">
             <span aria-hidden className="mr-2 inline-block h-4 w-4 rounded-sm bg-primary align-middle" />
-            HukukOS
+            {tApp('brand')}
           </SheetTitle>
         </SheetHeader>
-        <nav
-          aria-label="Yan menü"
-          className="flex-1 space-y-1 overflow-y-auto p-2 font-sans text-sm"
-        >
+        <nav aria-label={t('navLabel')} className="flex-1 space-y-1 overflow-y-auto p-2 font-sans text-sm">
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + '/');
             return (
@@ -68,13 +58,13 @@ export function MobileNav() {
                 )}
               >
                 <item.icon className="h-4 w-4" aria-hidden />
-                {item.label}
+                {t(item.key)}
               </Link>
             );
           })}
         </nav>
         <div className="border-t border-border p-3 font-sans text-[10px] uppercase tracking-wider text-muted-foreground">
-          v0.2.0 · Taslak
+          {tApp('version')}
         </div>
       </SheetContent>
     </Sheet>
