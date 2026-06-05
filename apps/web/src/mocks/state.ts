@@ -55,6 +55,14 @@ export function scheduleAdvance(id: string): void {
   if (!timer) startScriptedRun();
 }
 
+/** Stops the scripted tick interval. Pair with startScriptedRun() in test cleanup. */
+export function stopScriptedRun(): void {
+  if (timer) {
+    clearInterval(timer);
+    timer = null;
+  }
+}
+
 export function getRun(id: string): AgentRunT | undefined {
   return state.get(id);
 }

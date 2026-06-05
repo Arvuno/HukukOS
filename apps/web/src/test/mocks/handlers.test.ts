@@ -1,12 +1,16 @@
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { setupServer } from 'msw/node';
 import { handlers } from '@/mocks/handlers';
+import { stopScriptedRun } from '@/mocks/state';
 
 const server = setupServer(...handlers);
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+afterAll(() => {
+  server.close();
+  stopScriptedRun();
+});
 
 const BASE = process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:8132';
 
