@@ -15,16 +15,13 @@ interface Props {
   storageKey: string;
 }
 
-// Forward-looking hooks for the form/draft-persistence task (Task 24).
-// Uncomment when wiring draft load/save:
-// const STORAGE_VERSION = 1;
-// interface Draft { version: number; step: number; data: Record<string, unknown> }
-
+// Note: data state and draft persistence live in the consuming form (e.g.
+// WizardForm). The shell is a renderer/progressor; it only clears the
+// localStorage entry at submission time.
 export function WizardShell({ steps, onComplete, onCancel, storageKey }: Props) {
   const { mode } = useMode();
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
-  const [_data, _setData] = useState<Record<string, unknown>>({});
 
   const total = steps.length;
   const progress = ((step + 1) / total) * 100;
