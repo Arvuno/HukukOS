@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light — warm parchment + ink blue */
+    --background: 40 30% 98%;
+    --foreground: 220 25% 12%;
+    --card: 40 30% 100%;
+    --card-foreground: 220 25% 12%;
+    --popover: 40 30% 100%;
+    --popover-foreground: 220 25% 12%;
+    --primary: 220 40% 28%;
+    --primary-foreground: 40 50% 96%;
+    --secondary: 40 25% 94%;
+    --secondary-foreground: 220 25% 18%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 220 12% 42%;
+    --accent: 40 60% 88%;
+    --accent-foreground: 220 30% 18%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 40 50% 96%;
+    --success: 145 50% 38%;
+    --success-foreground: 40 50% 96%;
+    --warning: 38 90% 48%;
+    --warning-foreground: 220 30% 14%;
+    --border: 40 15% 86%;
+    --input: 40 15% 86%;
+    --ring: 220 40% 28%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 22% 9%;
+    --foreground: 40 25% 94%;
+    --card: 222 22% 11%;
+    --card-foreground: 40 25% 94%;
+    --popover: 222 22% 11%;
+    --popover-foreground: 40 25% 94%;
+    --primary: 220 50% 70%;
+    --primary-foreground: 222 30% 10%;
+    --secondary: 222 18% 18%;
+    --secondary-foreground: 40 25% 94%;
+    --muted: 222 18% 16%;
+    --muted-foreground: 40 12% 65%;
+    --accent: 40 35% 28%;
+    --accent-foreground: 40 50% 92%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 40 50% 96%;
+    --success: 145 45% 55%;
+    --success-foreground: 222 30% 10%;
+    --warning: 38 80% 60%;
+    --warning-foreground: 222 30% 10%;
+    --border: 222 18% 20%;
+    --input: 222 18% 20%;
+    --ring: 220 50% 70%;
+  }
+
+  * { @apply border-border; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-serif;
+    font-feature-settings: 'ss01', 'liga', 'kern';
+  }
+
+  /* Density modes (set on workspace root via data attribute) */
+  [data-density='comfortable'] { font-size: 16px; }
+  [data-density='compact'] { font-size: 14px; }
+
+  /* Skip-link for a11y */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
