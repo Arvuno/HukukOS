@@ -26,6 +26,6 @@ export const documents = {
   versions: (id: string, signal?: AbortSignal) =>
     request(z.array(DocumentVersion), 'GET', `/v1/documents/${id}/versions`, undefined, { signal }),
 
-  export: (id: string, body: ExportRequestT) =>
-    request(ExportResponse, 'POST', `/v1/documents/${id}/export`, body),
+  export: (id: string, body: ExportRequestT, signal?: AbortSignal) =>
+    request(ExportResponse, 'POST', `/v1/documents/${id}/export`, body, { signal }),
 };

@@ -2,6 +2,9 @@ import type { z, ZodType } from 'zod';
 
 const BASE = (typeof window !== 'undefined' ? window.location.origin : process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:8132');
 
+/** Public so other modules (e.g. agent-runs.eventsUrl) can build absolute URLs against the same origin. */
+export const getApiBase = (): string => BASE;
+
 export class ApiClientError extends Error {
   constructor(
     public status: number,
