@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Briefcase, KeyRound, LayoutDashboard, Library, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useMode } from '@/lib/mode';
 
 const items = [
   { href: '/pano', label: 'Pano', icon: LayoutDashboard },
@@ -16,12 +15,10 @@ const items = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { mode } = useMode();
 
   return (
     <aside
       aria-label="Yan menü"
-      data-mode={mode}
       className="hidden w-60 shrink-0 border-r border-border bg-card md:flex md:flex-col"
     >
       <div className="flex h-14 items-center border-b border-border px-4">
@@ -30,14 +27,19 @@ export function Sidebar() {
           HukukOS
         </Link>
       </div>
-      <nav className="flex-1 space-y-1 p-2 font-sans text-sm">
+      <nav aria-label="Yan menü" className="flex-1 space-y-1 overflow-y-auto p-2 font-sans text-sm">
         {items.map((item) => {
+          // Match exact route OR any nested path. Works for trailing slashes
+          // and for nested routes (e.g. /pano/abc). Does NOT match prefix
+          // collisions like /isler matching /islerim-yok because of the
+          // trailing-slash guard.
           const active = pathname === item.href || pathname.startsWith(item.href + '/');
           return (
             <Link
               key={item.href}
               href={item.href}
               data-active={active}
+              aria-current={active ? 'page' : undefined}
               className={cn(
                 'flex items-center gap-2 rounded-md px-3 py-2 text-foreground/80 transition-colors hover:bg-muted',
                 active && 'bg-muted font-medium text-foreground',
