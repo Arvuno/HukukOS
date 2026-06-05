@@ -25,8 +25,8 @@ export function SafetySection() {
         </Card>
         <Card>
           <CardHeader>
-            <div className="flex items-center gap-2 text-warning">
-              <AlertTriangle className="h-5 w-5" aria-hidden />
+            <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
+              <AlertTriangle className="h-5 w-5 text-warning" aria-hidden />
               <CardTitle>Uydurma alıntı yok</CardTitle>
             </div>
             <CardDescription>Alıntılar yalnızca doğrulanmış kaynaklardan gelir.</CardDescription>

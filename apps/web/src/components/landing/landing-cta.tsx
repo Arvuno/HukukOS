@@ -14,7 +14,7 @@ export function LandingCTA() {
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Button asChild size="lg">
-          <Link href="/giris">Başla <ArrowRight className="ml-2 h-4 w-4" /></Link>
+          <Link href="/giris">Başla <ArrowRight className="ml-2 h-4 w-4" aria-hidden /></Link>
         </Button>
         <Button asChild size="lg" variant="secondary">
           <Link href="/isler">İşleri gör</Link>

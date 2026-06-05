@@ -30,8 +30,8 @@ export function SourceGroundedSection() {
             <blockquote className="border-l-2 border-primary/40 pl-4 font-serif italic text-foreground/80">
               "Belirsiz süreli hizmet sözleşmesinin feshinden önce, bildirim süresi kadar beklenir."
             </blockquote>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-success/10 px-2.5 py-1 font-sans text-xs text-success">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" /> Yüksek güven
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-success px-2.5 py-1 font-sans text-xs text-success-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-success-foreground" /> Yüksek güven
             </p>
           </CardContent>
         </Card>

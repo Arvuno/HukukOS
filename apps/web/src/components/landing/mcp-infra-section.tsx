@@ -47,7 +47,7 @@ export function MCPInfraSection() {
             <CardDescription>TypeScript ve Python istemcileri.</CardDescription>
           </CardHeader>
           <CardContent className="font-mono text-xs">
-            <code>import {'{ HukukOS }'} from '@hukukos/sdk'</code>
+            <code>{`import { HukukOS } from '@hukukos/sdk'`}</code>
           </CardContent>
         </Card>
       </div>

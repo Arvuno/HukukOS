@@ -79,6 +79,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    /* Sticky marketing header is 4rem (h-16) — offset anchor scroll so
+       section headings are not hidden behind it. */
+    scroll-padding-top: 5rem;
   }
 
   body {

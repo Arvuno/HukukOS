@@ -18,7 +18,7 @@ export function Hero() {
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Button asChild size="lg">
           <Link href="/giris">
-            Taslak sorgu başlat <ArrowRight className="ml-2 h-4 w-4" />
+            Taslak sorgu başlat <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
           </Link>
         </Button>
         <Button asChild size="lg" variant="secondary">
