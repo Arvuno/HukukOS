@@ -2,15 +2,11 @@
 
 import { useState } from 'react';
 import { use } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { useAgentRunsForMatter, useAgentRun } from '@/lib/hooks';
 import { LoadingSkeleton, ErrorState, EmptyState } from '@/components/states';
 import { TimelineStepList } from '@/components/timeline';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { agentRuns } from '@/lib/api';
 
 export default function AgentRunPage({ params }: { params: Promise<{ matterId: string }> }) {
   const { matterId } = use(params);
@@ -18,16 +14,6 @@ export default function AgentRunPage({ params }: { params: Promise<{ matterId: s
   const active = runs.data?.find((r) => r.status === 'running') ?? runs.data?.[0];
   const detail = useAgentRun(active?.id);
   const [selected, setSelected] = useState<string | undefined>();
-  const qc = useQueryClient();
-  const advance = useMutation({
-    mutationFn: ({ stepId, action }: { stepId: string; action: 'approve' | 'reject' | 'edit' | 'skip' }) =>
-      agentRuns.advance(active!.id, { stepId, action }),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['agent-run', active!.id] });
-      qc.invalidateQueries({ queryKey: ['agent-runs', 'matter', matterId] });
-      toast.success('Adım güncellendi');
-    },
-  });
 
   if (runs.isLoading) return <LoadingSkeleton shape="detail" />;
   if (runs.isError) return <ErrorState code="FETCH_FAILED" message="Ajan çalışmaları yüklenemedi." />;
@@ -78,12 +64,6 @@ export default function AgentRunPage({ params }: { params: Promise<{ matterId: s
                       {selectedStep.toolCalls.map((tc, i) => <li key={i}>· {tc.tool}</li>)}
                     </ul>
                   </details>
-                )}
-                {selectedStep.status === 'needs_input' && (
-                  <div className="flex gap-2 pt-2">
-                    <Button size="sm" onClick={() => advance.mutate({ stepId: selectedStep.id, action: 'approve' })}>Onayla</Button>
-                    <Button size="sm" variant="secondary" onClick={() => advance.mutate({ stepId: selectedStep.id, action: 'skip' })}>Atla</Button>
-                  </div>
                 )}
               </div>
             ) : (

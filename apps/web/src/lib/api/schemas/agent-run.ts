@@ -79,12 +79,3 @@ export const StartAgentRun = z.object({
   config: z.record(z.string(), z.unknown()).optional(),
 });
 export type StartAgentRunT = z.infer<typeof StartAgentRun>;
-
-// Keep the legacy AdvanceInput export for now (it will be removed in Task 1.2
-// when the client is migrated). Stays for any straggler imports.
-export const AdvanceInput = z.object({
-  stepId: Id,
-  action: z.enum(['approve', 'reject', 'edit', 'skip']),
-  payload: z.record(z.string(), z.unknown()).optional(),
-});
-export type AdvanceInputT = z.infer<typeof AdvanceInput>;

@@ -1,11 +1,18 @@
-import type { z } from 'zod';
 import { request } from './client';
-import { type AdvanceInput, AgentRun, AgentRunList } from './schemas/agent-run';
+import { AgentRun, AgentRunList } from './schemas/agent-run';
+import type { StartAgentRunT } from './schemas/agent-run';
 
 export const agentRuns = {
   listForMatter: (matterId: string, signal?: AbortSignal) =>
-    request(AgentRunList, 'GET', `/matters/${matterId}/agent-runs`, undefined, { signal }),
-  get: (id: string, signal?: AbortSignal) => request(AgentRun, 'GET', `/agent-runs/${id}`, undefined, { signal }),
-  advance: (id: string, body: z.infer<typeof AdvanceInput>) =>
-    request(AgentRun, 'POST', `/agent-runs/${id}/advance`, body),
+    request(AgentRunList, 'GET', `/v1/matters/${matterId}/agent-runs`, undefined, { signal }),
+
+  get: (id: string, signal?: AbortSignal) =>
+    request(AgentRun, 'GET', `/v1/agent-runs/${id}`, undefined, { signal }),
+
+  start: (matterId: string, body: StartAgentRunT, signal?: AbortSignal) =>
+    request(AgentRun, 'POST', `/v1/matters/${matterId}/agent-runs`, body, { signal }),
+
+  /** Build the SSE URL — used by useAgentRunStream (Task 1.4). */
+  eventsUrl: (id: string) =>
+    `${typeof window !== 'undefined' ? window.location.origin : ''}/v1/agent-runs/${id}/events`,
 };

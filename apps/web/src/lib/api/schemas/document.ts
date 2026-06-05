@@ -42,3 +42,14 @@ export const ExportResponse = z.object({
   expiresAt: IsoDateString,
 });
 export type ExportResponseT = z.infer<typeof ExportResponse>;
+
+export const DocumentVersion = z.object({
+  id: Id,
+  documentId: Id,
+  version: z.number().int().positive(),
+  bodyJson: z.record(z.string(), z.unknown()).default({}),
+  plainText: z.string().nullable().optional(),
+  createdBy: z.string().uuid().optional(),
+  createdAt: IsoDateString,
+});
+export type DocumentVersionT = z.infer<typeof DocumentVersion>;
