@@ -1,6 +1,6 @@
 import type { z, ZodType } from 'zod';
 
-const BASE = (typeof window !== 'undefined' ? '' : process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:8132');
+const BASE = (typeof window !== 'undefined' ? window.location.origin : process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:8132');
 
 export class ApiClientError extends Error {
   constructor(
