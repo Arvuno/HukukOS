@@ -7,9 +7,10 @@ import { LoadingSkeleton, ErrorState, EmptyState } from '@/components/states';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { FileText, Folder, History, Sparkles, ArrowRight } from 'lucide-react';
+import { FileText, Folder, History, ArrowRight } from 'lucide-react';
 import { strings } from '@/lib/i18n/strings';
 import { useMode } from '@/lib/mode';
+import type { Party } from '@/lib/api/schemas/matter';
 
 export default function WorkspaceOverviewPage({ params }: { params: Promise<{ matterId: string }> }) {
   const { matterId } = use(params);
@@ -24,34 +25,17 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
   if (matter.isError || !matter.data) return <ErrorState code="NOT_FOUND" message="İş bulunamadı." />;
 
   const m = matter.data;
-  const activeRun = runs.data?.find((r) => r.status === 'running');
+  const dsl = (m.structuredDslJson ?? {}) as Record<string, unknown>;
+  const parties = (dsl.parties as Party[] | undefined) ?? [];
+  const summary = dsl.summary as string | undefined;
   const totalCitations = citations.data?.reduce((acc, g) => acc + g.citations.length, 0) ?? 0;
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-serif text-3xl font-semibold tracking-tight">Genel</h1>
-        {m.summary && <p className="mt-2 max-w-2xl text-pretty text-muted-foreground">{m.summary}</p>}
+        {summary && <p className="mt-2 max-w-2xl text-pretty text-muted-foreground">{summary}</p>}
       </div>
-
-      {activeRun && (
-        <Card className="border-primary/30 bg-primary/5">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <div className="flex items-center gap-2 text-primary">
-              <Sparkles className="h-4 w-4" aria-hidden />
-              <CardTitle className="text-base">Ajan şu anda çalışıyor</CardTitle>
-            </div>
-            <Button asChild size="sm" variant="ghost">
-              <Link href={`/isler/${m.id}/akis`}>Akışı aç <ArrowRight className="ml-1 h-3 w-3" aria-hidden /></Link>
-            </Button>
-          </CardHeader>
-          <CardContent>
-            <p className="font-sans text-sm">
-              {activeRun.steps.filter((s) => s.status === 'complete').length} / {activeRun.steps.length} adım tamamlandı.
-            </p>
-          </CardContent>
-        </Card>
-      )}
 
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
@@ -115,7 +99,7 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
       <div>
         <h2 className="mb-3 font-serif text-lg font-semibold">Taraflar</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          {m.parties.map((p) => (
+          {parties.map((p) => (
             <Card key={p.id}>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">{p.name}</CardTitle>
