@@ -1,3 +1,10 @@
-// Resource schema barrel. Task 7 only ships the common schema;
-// Task 8 adds matter, agent-run, citation, document, source, template, setting, mcp-token.
+// Resource schema barrel.
 export * from './common';
+export * from './matter';
+export * from './agent-run';
+export * from './citation';
+export * from './document';
+export * from './source';
+export * from './template';
+export * from './setting';
+export * from './mcp-token';
