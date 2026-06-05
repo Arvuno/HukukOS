@@ -6,7 +6,7 @@ import type { DocumentT } from '@/lib/api/schemas/document';
 
 export function useDocument(id: string | undefined) {
   return useQuery<DocumentT>({
-    queryKey: ['document', id],
+    queryKey: ['documents', id],
     queryFn: ({ signal }) => documents.get(id!, signal),
     enabled: Boolean(id),
   });

@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { request } from './client';
-import { AdvanceInput, AgentRun, AgentRunList } from './schemas/agent-run';
+import { type AdvanceInput, AgentRun, AgentRunList } from './schemas/agent-run';
 
 export const agentRuns = {
   listForMatter: (matterId: string, signal?: AbortSignal) =>

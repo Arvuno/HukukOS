@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { request } from './client';
-import { Document, DocumentList, ExportRequest, ExportResponse } from './schemas/document';
+import { Document, DocumentList, type ExportRequest, ExportResponse } from './schemas/document';
 
 export const documents = {
   listForMatter: (matterId: string, signal?: AbortSignal) =>

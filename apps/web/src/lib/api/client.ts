@@ -1,4 +1,4 @@
-import { z, type ZodType } from 'zod';
+import type { z, ZodType } from 'zod';
 
 const BASE = (typeof window !== 'undefined' ? '' : process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:8132');
 
@@ -45,7 +45,6 @@ export async function request<TSchema extends ZodType>(
 
   const res = await fetch(url, init);
   if (!res.ok) {
-    if (res.status === 204) return undefined as z.infer<TSchema>;
     const json = (await res.json().catch(() => ({}))) as { code?: string; message?: string; details?: Record<string, unknown> };
     throw new ApiClientError(res.status, json.code ?? 'UNKNOWN', json.details);
   }

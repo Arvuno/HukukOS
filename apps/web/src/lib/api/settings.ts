@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import { request } from './client';
-import { Settings, SettingsPatch } from './schemas/setting';
+import { Settings, type SettingsPatch } from './schemas/setting';
 
 export const settings = {
   get: (signal?: AbortSignal) => request(Settings, 'GET', '/settings', undefined, { signal }),

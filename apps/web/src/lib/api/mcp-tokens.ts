@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { request } from './client';
-import { McpTokenCreate, McpTokenCreateResponse, McpTokenList } from './schemas/mcp-token';
+import { type McpTokenCreate, McpTokenCreateResponse, McpTokenList } from './schemas/mcp-token';
 
 export const mcpTokens = {
   list: (signal?: AbortSignal) => request(McpTokenList, 'GET', '/mcp-tokens', undefined, { signal }),

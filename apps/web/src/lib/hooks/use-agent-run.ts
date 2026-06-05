@@ -6,7 +6,7 @@ import type { AgentRunT } from '@/lib/api/schemas/agent-run';
 
 export function useAgentRun(id: string | undefined) {
   return useQuery<AgentRunT>({
-    queryKey: ['agent-run', id],
+    queryKey: ['agent-runs', id],
     queryFn: ({ signal }) => agentRuns.get(id!, signal),
     enabled: Boolean(id),
     refetchInterval: (query) => {
