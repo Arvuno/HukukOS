@@ -6,6 +6,8 @@ allowBuilds:
   argon2: true
   esbuild: true
   msgpackr-extract: true
+  msw: true
+  sharp: true
 
 onlyBuiltDependencies:
   - argon2
