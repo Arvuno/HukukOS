@@ -9,7 +9,7 @@ interface Props {
 
 export function ErrorState({ code, message, onRetry }: Props) {
   return (
-    <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
+    <div role="alert" className="flex flex-col items-center gap-3 px-6 py-12 text-center">
       <div className="rounded-full bg-destructive/10 p-3 text-destructive">
         <AlertCircle className="h-8 w-8" aria-hidden />
       </div>

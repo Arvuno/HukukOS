@@ -11,7 +11,7 @@ export function MarketingFooter() {
           </p>
         </div>
         <div>
-          <p className="font-medium">Ürün</p>
+          <h2 className="font-medium">Ürün</h2>
           <ul className="mt-2 space-y-1 text-muted-foreground">
             <li><Link href="/pano">Pano</Link></li>
             <li><Link href="/isler">İşler</Link></li>
@@ -19,14 +19,14 @@ export function MarketingFooter() {
           </ul>
         </div>
         <div>
-          <p className="font-medium">Geliştirici</p>
+          <h2 className="font-medium">Geliştirici</h2>
           <ul className="mt-2 space-y-1 text-muted-foreground">
             <li><Link href="/api-anahtarlari">API Anahtarları</Link></li>
             <li><a href="#mcp">MCP Sunucusu</a></li>
           </ul>
         </div>
         <div>
-          <p className="font-medium">Hukuki</p>
+          <h2 className="font-medium">Hukuki</h2>
           <p className="mt-2 text-muted-foreground">
             HukukOS bir taslak üretim aracıdır. Üretilen belgeler hukuki tavsiye yerine geçmez;
             bir avukat tarafından incelenmelidir.
