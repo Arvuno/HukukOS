@@ -236,6 +236,59 @@ export class AgentEngine {
         const def = workflow.steps[i];
         if (!def) continue; // appease noUncheckedIndexedAccess
 
+        // Honour config.restartFromStepId: skip steps at or before the named
+        // step IF they have already produced output in this run. This makes
+        // restart-from-step idempotent: callers (typically the API) start a
+        // new run with the same workflow and seed ctx.stepOutputs with prior
+        // outputs; the engine will then skip re-executing those steps and
+        // resume from the next one. For a fresh run with no prior outputs
+        // populated, this check is naturally a no-op and the loop runs as
+        // before.
+        const cfg = (ctx.config ?? {}) as Record<string, unknown>;
+        const restartFromStepId =
+          typeof cfg['restartFromStepId'] === 'string' ? cfg['restartFromStepId'] : undefined;
+        if (restartFromStepId) {
+          const restartIdx = workflow.steps.findIndex((s) => s.id === restartFromStepId);
+          if (restartIdx >= 0 && i <= restartIdx && ctx.stepOutputs.has(def.id)) {
+            // Step already done in a previous run — reuse its output and
+            // skip re-execution. Fall through to record a synthetic step
+            // record below marked as succeeded with the cached output.
+            const cached = ctx.stepOutputs.get(def.id);
+            const finishedAt = now();
+            const stepRecord: AgentStep = {
+              id: newStepId(this.deterministicIds),
+              index: i,
+              kind: def.kind as StepKind,
+              label: def.label,
+              status: 'succeeded',
+              startedAt: finishedAt,
+              finishedAt,
+              durationMs: 0,
+              warnings: [],
+              tags: def.tags ?? [],
+              output: cached,
+              confidence: readConfidence(cached),
+            };
+            if (typeof stepRecord.confidence === 'number') {
+              overallConfidence += stepRecord.confidence;
+              confidenceSteps += 1;
+            }
+            run.steps.push(stepRecord);
+            run.updatedAt = finishedAt;
+            await this.store.save(run);
+            this.emitter.emit({
+              type: 'step:completed',
+              at: finishedAt,
+              runId: run.id,
+              step: cloneStep(stepRecord),
+            });
+            if (def.invoke === 'finalize') {
+              finalOutput = lookupPath(ctx.stepOutputs, (def as { from: string }).from);
+            }
+            continue;
+          }
+        }
+
         const stepRecord: AgentStep = {
           id: newStepId(this.deterministicIds),
           index: i,
