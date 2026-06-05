@@ -4,8 +4,8 @@ import { Id, IsoDateString, NonEmptyString } from './common';
 export const McpToken = z.object({
   id: Id,
   label: NonEmptyString,
-  prefix: z.string(),
-  scopes: z.array(z.string()),
+  prefix: NonEmptyString,
+  scopes: z.array(NonEmptyString),
   createdAt: IsoDateString,
   lastUsedAt: IsoDateString.optional(),
   expiresAt: IsoDateString.optional(),
@@ -16,7 +16,7 @@ export const McpTokenList = z.array(McpToken);
 
 export const McpTokenCreate = z.object({
   label: NonEmptyString,
-  scopes: z.array(z.string()).min(1),
+  scopes: z.array(NonEmptyString).min(1),
   expiresAt: IsoDateString.optional(),
 });
 export type McpTokenCreateT = z.infer<typeof McpTokenCreate>;

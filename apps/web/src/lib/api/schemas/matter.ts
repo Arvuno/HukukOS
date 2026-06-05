@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { Id, IsoDateString, NonEmptyString } from './common';
+import { Confidence } from './citation';
 
 export const MatterStatus = z.enum(['draft', 'intake_in_progress', 'in_review', 'ready_to_file', 'filed', 'closed']);
 export type MatterStatusT = z.infer<typeof MatterStatus>;
@@ -20,7 +21,7 @@ export const Fact = z.object({
   key: NonEmptyString,
   value: z.string(),
   source: z.string().optional(),
-  confidence: z.enum(['high', 'medium', 'low']).optional(),
+  confidence: Confidence.optional(),
 });
 export type FactT = z.infer<typeof Fact>;
 

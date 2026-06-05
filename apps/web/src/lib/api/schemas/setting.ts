@@ -1,7 +1,8 @@
 import { z } from 'zod';
+import { NonEmptyString } from './common';
 
 export const Settings = z.object({
-  displayName: z.string(),
+  displayName: NonEmptyString,
   email: z.string().email(),
   mode: z.enum(['citizen', 'lawyer']),
   theme: z.enum(['light', 'dark', 'system']),
