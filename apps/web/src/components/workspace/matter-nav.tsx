@@ -18,6 +18,7 @@ export function MatterNav({ matterId }: Props) {
   const items = [
     { href: `/isler/${matterId}`, label: 'Genel', icon: Layers },
     { href: `/isler/${matterId}/intake`, label: 'Bilgi toplama', icon: Sparkles },
+    { href: `/isler/${matterId}/taslak`, label: 'Taslak', icon: FileText },
     { href: `/isler/${matterId}/akis`, label: 'Ajan akışı', icon: History },
     { href: `/isler/${matterId}/kaynaklar`, label: 'Kaynaklar', icon: Folder },
   ];
