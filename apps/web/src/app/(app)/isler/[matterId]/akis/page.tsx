@@ -11,7 +11,10 @@ import { Badge } from '@/components/ui/badge';
 export default function AgentRunPage({ params }: { params: Promise<{ matterId: string }> }) {
   const { matterId } = use(params);
   const runs = useAgentRunsForMatter(matterId);
-  const active = runs.data?.find((r) => r.status === 'running') ?? runs.data?.[0];
+  // Pick the most recent active run (running / awaiting_*), or fall back to the first.
+  const active = runs.data?.find(
+    (r) => r.status === 'running' || r.status === 'awaiting_user' || r.status === 'awaiting_lawyer',
+  ) ?? runs.data?.[0];
   const detail = useAgentRun(active?.id);
   const [selected, setSelected] = useState<string | undefined>();
 
@@ -48,22 +51,28 @@ export default function AgentRunPage({ params }: { params: Promise<{ matterId: s
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Adım detayı</CardTitle>
-            <CardDescription>{selectedStep?.name ?? 'Detay görüntülemek için bir adım seçin'}</CardDescription>
+            <CardDescription>{selectedStep?.label ?? 'Detay görüntülemek için bir adım seçin'}</CardDescription>
           </CardHeader>
           <CardContent>
             {selectedStep ? (
               <div className="space-y-3 font-sans text-sm">
-                <p>{selectedStep.summary}</p>
-                {selectedStep.tokenEstimate && (
-                  <p className="font-mono text-xs text-muted-foreground">~{selectedStep.tokenEstimate} token</p>
+                {selectedStep.error && (
+                  <p className="rounded-md border border-destructive/30 bg-destructive/5 p-2 text-xs text-destructive">
+                    {selectedStep.error}
+                  </p>
                 )}
-                {selectedStep.toolCalls && selectedStep.toolCalls.length > 0 && (
-                  <details>
-                    <summary className="cursor-pointer text-xs text-muted-foreground">{selectedStep.toolCalls.length} araç çağrısı</summary>
-                    <ul className="mt-2 space-y-1 font-mono text-xs">
-                      {selectedStep.toolCalls.map((tc, i) => <li key={i}>· {tc.tool}</li>)}
-                    </ul>
-                  </details>
+                {selectedStep.warnings.length > 0 && (
+                  <ul className="space-y-1 text-xs text-amber-700">
+                    {selectedStep.warnings.map((w, i) => <li key={i}>· {w}</li>)}
+                  </ul>
+                )}
+                {selectedStep.finishedAt && (
+                  <p className="font-mono text-xs text-muted-foreground">
+                    Bitti: {new Date(selectedStep.finishedAt).toLocaleString('tr-TR')}
+                  </p>
+                )}
+                {!selectedStep.error && selectedStep.warnings.length === 0 && !selectedStep.finishedAt && (
+                  <p className="text-muted-foreground">Bu adım için ek bilgi yok.</p>
                 )}
               </div>
             ) : (

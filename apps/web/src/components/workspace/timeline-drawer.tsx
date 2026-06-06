@@ -10,7 +10,7 @@ import { useAgentRunsForMatter } from '@/lib/hooks';
 export function TimelineDrawer({ matterId }: { matterId: string }) {
   const [open, setOpen] = useState(true);
   const runs = useAgentRunsForMatter(matterId);
-  const activeRun = runs.data?.find((r) => r.status === 'running' || r.status === 'complete');
+  const activeRun = runs.data?.find((r) => r.status === 'running' || r.status === 'succeeded');
   const steps = activeRun?.steps ?? [];
 
   return (

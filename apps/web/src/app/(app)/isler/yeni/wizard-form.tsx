@@ -110,15 +110,24 @@ export function WizardForm() {
       storageKey={STORAGE_KEY}
       onCancel={() => { localStorage.removeItem(STORAGE_KEY); router.push('/isler'); }}
       onComplete={async () => {
+        // Wire CreateLegalMatter doesn't accept top-level parties/facts; nest
+        // them into structuredDslJson so the UI projection (deriveMatterUi) can
+        // hydrate them via the wizard review step. structuredDslJson is typed
+        // as `Record<string, unknown>` on the wire; widen our literal to match.
         await mutation.mutateAsync({
           title: data.title,
+          jurisdiction: 'TR',
           workflowType: data.workflowType,
           domain: data.domain || domains[data.workflowType] || 'diger',
-          parties: [
-            { id: 'p_client', name: data.partyName, role: 'plaintiff', isOurClient: true, contact: data.partyContact || undefined },
-            { id: 'p_opp', name: data.opponentName, role: 'defendant', isOurClient: false },
-          ],
-          facts: data.summary ? [{ key: 'olay_ozeti', value: data.summary }] : [],
+          dslSchemaVersion: '1.0',
+          structuredDslJson: {
+            parties: [
+              { id: 'p_client', name: data.partyName, role: 'plaintiff', isOurClient: true, contact: data.partyContact || undefined },
+              { id: 'p_opp', name: data.opponentName, role: 'defendant', isOurClient: false },
+            ],
+            facts: data.summary ? [{ key: 'olay_ozeti', value: data.summary }] : [],
+            summary: data.summary,
+          } as Record<string, unknown>,
         });
       }}
     />

@@ -24,6 +24,7 @@ export function IntakeTab({ matterId }: IntakeTabProps) {
   const { isLawyer } = useMode();
   const matter = useMatter(matterId);
   const start = useStartAgentRun(matterId);
+  void start; // reserved for "restart intake" CTA (post-MVP)
   const answer = useAnswerMissing(matterId);
   const [pinnedRunId, setPinnedRunId] = useState<string | null>(null);
 

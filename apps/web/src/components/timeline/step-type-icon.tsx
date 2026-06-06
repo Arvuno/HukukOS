@@ -1,17 +1,27 @@
-import { BookOpen, ClipboardCheck, FileText, ListChecks, PenLine, Sparkles, Workflow } from 'lucide-react';
-import type { StepTypeT } from '@/lib/api/schemas/agent-run';
+import { BookOpen, ClipboardCheck, FileText, ListChecks, PenLine, Sparkles, Workflow, Wrench } from 'lucide-react';
+import type { StepKindT } from '@/lib/api/schemas/agent-run';
 
-const map: Record<StepTypeT, React.ComponentType<{ className?: string }>> = {
-  intake: Sparkles,
+// Engine-aligned step kinds. Subset mirrors the enum in @hukukos/agent-engine.
+// Mapped icons: classify=Workflow, intake=Sparkles, retrieve=BookOpen,
+// evidence_check=ListChecks, draft=PenLine, validate=ClipboardCheck,
+// export=FileText, clarify=UserCheck (reused below), tool/subagent=Wrench, wait=Loader.
+const map: Partial<Record<StepKindT, React.ComponentType<{ className?: string }>>> = {
   classify: Workflow,
-  retrieve_sources: BookOpen,
-  checklist: ListChecks,
+  intake: Sparkles,
+  retrieve: BookOpen,
+  evidence_check: ListChecks,
   draft: PenLine,
-  review_citations: ClipboardCheck,
-  finalize: FileText,
+  validate: ClipboardCheck,
+  review: ClipboardCheck,
+  export: FileText,
+  tool: Wrench,
+  subagent: Wrench,
+  wait: Wrench,
 };
 
-export function StepTypeIcon({ type, className }: { type: StepTypeT; className?: string }) {
-  const Icon = map[type];
+const fallback = Sparkles;
+
+export function StepTypeIcon({ type, className }: { type: StepKindT; className?: string }) {
+  const Icon = map[type] ?? fallback;
   return <Icon className={className ?? 'h-3.5 w-3.5'} aria-hidden />;
 }

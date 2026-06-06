@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { FileText, Folder, History, ArrowRight } from 'lucide-react';
 import { strings } from '@/lib/i18n/strings';
 import { useMode } from '@/lib/mode';
-import type { Party } from '@/lib/api/schemas/matter';
+import { deriveMatterUi } from '@/lib/matter/derive-ui';
 
 export default function WorkspaceOverviewPage({ params }: { params: Promise<{ matterId: string }> }) {
   const { matterId } = use(params);
@@ -24,17 +24,15 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
   if (matter.isLoading) return <LoadingSkeleton shape="detail" />;
   if (matter.isError || !matter.data) return <ErrorState code="NOT_FOUND" message="İş bulunamadı." />;
 
-  const m = matter.data;
-  const dsl = (m.structuredDslJson ?? {}) as Record<string, unknown>;
-  const parties = (dsl.parties as Party[] | undefined) ?? [];
-  const summary = dsl.summary as string | undefined;
+  // Project the wire LegalMatterT into the flat UI view (parties, facts, summary).
+  const m = deriveMatterUi(matter.data);
   const totalCitations = citations.data?.reduce((acc, g) => acc + g.citations.length, 0) ?? 0;
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-serif text-3xl font-semibold tracking-tight">Genel</h1>
-        {summary && <p className="mt-2 max-w-2xl text-pretty text-muted-foreground">{summary}</p>}
+        {m.summary && <p className="mt-2 max-w-2xl text-pretty text-muted-foreground">{m.summary}</p>}
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -99,7 +97,7 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
       <div>
         <h2 className="mb-3 font-serif text-lg font-semibold">Taraflar</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          {parties.map((p) => (
+          {m.parties.map((p) => (
             <Card key={p.id}>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">{p.name}</CardTitle>

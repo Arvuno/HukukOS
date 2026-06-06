@@ -17,10 +17,17 @@ export function useAgentRun(id: string | undefined) {
   });
 }
 
+/**
+ * Returns the array form (engine-shaped envelope `{ items }` is unwrapped once).
+ * Consumers can use array methods directly: `runs.data?.find(...)`, `runs.data?.length`.
+ */
 export function useAgentRunsForMatter(matterId: string | undefined) {
   return useQuery<AgentRunT[]>({
     queryKey: ['agent-runs', 'matter', matterId],
-    queryFn: ({ signal }) => agentRuns.listForMatter(matterId!, signal),
+    queryFn: async ({ signal }) => {
+      const page = await agentRuns.listForMatter(matterId!, signal);
+      return page.items;
+    },
     enabled: Boolean(matterId),
   });
 }

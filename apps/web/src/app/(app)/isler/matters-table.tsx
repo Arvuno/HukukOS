@@ -29,7 +29,9 @@ export function MattersTable() {
     const q = query.trim().toLowerCase();
     if (!q) return matters.data;
     return matters.data.filter((m) =>
-      m.title.toLowerCase().includes(q) || m.domain.toLowerCase().includes(q) || m.workflowType.toLowerCase().includes(q),
+      m.title.toLowerCase().includes(q) ||
+      (m.domain ?? '').toLowerCase().includes(q) ||
+      (m.workflowType ?? '').toLowerCase().includes(q),
     );
   }, [matters.data, query]);
 
@@ -74,11 +76,11 @@ export function MattersTable() {
                   <TableCell>
                     <Link href={`/isler/${m.id}`} className="block">
                       <p className="font-serif text-sm font-medium">{m.title}</p>
-                      <p className="font-sans text-xs text-muted-foreground">{m.workflowType}</p>
+                      <p className="font-sans text-xs text-muted-foreground">{m.workflowType ?? '—'}</p>
                     </Link>
                   </TableCell>
-                  <TableCell className="font-sans text-sm">{m.domain}</TableCell>
-                  <TableCell><Badge variant="outline">{statusLabels[m.status]}</Badge></TableCell>
+                  <TableCell className="font-sans text-sm">{m.domain ?? '—'}</TableCell>
+                  <TableCell><Badge variant="outline">{statusLabels[m.status as MatterStatusT] ?? m.status}</Badge></TableCell>
                   <TableCell className="font-sans text-xs text-muted-foreground">
                     {new Date(m.updatedAt).toLocaleDateString('tr-TR')}
                   </TableCell>

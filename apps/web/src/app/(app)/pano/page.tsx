@@ -105,7 +105,7 @@ export default function DashboardPage() {
                     {m.domain} · {new Date(m.updatedAt).toLocaleDateString('tr-TR')}
                   </p>
                 </div>
-                <Badge variant={statusVariant[m.status]}>{statusLabels[m.status]}</Badge>
+                <Badge variant={statusVariant[m.status as MatterStatusT] ?? 'outline'}>{statusLabels[m.status as MatterStatusT] ?? m.status}</Badge>
               </Link>
             ))}
           </div>

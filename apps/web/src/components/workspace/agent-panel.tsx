@@ -15,7 +15,7 @@ export function AgentPanel({ matterId }: Props) {
   const copy = isLawyer ? strings.lawyer : strings.citizen;
   const runs = useAgentRunsForMatter(matterId);
   const activeRun = runs.data?.find((r) => r.status === 'running');
-  const completedSteps = activeRun?.steps.filter((s) => s.status === 'complete').length ?? 0;
+  const completedSteps = activeRun?.steps.filter((s) => s.status === 'succeeded').length ?? 0;
   const totalSteps = activeRun?.steps.length ?? 0;
   const progress = totalSteps ? (completedSteps / totalSteps) * 100 : 0;
 
