@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useMatter, useStartAgentRun, useAnswerMissing, useAgentRunStream } from '@/lib/hooks';
+import { useMatter, useStartAgentRun, useAnswerMissing, useAgentRunStream, useAgentRun } from '@/lib/hooks';
 import { agentRuns } from '@/lib/api';
 import type { AgentRunT, AgentRunListT } from '@/lib/api/schemas/agent-run';
 import type { LegalMatterT } from '@/lib/api/schemas/matter';
@@ -10,6 +10,10 @@ import type { IntakeExtraction, MissingQuestion } from '@/lib/agent/types';
 import { IntakeComposer } from './intake-composer';
 import { ExtractedFactsPanel } from './extracted-facts-panel';
 import { MissingQuestionsPanel } from './missing-questions-panel';
+import { AuthorityRouterPanel } from './authority-router-panel';
+import { EvidenceChecklistPanel } from './evidence-checklist-panel';
+import { RetrievalResultsPanel } from './retrieval-results-panel';
+import { extractClassification, extractEvidenceChecklist } from '@/lib/agent/extract-classify';
 import { useMode } from '@/lib/mode';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -66,6 +70,11 @@ export function IntakeTab({ matterId }: IntakeTabProps) {
   const questions = (dsl.questions as MissingQuestion[] | undefined) ?? [];
   const showComposer = !active && (runs.data?.items.length ?? 0) === 0;
 
+  // Phase 3: classification, evidence, and retrieval projections from the run.
+  const detail = useAgentRun(active?.id);
+  const classification = extractClassification(detail.data);
+  const evidence = extractEvidenceChecklist(detail.data);
+
   const stepsTotal = active?.steps.length ?? 0;
   const stepsDone = active?.steps.filter((s) => s.status === 'succeeded').length ?? 0;
   const progress = stepsTotal > 0 ? Math.round((stepsDone / stepsTotal) * 100) : 0;
@@ -119,6 +128,20 @@ export function IntakeTab({ matterId }: IntakeTabProps) {
       )}
 
       <ExtractedFactsPanel extraction={extraction} />
+
+      {classification.authorities.length > 0 && (
+        <AuthorityRouterPanel
+          suggestion={classification}
+          onContinue={() => {
+            // CTA advances to retrieval (when next step is retrieve).
+            // Hooked up to useStartAgentRun in a follow-up if needed.
+          }}
+        />
+      )}
+
+      {evidence.length > 0 && <EvidenceChecklistPanel items={evidence} />}
+
+      <RetrievalResultsPanel matterId={matterId} />
 
       {questions.length > 0 && (
         <Card>

@@ -10,9 +10,18 @@ interface Props {
   citation: CitationT;
   onJumpToDocument?: (anchor: string) => void;
   active?: boolean;
+  /** When provided, render a numeric retrieval score alongside the confidence. */
+  showScore?: boolean;
+  score?: number;
 }
 
-export function CitationCard({ citation, onJumpToDocument, active }: Props) {
+function scoreToTier(score: number): 'high' | 'medium' | 'low' {
+  if (score >= 0.75) return 'high';
+  if (score >= 0.45) return 'medium';
+  return 'low';
+}
+
+export function CitationCard({ citation, onJumpToDocument, active, showScore, score }: Props) {
   return (
     <article
       data-testid={`citation-${citation.id}`}
@@ -24,7 +33,17 @@ export function CitationCard({ citation, onJumpToDocument, active }: Props) {
     >
       <div className="flex items-start justify-between gap-2">
         <p className="font-mono text-[11px] text-muted-foreground">{citation.reference}</p>
-        <ConfidencePill confidence={citation.confidence} />
+        <div className="flex items-center gap-2">
+          {showScore && typeof score === 'number' && (
+            <span
+              data-testid={`citation-score-${citation.id}`}
+              className="font-mono text-[10px] text-muted-foreground"
+            >
+              {(score * 100).toFixed(0)}%
+            </span>
+          )}
+          <ConfidencePill confidence={citation.confidence} />
+        </div>
       </div>
       <blockquote className="mt-2 border-l-2 border-primary/40 pl-3 font-serif text-sm text-foreground/90">
         {citation.excerpt}
@@ -46,3 +65,6 @@ export function CitationCard({ citation, onJumpToDocument, active }: Props) {
     </article>
   );
 }
+
+/** Convert a numeric score (0..1) to the Confidence enum tier the CitationCard uses. */
+export { scoreToTier };
