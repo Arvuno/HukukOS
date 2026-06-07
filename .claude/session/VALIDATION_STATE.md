@@ -1,79 +1,82 @@
 # Validation State
 
-## Final validation gate (Phase 9 close — Task 40) — ALL GREEN
+## Per-task validation (every task, before commit)
 
-| Command | Result | Output Summary |
-| ------- | ------ | -------------- |
-| `pnpm --filter @hukukos/web typecheck` | **PASS** | exit 0, no errors |
-| `pnpm --filter @hukukos/web lint` | **PASS** | exit 0, no warnings (Next plugin not configured — informational only) |
-| `pnpm --filter @hukukos/web test` | **PASS** | 20/20 tests across 6 files |
-| `pnpm --filter @hukukos/web build` | **PASS** | 13 routes built, all prerender OK |
-
-### Test breakdown
-- `mode-toggle.test.tsx` — 5 tests (3 core + 2 FOOTGUN-3 regression)
-- `wizard-step.test.tsx` — 1 test
-- `timeline-step.test.tsx` — 3 tests
-- `citation-card.test.tsx` — 5 tests (replaces broken MSW-based citation-sidebar test)
-- `api/schemas.test.ts` — 3 tests
-- `api/client.test.ts` — 3 tests (success, 4xx, schema mismatch + URL fix)
-- **Total: 20 tests (plan target: 15)**
-
-### Runtime smoke (dev server, all 13 routes)
-| Route | HTTP | Notes |
-| ----- | ---- | ----- |
-| `/` | 200 | Landing |
-| `/giris` | 200 | Login placeholder |
-| `/pano` | 200 | Dashboard |
-| `/isler` | 200 | Matters list |
-| `/isler/yeni` | 200 | New-matter wizard |
-| `/isler/mat_01HWIS_AKDI` | 200 | Matter workspace |
-| `/isler/mat_01HWIS_AKDI/akis` | 200 | Agent timeline |
-| `/isler/mat_01HWIS_AKDI/kaynaklar` | 200 | Citations |
-| `/isler/mat_01HWIS_AKDI/belge/doc_01HWIS_v3` | 200 | Document preview |
-| `/isler/mat_01HWIS_AKDI/disari-aktar` | 200 | Export |
-| `/kaynak-yonetimi` | 200 | Legal sources admin |
-| `/ayarlar` | 200 | Settings |
-| `/api-anahtarlari` | 200 | MCP / API tokens |
-| `/bu-yok` (sanity) | 404 | 404 page works |
-
-All routes return 200 with no runtime errors. MSW scripted agent run live.
-
-## Scope notes (intentional)
-
-- **Responsive visual walk (360/768/1280/1920px)**: not executed in this session.
-  Plan §"Task 40 Step 3" requires Chrome devtools manual visual check;
-  the workspace <1024px is explicitly allowed to be draft (sheet pattern
-  is v0.3 per spec). Status: deferred to a follow-up visual review.
-- **Mock on/off parity test**: not executed. `NEXT_PUBLIC_USE_MOCKS=false`
-  shell rendering is documented in `docs/product/web-ux.md` §7.
-- **Full monorepo typecheck/lint/test/build**: not run end-to-end.
-  Outside the web package's own state, there are uncommitted changes in
-  `apps/api/`, `packages/database/`, and `packages/document-generator/`
-  that are NOT in scope for this plan. Running `pnpm typecheck` at the
-  monorepo root would also exercise those packages and is out of scope.
-
-## Final verdict
-**READY_WITH_LIMITATIONS** for the web foundation. The 13 pages,
-4-validation gate, 20/20 tests, and dev-server walk are all green.
-Responsive visual walk is the one Phase-9 step deferred to a
-human-in-the-loop browser pass.
-
-## Build output (excerpt)
+```bash
+pnpm --filter @hukukos/web test 2>&1 | tail -10      # all tests pass
+pnpm --filter @hukukos/web typecheck 2>&1 | tail -5  # 0 new errors in files I touched
 ```
-Route (app)                              Size     First Load JS
-┌ ○ /                                    139 B           106 kB
-├ ○ /_not-found                          139 B           106 kB
-├ ○ /api-anahtarlari                     7.48 kB         167 kB
-├ ○ /ayarlar                             6.04 kB         155 kB
-├ ○ /giris                               13.4 kB         158 kB
-├ ○ /isler                               2.67 kB         146 kB
-├ ƒ /isler/[matterId]                    3.77 kB         147 kB
-├ ƒ /isler/[matterId]/akis               4.97 kB         154 kB
-├ ƒ /isler/[matterId]/belge/[docId]      3.65 kB         153 kB
-├ ƒ /isler/[matterId]/disari-aktar       3.02 kB         152 kB
-├ ƒ /isler/[matterId]/kaynaklar          2.36 kB         142 kB
-├ ○ /isler/yeni                          15 kB           214 kB
-├ ○ /kaynak-yonetimi                     1.75 kB         141 kB
-└ ○ /pano                                2.94 kB         146 kB
-+ First Load JS shared by all            105 kB
+
+## Pre-Plan (baseline, before 2026-06-05 plan)
+- 20 tests
+- Web: MSW + components + 2-col layout
+
+## After Phase 1 + Phase 2 (partial)
+
+| Check | Command | Result | Notes |
+| ----- | ------- | ------ | ----- |
+| Tests (web) | `pnpm --filter @hukukos/web test` | PASS | **68/68** |
+| Typecheck (web) | `pnpm --filter @hukukos/web typecheck` | FAIL | **54 downstream errors** (loose ends from Phase 1) |
+| Typecheck (api) | `cd apps/api && pnpm typecheck` | PASS | exit 0 |
+| Tests (api) | `cd apps/api && pnpm test` | — | not run this session |
+| Build (web) | `pnpm --filter @hukukos/web build` | — | not run this session |
+| Lint (web) | `pnpm --filter @hukukos/web lint` | — | not run this session |
+
+### Phase 1 Validation (all 5 tasks)
+- [x] Task 1.1 — Tests PASS (11/11 schemas), code reviews PASSED, commits `5895a46` + `0103949`
+- [x] Task 1.2 — `3c73c2a` + `7e8a3e7` committed
+- [x] Task 1.3 — `1d2d446` committed
+- [x] Task 1.4 — `1f10f35` + `076b748` committed, `use-agent-run-stream.test.tsx` 2/2 PASS
+- [x] Task 1.5 — `5ed1515` committed
+
+### Phase 2 Validation (3 of 4 tasks)
+- [x] Task 2.1 — `d28a55c` + `d29e901` committed, `matter-status-badge.test.tsx` 5/5 + `legal-matter-header.test.tsx` 2/2
+- [x] Task 2.2 — `b87cca5` committed, `intake-composer.test.tsx` + `use-intake.test.tsx` + `use-start-agent-run.test.tsx` PASS
+- [x] Task 2.3 — `356dabe` committed, `extracted-facts-panel.test.tsx` + `missing-questions-panel.test.tsx` + `use-answer-missing.test.tsx` PASS
+- [ ] Task 2.4 — partial, needs finalization
+
+## Loose-Ends Typecheck (must fix first)
+**54 errors** in:
+- `src/lib/hooks/use-matters.ts` — array-vs-object mismatch
+- `src/test/components/timeline-step.test.tsx` — uses legacy `'complete'`
+- (full list needs `pnpm typecheck 2>&1 | grep "error TS"` extraction)
+
+## Final Validation Gate (Phase 6 close — Task 6.4)
+
+```bash
+pnpm install
+pnpm --filter @hukukos/web typecheck          # exit 0
+pnpm --filter @hukukos/web lint                # exit 0
+pnpm --filter @hukukos/web test                # ≥ 30 tests pass (currently 68)
+pnpm --filter @hukukos/web build               # succeeds
 ```
+
+## Dev-server walk (Task 6.4)
+
+```bash
+pnpm --filter @hukukos/web dev &
+sleep 5
+for r in / /giris /pano /isler /isler/yeni; do
+  curl -sI "http://localhost:3000$r" | head -1
+done
+```
+
+All return 200.
+
+## Real-API walkthrough (Task 6.4)
+
+With API running on `:8132` and `NEXT_PUBLIC_USE_MOCKS=false`:
+1. Open `/isler/yeni` → create a matter.
+2. Open the matter → submit a story in the IntakeComposer.
+3. Watch the agent timeline populate via SSE.
+4. Answer missing questions.
+5. Watch the full e2e chain run (intake → classify → retrieval → draft → validate).
+6. Open the Draft tab → edit the document → verify a new version is created.
+7. Open Export → download a DOCX → open it in Word/LibreOffice.
+
+## Test target progression
+
+- **Pre-plan:** 20 tests
+- **After Phase 1 + 2 (partial):** **68 tests** (already past target)
+- **Post-plan target:** ≥ 30 tests (exceeded)
+- **Stretch:** 35-40 tests by end of plan
