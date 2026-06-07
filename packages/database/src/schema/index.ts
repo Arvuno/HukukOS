@@ -19,6 +19,8 @@
  *   7. retrieval_runs, retrieval_results, agent_runs, agent_steps
  *      → legal_matters + users
  *   8. mcp_tokens, provider_credentials, audit_logs → users (+ orgs)
+ *   9. precedent_feedback, matter_precedents → legal_matters + users
+ *      (exported after legal_matters and users)
  */
 
 export * from './enums.js';
@@ -28,3 +30,5 @@ export * from './legal_matters.js';
 export * from './legal_sources.js';
 export * from './documents.js';
 export * from './agent.js';
+export * from './precedent-feedback.js';
+export * from './matter-precedents.js';
