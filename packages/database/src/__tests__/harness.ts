@@ -162,3 +162,23 @@ export async function insertOrganization(
   if (!row) throw new Error('failed to insert organization');
   return row.id;
 }
+
+/** Insert a fixture legal matter, returning the id. */
+export async function insertLegalMatter(
+  db: Database,
+  createdBy: string,
+  overrides: { title?: string; organizationId?: string } = {},
+): Promise<string> {
+  const { legalMatters } = await import('../schema');
+  const [row] = await db
+    .insert(legalMatters)
+    .values({
+      title: overrides.title ?? `Matter ${Math.random().toString(36).slice(2)}`,
+      createdBy,
+      organizationId: overrides.organizationId ?? null,
+      structuredDslJson: { id: 'mtr_test', schemaVersion: '1.0' },
+    })
+    .returning({ id: legalMatters.id });
+  if (!row) throw new Error('failed to insert legal matter');
+  return row.id;
+}
