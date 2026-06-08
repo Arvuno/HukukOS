@@ -11,6 +11,8 @@ import {
   PrecedentFeedbackRepository,
   MatterPrecedentsRepository,
 } from '@hukukos/database';
+import type { AgentEngine, WorkflowRegistry, AgentRunStore } from '@hukukos/agent-engine';
+import { PrecedentRunService } from './services/precedent-runs.js';
 
 export interface AppContainer {
   env: Env;
@@ -22,6 +24,10 @@ export interface AppContainer {
   db: Database | null;
   precedentFeedback: PrecedentFeedbackRepository | null;
   matterPrecedents: MatterPrecedentsRepository | null;
+  engine: AgentEngine | null;
+  engineRegistry: WorkflowRegistry | null;
+  engineStore: AgentRunStore | null;
+  precedentRuns: PrecedentRunService | null;
 }
 
 export function buildContainer(env: Env): AppContainer {
@@ -105,6 +111,13 @@ export function buildContainer(env: Env): AppContainer {
   const precedentFeedback = db ? new PrecedentFeedbackRepository(db) : null;
   const matterPrecedents = db ? new MatterPrecedentsRepository(db) : null;
 
+  // Engine + workflow registry are wired in D.5. The container fields
+  // exist now so downstream code (routes, services) can type-check.
+  const engine: AgentEngine | null = null;
+  const engineRegistry: WorkflowRegistry | null = null;
+  const engineStore: AgentRunStore | null = null;
+  const precedentRuns: PrecedentRunService | null = null;
+
   return {
     env,
     log,
@@ -115,5 +128,9 @@ export function buildContainer(env: Env): AppContainer {
     db,
     precedentFeedback,
     matterPrecedents,
+    engine,
+    engineRegistry,
+    engineStore,
+    precedentRuns,
   };
 }
