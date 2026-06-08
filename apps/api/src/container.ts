@@ -11,7 +11,14 @@ import {
   PrecedentFeedbackRepository,
   MatterPrecedentsRepository,
 } from '@hukukos/database';
-import type { AgentEngine, WorkflowRegistry, AgentRunStore } from '@hukukos/agent-engine';
+import {
+  AgentEngine,
+  createBundledWorkflowRegistry,
+  createBuiltInToolRegistry,
+  InMemoryAgentRunStore,
+  type WorkflowRegistry,
+  type AgentRunStore,
+} from '@hukukos/agent-engine';
 import { PrecedentRunService } from './services/precedent-runs.js';
 
 export interface AppContainer {
@@ -111,12 +118,35 @@ export function buildContainer(env: Env): AppContainer {
   const precedentFeedback = db ? new PrecedentFeedbackRepository(db) : null;
   const matterPrecedents = db ? new MatterPrecedentsRepository(db) : null;
 
-  // Engine + workflow registry are wired in D.5. The container fields
-  // exist now so downstream code (routes, services) can type-check.
-  const engine: AgentEngine | null = null;
-  const engineRegistry: WorkflowRegistry | null = null;
-  const engineStore: AgentRunStore | null = null;
-  const precedentRuns: PrecedentRunService | null = null;
+  // Engine + workflow registry. The AgentEngine is built from the
+  // bundled workflow registry + built-in tool registry. If anything
+  // fails to initialize we leave it as null and the precedent run
+  // endpoints will return 503.
+  let engine: AgentEngine | null = null;
+  let engineRegistry: WorkflowRegistry | null = null;
+  let engineStore: AgentRunStore | null = null;
+  try {
+    engineStore = new InMemoryAgentRunStore();
+    engineRegistry = createBundledWorkflowRegistry();
+    const tools = createBuiltInToolRegistry();
+    engine = new AgentEngine({
+      llm,
+      tools,
+      workflows: engineRegistry,
+      store: engineStore,
+      logger: log,
+    });
+    log.info({ workflowCount: engineRegistry.list().length }, 'agent engine ready');
+  } catch (err) {
+    log.warn({ err }, 'agent engine init failed; precedent run endpoints will be disabled');
+    engine = null;
+    engineRegistry = null;
+    engineStore = null;
+  }
+  const precedentRuns =
+    engine && engineRegistry && engineStore
+      ? new PrecedentRunService({ engine, registry: engineRegistry, store: engineStore })
+      : null;
 
   return {
     env,
