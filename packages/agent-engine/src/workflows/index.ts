@@ -23,6 +23,8 @@ import { LegalValidationWorkflow } from './validation.js';
 import { LawyerReviewWorkflow } from './lawyer-review.js';
 import { ExportWorkflow } from './export.js';
 import { CitizenStoryWorkflow } from './e2e.js';
+import { PrecedentAnalysisWorkflow } from './precedent-analysis.js';
+import { ResearchMemoWorkflow } from './research-memo.js';
 
 export * from './intake.js';
 export * from './classify.js';
@@ -34,6 +36,8 @@ export * from './lawyer-review.js';
 export * from './export.js';
 export * from './tools.js';
 export * from './e2e.js';
+export * from './precedent-analysis.js';
+export * from './research-memo.js';
 
 export const BUNDLED_WORKFLOWS: readonly WorkflowDefinition[] = [
   IntakeWorkflow,
@@ -45,6 +49,8 @@ export const BUNDLED_WORKFLOWS: readonly WorkflowDefinition[] = [
   LawyerReviewWorkflow,
   ExportWorkflow,
   CitizenStoryWorkflow,
+  PrecedentAnalysisWorkflow,
+  ResearchMemoWorkflow,
 ];
 
 /** Register every bundled workflow into a registry. */

@@ -405,7 +405,16 @@ export class AgentEngine {
       // Finalize steps don't produce output themselves; the engine reads
       // `def.from` and stores it on the run. Return the value here so it
       // shows up in `stepOutputs` for downstream workflows.
-      return lookupPath(_ctx.stepOutputs, def.from);
+      const out = lookupPath(_ctx.stepOutputs, def.from);
+      // Run an optional named post-processor on the assembled output.
+      if (def.postProcess === 'validate-narrative') {
+        const { validateNarrative } = await import('@hukukos/rag');
+        // Out is the assembled LLM/tool output; structural shape is the
+        // workflow author's responsibility. Cast is intentional and
+        // matches the precedent-analysis workflow's PerPrecedent shape.
+        validateNarrative(out as Parameters<typeof validateNarrative>[0]);
+      }
+      return out;
     }
     throw new Error(`Unknown step invoke: ${(def as { invoke: string }).invoke}`);
   }
