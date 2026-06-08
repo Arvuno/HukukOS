@@ -7,6 +7,7 @@ import { templateFixtures } from './fixtures/templates';
 import { defaultSettings } from './fixtures/settings';
 import { mcpTokenFixtures } from './fixtures/mcp-tokens';
 import { addRun, getRun, listRunsForMatter, scheduleAdvance, startScriptedRun } from './state';
+import { precedentHandlers } from './handlers/precedent';
 import type {
   AgentRunT,
   PersonaT,
@@ -273,4 +274,5 @@ export const handlers = [
     mcpTokens.splice(idx, 1);
     return new HttpResponse(null, { status: 204 });
   }),
+  ...precedentHandlers,
 ];
