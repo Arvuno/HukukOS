@@ -32,18 +32,18 @@ describe('compareToMatter', () => {
 
   it('finds no matches for an unrelated precedent', () => {
     const out = compareToMatter([precB], matter);
-    expect(out[0].matchedFacts).toEqual([]);
+    expect(out[0]!.matchedFacts).toEqual([]);
   });
 
   it('boosts relevanceScore by overlap, capped at 0.2', () => {
     const out = compareToMatter([precA], matter);
-    expect(out[0].relevanceScore).toBeGreaterThanOrEqual(0.7);
-    expect(out[0].relevanceScore).toBeLessThanOrEqual(0.9);
+    expect(out[0]!.relevanceScore).toBeGreaterThanOrEqual(0.7);
+    expect(out[0]!.relevanceScore).toBeLessThanOrEqual(0.9);
   });
 
   it('passes through confidence flags unchanged', () => {
     const out = compareToMatter([precB], matter);
-    expect(out[0].cautionFlags).toEqual(['outdated_source']);
+    expect(out[0]!.cautionFlags).toEqual(['outdated_source']);
   });
 
   it('returns an empty array for empty precedents', () => {

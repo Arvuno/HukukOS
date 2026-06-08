@@ -23,7 +23,7 @@ describe('validateNarrative', () => {
   it('throws on forbidden phrase "kesin uygulanır"', () => {
     const dirty = {
       precedents: [
-        { ...base.precedents[0], narrativeExplanation: 'Bu karar kesin uygulanır.' },
+        { ...base.precedents[0]!, narrativeExplanation: 'Bu karar kesin uygulanır.' },
       ],
     };
     expect(() => validateNarrative(dirty)).toThrow(NarrativeOverreachError);
@@ -32,7 +32,7 @@ describe('validateNarrative', () => {
   it('throws on forbidden phrase "emsal teşkil eder"', () => {
     const dirty = {
       precedents: [
-        { ...base.precedents[0], narrativeExplanation: 'Emsal teşkil eder biçimde uygulanmalıdır.' },
+        { ...base.precedents[0]!, narrativeExplanation: 'Emsal teşkil eder biçimde uygulanmalıdır.' },
       ],
     };
     expect(() => validateNarrative(dirty)).toThrow(NarrativeOverreachError);
@@ -41,7 +41,7 @@ describe('validateNarrative', () => {
   it('throws when narrative exceeds 500 chars', () => {
     const long = {
       precedents: [
-        { ...base.precedents[0], narrativeExplanation: 'a'.repeat(501) },
+        { ...base.precedents[0]!, narrativeExplanation: 'a'.repeat(501) },
       ],
     };
     expect(() => validateNarrative(long)).toThrow(NarrativeOverreachError);
@@ -50,7 +50,7 @@ describe('validateNarrative', () => {
   it('throws on invalid caution flag', () => {
     const bad = {
       precedents: [
-        { ...base.precedents[0], cautionFlags: ['made_up_flag' as never] },
+        { ...base.precedents[0]!, cautionFlags: ['made_up_flag' as never] },
       ],
     };
     expect(() => validateNarrative(bad)).toThrow(NarrativeOverreachError);

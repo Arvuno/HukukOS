@@ -68,12 +68,12 @@ export function compareToMatter(
   const precedentTokens = precedents.map((p) => tokenize(p.summary));
 
   return precedents.map((p, i) => {
-    const precTok = precedentTokens[i];
+    const precTok = precedentTokens[i] as Set<string>;
     const matched: ComparedFact[] = [];
     const differences: ComparedFact[] = [];
 
     matter.facts.forEach((text, idx) => {
-      const score = jaccard(matterFactTokens[idx], precTok);
+      const score = jaccard(matterFactTokens[idx] as Set<string>, precTok);
       const item: ComparedFact = { text, source: 'matter', overlapScore: score };
       if (score >= MATCH_THRESHOLD) matched.push(item); else differences.push(item);
     });
@@ -83,7 +83,7 @@ export function compareToMatter(
     if (precTok.size > 0) {
       const maxMatterOverlap = Math.max(
         0,
-        ...matterFactTokens.map((m) => jaccard(m, precTok)),
+        ...matterFactTokens.map((m) => jaccard(m as Set<string>, precTok)),
       );
       if (maxMatterOverlap < MATCH_THRESHOLD) {
         differences.push({ text: p.summary, source: 'precedent', overlapScore: maxMatterOverlap });
