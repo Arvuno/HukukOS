@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FileText, Folder, History, Layers, Settings2, Sparkles } from 'lucide-react';
+import { FileText, Folder, History, Layers, Scale, Settings2, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMode } from '@/lib/mode';
 import { useDocumentsForMatter } from '@/lib/hooks';
@@ -21,6 +21,7 @@ export function MatterNav({ matterId }: Props) {
     { href: `/isler/${matterId}/taslak`, label: 'Taslak', icon: FileText },
     { href: `/isler/${matterId}/akis`, label: 'Ajan akışı', icon: History },
     { href: `/isler/${matterId}/kaynaklar`, label: 'Kaynaklar', icon: Folder },
+    { href: `/isler/${matterId}/ictihat`, label: 'İçtihat', icon: Scale },
   ];
 
   return (
