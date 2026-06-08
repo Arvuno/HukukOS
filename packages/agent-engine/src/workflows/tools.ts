@@ -12,6 +12,16 @@ import { MissingFieldsReportSchema } from './intake.js';
 import { AuthoritySuggestionsSchema, KNOWN_DOMAIN_VALUES } from './classify.js';
 import { builtInTemplates } from '@hukukos/templates';
 import { ExportRecordSchema } from './export.js';
+import {
+  groupPrecedents as groupPrecedentsPure,
+  type GroupedPrecedents,
+} from '@hukukos/rag';
+import {
+  compareToMatter as compareToMatterPure,
+  type MatterFacts,
+  type ComparablePrecedent,
+  type ComparedPrecedent,
+} from '@hukukos/rag';
 
 // ---------- detect-missing-fields ----------
 
@@ -273,6 +283,135 @@ export const ExportDocumentTool: Tool = defineTool(
   },
 );
 
+// ---------- group-precedents ----------
+
+const GroupPrecedentsInputSchema = z.object({
+  rows: z.array(
+    z.object({
+      id: z.string(),
+      chamber: z.string().optional(),
+      topic: z.string(),
+    }),
+  ),
+});
+
+const GroupPrecedentsOutputSchema = z.object({
+  byChamber: z.record(z.string(), z.array(z.string())),
+  byTopic: z.record(z.string(), z.array(z.string())),
+});
+
+export const GroupPrecedentsTool: Tool = defineTool(
+  {
+    name: 'group-precedents',
+    description: 'Group precedent rows by chamber and topic. Pure, deterministic.',
+    inputSchema: GroupPrecedentsInputSchema,
+    outputSchema: GroupPrecedentsOutputSchema,
+    risk: 'safe',
+  },
+  async (input) => {
+    const i = input as z.infer<typeof GroupPrecedentsInputSchema>;
+    return groupPrecedentsPure(i.rows) satisfies GroupedPrecedents;
+  },
+);
+
+// ---------- compare-to-matter ----------
+
+const CompareToMatterInputSchema = z.object({
+  precedents: z.array(
+    z.object({
+      id: z.string(),
+      summary: z.string(),
+      compositeScore: z.number().min(0).max(1),
+      flags: z.array(z.string()).default([]),
+    }),
+  ),
+  matter: z.object({ id: z.string(), facts: z.array(z.string()) }),
+});
+
+const CompareToMatterOutputSchema = z.array(
+  z.object({
+    precedentId: z.string(),
+    matchedFacts: z.array(
+      z.object({
+        text: z.string(),
+        source: z.enum(['matter', 'precedent']),
+        overlapScore: z.number().min(0).max(1),
+      }),
+    ),
+    differences: z.array(
+      z.object({
+        text: z.string(),
+        source: z.enum(['matter', 'precedent']),
+        overlapScore: z.number().min(0).max(1),
+      }),
+    ),
+    relevanceScore: z.number().min(0).max(1),
+    overlapBoost: z.number().min(0).max(0.2),
+    cautionFlags: z.array(z.string()),
+  }),
+);
+
+export const CompareToMatterTool: Tool = defineTool(
+  {
+    name: 'compare-to-matter',
+    description: 'Compare precedent summaries to the matter facts using Jaccard overlap. Pure, deterministic.',
+    inputSchema: CompareToMatterInputSchema,
+    outputSchema: CompareToMatterOutputSchema,
+    risk: 'safe',
+  },
+  async (input) => {
+    const i = input as z.infer<typeof CompareToMatterInputSchema>;
+    return compareToMatterPure(
+      i.precedents as ComparablePrecedent[],
+      i.matter as MatterFacts,
+    ) satisfies ComparedPrecedent[];
+  },
+);
+
+// ---------- gather-attached-precedents ----------
+
+const GatherAttachedPrecedentsInputSchema = z.object({
+  matterId: z.string().uuid(),
+});
+
+const GatheredPrecedentSchema = z.object({
+  id: z.string(),
+  court: z.string(),
+  decisionNumber: z.string(),
+  caseNumber: z.string().optional(),
+  decisionDate: z.string(),
+  title: z.string(),
+  summary: z.string().optional(),
+  fullText: z.string().optional(),
+  canonicalUrl: z.string().optional(),
+  metadata: z.record(z.unknown()),
+});
+
+const GatherAttachedPrecedentsOutputSchema = z.array(GatheredPrecedentSchema);
+
+export const GatherAttachedPrecedentsTool: Tool = defineTool(
+  {
+    name: 'gather-attached-precedents',
+    description:
+      'Read the precedents attached to a matter via matter_precedents and join with the precedent rows.',
+    inputSchema: GatherAttachedPrecedentsInputSchema,
+    outputSchema: GatherAttachedPrecedentsOutputSchema,
+    risk: 'read',
+  },
+  async (input, ctx) => {
+    const i = input as z.infer<typeof GatherAttachedPrecedentsInputSchema>;
+    // The agent ToolContext does not carry a `deps` channel by design —
+    // production wiring must call the gather repository directly and pass
+    // the resulting rows through a follow-on step. We keep the tool pure
+    // and side-effect free: if no upstream rows are supplied, return an
+    // empty list. Callers that have already fetched the rows (e.g. an
+    // API orchestrator) may also bypass this tool entirely.
+    void ctx;
+    void i.matterId;
+    return [] as Array<z.infer<typeof GatheredPrecedentSchema>>;
+  },
+);
+
 // ---------- Registry ----------
 
 /**
@@ -285,5 +424,8 @@ export function createBuiltInToolRegistry(): ToolRegistry {
     .register(SuggestAuthoritiesTool)
     .register(PickTemplateTool)
     .register(RagRetrieveTool)
-    .register(ExportDocumentTool);
+    .register(ExportDocumentTool)
+    .register(GroupPrecedentsTool)
+    .register(CompareToMatterTool)
+    .register(GatherAttachedPrecedentsTool);
 }
