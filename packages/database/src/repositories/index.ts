@@ -9,3 +9,5 @@ export * from './documents';
 export * from './sources';
 export * from './agent';
 export * from './audit';
+export * from './precedent-feedback';
+export * from './matter-precedents';

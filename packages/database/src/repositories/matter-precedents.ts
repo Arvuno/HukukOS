@@ -71,3 +71,15 @@ export async function listMatterPrecedents(
     .where(eq(matterPrecedents.matterId, matterId));
   return ok(rows);
 }
+
+/**
+ * Class form of the matter-precedents repository. Wraps the standalone
+ * functions above so the API container can hold a single instance.
+ */
+export class MatterPrecedentsRepository {
+  constructor(private readonly db: Database) {}
+  attach = (input: AttachMatterPrecedentInput) => attachMatterPrecedent(this.db, input);
+  detach = (precedentId: string, matterId: string) =>
+    detachMatterPrecedent(this.db, matterId, precedentId);
+  listForMatter = (matterId: string) => listMatterPrecedents(this.db, matterId);
+}

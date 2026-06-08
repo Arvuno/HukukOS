@@ -5,6 +5,12 @@ import { createLogger } from '@hukukos/observability';
 import { SourceRegistry, FixtureAdapter } from '@hukukos/legal-sources';
 import { HashEmbeddingProvider, InMemoryVectorStore, HybridRetriever } from '@hukukos/rag';
 import { createTokenService, type TokenService } from '@hukukos/auth';
+import {
+  createDatabase,
+  type Database,
+  PrecedentFeedbackRepository,
+  MatterPrecedentsRepository,
+} from '@hukukos/database';
 
 export interface AppContainer {
   env: Env;
@@ -13,6 +19,9 @@ export interface AppContainer {
   retriever: HybridRetriever;
   llm: LlmProvider;
   tokens: TokenService;
+  db: Database | null;
+  precedentFeedback: PrecedentFeedbackRepository | null;
+  matterPrecedents: MatterPrecedentsRepository | null;
 }
 
 export function buildContainer(env: Env): AppContainer {
@@ -78,5 +87,33 @@ export function buildContainer(env: Env): AppContainer {
     audience: 'hukukos-api',
   });
 
-  return { env, log, sources, retriever, llm, tokens };
+  // Database (optional — when DATABASE_URL is set we wire the precedent
+  // feedback + matter precedents repos; otherwise the API runs in a
+  // no-db mode where precedent persist endpoints return 503).
+  let db: Database | null = null;
+  if (env.DATABASE_URL) {
+    try {
+      const handle = createDatabase({ url: env.DATABASE_URL });
+      db = handle.db;
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      log.warn({ err }, 'database init failed; precedent persist endpoints will be disabled');
+    }
+  } else {
+    log.info('DATABASE_URL not set — precedent persist endpoints disabled');
+  }
+  const precedentFeedback = db ? new PrecedentFeedbackRepository(db) : null;
+  const matterPrecedents = db ? new MatterPrecedentsRepository(db) : null;
+
+  return {
+    env,
+    log,
+    sources,
+    retriever,
+    llm,
+    tokens,
+    db,
+    precedentFeedback,
+    matterPrecedents,
+  };
 }

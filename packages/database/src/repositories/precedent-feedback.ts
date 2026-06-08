@@ -73,3 +73,15 @@ export async function listPrecedentFeedbackForUser(
     .where(eq(precedentFeedback.userId, userId));
   return ok(rows);
 }
+
+/**
+ * Class form of the precedent-feedback repository. The class is a thin
+ * wrapper over the standalone functions above; it exists so the API
+ * container can hold a single instance with bound methods.
+ */
+export class PrecedentFeedbackRepository {
+  constructor(private readonly db: Database) {}
+  upsert = (input: UpsertPrecedentFeedbackInput) => upsertPrecedentFeedback(this.db, input);
+  listForMatter = (matterId: string) => listPrecedentFeedbackForMatter(this.db, matterId);
+  listForUser = (userId: string) => listPrecedentFeedbackForUser(this.db, userId);
+}
