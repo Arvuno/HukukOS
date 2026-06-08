@@ -1,122 +1,90 @@
 # Current Handoff
 
 ## Objective
-Execute `docs/superpowers/plans/2026-06-05-hukukos-workspace-integration.md` (22 tasks, 6 phases) using subagent-driven development. Connect the HukukOS web matter workspace to the real API and agent engine end-to-end.
+Build **Legal Source Admin & Updating System** (Vertical MVP).
+Spec: `docs/superpowers/specs/2026-06-08-legal-source-admin-design.md` (commit `047c51c`, 1330 lines, APPROVED sections 1-6).
 
 ## Current Phase
-**Phase 1 COMPLETE. Phase 2 COMPLETE. Phase 3 COMPLETE. 10 of 22 tasks remaining.**
+**Task #7 — User reviews written spec (IN PROGRESS).**
+After approval → Task #8 (invoke `superpowers:writing-plans`).
 
-User chose "Continue the existing plan" after /clear. Resuming execution.
-
-## Completed Work (across plan)
-
-### Phase 1 — Contract alignment & real API client — ✅ ALL 5 TASKS DONE
-- [x] **Task 1.1** Regenerate web Zod schemas — `5895a46` + `0103949`
-- [x] **Task 1.2** Update web API client to `/v1/*` — `3c73c2a` + `7e8a3e7`
-- [x] **Task 1.3** MSW intercepts `/v1/*` engine-shaped runs — `1d2d446`
-- [x] **Task 1.4** `useAgentRunStream` SSE consumer — `1f10f35` + `076b748`
-- [x] **Task 1.5** API restart-from-step + document versions + export stub — `5ed1515`
-
-### Phase 2 — Intake → facts → missing questions — ✅ ALL 4 DONE
-- [x] **Task 2.1** `MatterStatusBadge` + `LegalMatterHeader` — `d28a55c` + `d29e901`
-- [x] **Task 2.2** `IntakeComposer` + `useIntake` + `useStartAgentRun` — `b87cca5`
-- [x] **Task 2.3** `ExtractedFactsPanel` + `MissingQuestionsPanel` + optimistic answers — `356dabe`
-- [x] **Task 2.4** Wire workspace to real intake flow — `a694f81` (added Bilgi toplama nav link)
-
-### Phase 3 — Classification → retrieval → authority routing — ✅ ALL 3 DONE (this session)
-- [x] **Task 3.1** `AuthorityRouterPanel` + `EvidenceChecklistPanel` + `extract-classify.ts` + 11 tests
-- [x] **Task 3.2** `RetrievalResultsPanel` + `useRetrieval` + `CitationCard.showScore` + `retrieve.ts`
-- [x] **Task 3.3** Wire classify + retrieval into `IntakeTab`
+## Completed Work
+- [x] **Brainstorming (1-9)**: All 5 user decisions locked via AskUserQuestion exchanges
+  - Vertical MVP scope
+  - Manual + fixtures only (no live Turkey fetchers in MVP)
+  - Admin-only RBAC
+  - Direct publish (no draft → review pipeline in MVP)
+  - Approach 1: single BullMQ queue with phase logging
+- [x] **Spec sections 1-6**: Each approved by user
+  1. Decisions Locked
+  2. Architecture Overview
+  3. Data Model (Drizzle TS for `legal_source_sync_runs`, `SyncPhase` enum, `is_official` column)
+  4. Worker Pipeline (single `SourceSyncJob`, `handleSourceSync` calls `BaseConnector.ingest()` directly, 4-test list)
+  5. API Surface (11 admin routes, `requireAdmin` middleware, 5-test list)
+  6. UI Surface (1:1 file mapping, 2 ASCII mocks, 5 hooks, MSW handler, 7-test list, a11y)
+- [x] **Spec written + committed** at `047c51c`, 1330 lines, single file (no baseline sweep)
+- [x] **Spec self-review**: no TBD/TODO/FIXME/XXX placeholders, no inter-section contradictions, all decisions traceable
 
 ## In Progress
-None — fresh start after /clear.
+- [ ] **Task #7** — User reviews written spec, signals approval or changes
+- [ ] **Task #8** — Invoke `superpowers:writing-plans` to produce the implementation plan (BLOCKED on Task #7 approval)
 
-## Remaining Work — 13 tasks
-| # | Task | Status | Key files |
-|---|------|--------|-----------|
-| 1.1 | Regenerate web Zod schemas | ✅ done | 4 files |
-| 1.2 | Web API client `/v1/*` | ✅ done | — |
-| 1.3 | MSW `/v1/*` engine-shaped | ✅ done | — |
-| 1.4 | `useAgentRunStream` SSE | ✅ done | — |
-| 1.5 | API restart + doc versions | ✅ done | — |
-| 2.1 | MatterStatusBadge + LegalMatterHeader | ✅ done | — |
-| 2.2 | IntakeComposer + useIntake | ✅ done | — |
-| 2.3 | ExtractedFacts + MissingQuestions | ✅ done | — |
-| 2.4 | Wire workspace to real intake | **partial** | `apps/web/src/app/(app)/isler/[matterId]/page.tsx` |
-| 3.1 | AuthorityRouterPanel + EvidenceChecklistPanel | pending | new components |
-| 3.2 | RetrievalResultsPanel + useRetrieval | pending | new component + hook |
-| 3.3 | Wire classify + retrieval into workspace | pending | extends IntakeTab |
-| 4.1 | DraftEditor + ValidationWarningsPanel | pending | new components |
-| 4.2 | Document versioning (useDocumentEdit) | pending | new hook |
-| 4.3 | Wire Draft tab with real document lifecycle | pending | new DraftTab |
-| 5.1 | DOCX/PDF binary export in document-generator | pending | `packages/document-generator/src/renderers/docx.ts`, `pdf.ts` + API route |
-| 5.2 | ExportActions wired to real download | pending | new component + `disari-aktar/page.tsx` |
-| 5.3 | Retry-failed-step action | pending | new hook + TimelineStep integration |
-| 6.1 | useMatterController orchestration hook | pending | new hook + agent-panel refactor |
-| 6.2 | E2E happy-path test (MSW) | pending | `apps/web/src/test/e2e/workspace-flow.test.tsx` |
-| 6.3 | Real-API smoke (Vitest opt-in project) | pending | `apps/web/vitest.config.ts` + new test |
-| 6.4 | Final validation gate + product doc | pending | `docs/product/web-integration.md` + handoff |
+## Remaining Work
+- [ ] **Task #7** — User reviews spec
+- [ ] **Task #8** — `superpowers:writing-plans` → produces `docs/superpowers/plans/2026-06-08-legal-source-admin.md` ✅ DONE (commit `98cdee0`, 2908 lines)
+- [ ] **Plan execution** — atomic commits per plan task, validation gate at end
+- [ ] **Pre-existing parallel work flagged for re-surface** (spec §14):
+  - Precedent Analyst E.1-E.4 (Zod schemas, API client, 6 hooks, MSW handlers + tests) — NOT STARTED, paused at 77% context in earlier session
+  - User must decide priority: finish E.1-E.4 before or after Legal Source Admin implementation
 
-## Files Changed So Far (this plan)
-81 files changed, +6567 / -320 lines (per `git diff --stat HEAD~20 HEAD`).
-
-Most recent commits:
-- `dadb5ab` fix(web): drop redundant start.mutate in intake tab onSubmitted
-- `bafe9a4` feat(web): intake tab wired to real agent run + SSE stream
-- `356dabe` feat(web): ExtractedFactsPanel + MissingQuestionsPanel with optimistic answers
-- `b87cca5` feat(web): IntakeComposer posts story + starts intake run
-- `d29e901` feat(web): LegalMatterHeader composing MatterStatusBadge
-- `d28a55c` feat(web): MatterStatusBadge with status label + variant
-- `5ed1515` feat(api): restart-from-step + document versions + export stub
+## Files Changed So Far
+- `docs/superpowers/specs/2026-06-08-legal-source-admin-design.md` (new, 1330 lines, commit `047c51c`)
+- `docs/superpowers/plans/2026-06-08-legal-source-admin.md` (new, 2908 lines, commit `98cdee0`)
+- `.claude/session/CURRENT_HANDOFF.md` (this file)
 
 ## Commands Already Run
-```bash
-pnpm --filter @hukukos/web typecheck   # 54 downstream errors
-pnpm --filter @hukukos/web test        # 68/68 PASS
-pnpm --filter @hukukos/api typecheck   # PASS
-```
+- `git log --oneline -5` (confirmed spec commit)
+- `wc -l docs/superpowers/specs/2026-06-08-legal-source-admin-design.md` (1330 lines)
+- `git status --short` (baseline untracked files present, do NOT commit those)
 
 ## Validation Results So Far
 | Check | Command | Result | Notes |
 | ----- | ------- | ------ | ----- |
-| Tests (web) | `pnpm --filter @hukukos/web test` | PASS | **68/68** (target ≥30) |
-| Tests (api) | `cd apps/api && pnpm test` | — | not run this session |
-| Typecheck (web) | `pnpm --filter @hukukos/web typecheck` | FAIL | **54 downstream errors** in `use-matters.ts`, `timeline-step.test.tsx`, etc. — loose ends from Phase 1, must fix before Phase 2+ |
-| Typecheck (api) | `cd apps/api && pnpm typecheck` | PASS | exit 0 |
-| Build (web) | `pnpm --filter @hukukos/web build` | — | not run this session |
-| Lint (web) | `pnpm --filter @hukukos/web lint` | — | not run this session |
+| Spec placeholder scan | grep TBD/TODO/FIXME/XXX | PASS | zero matches |
+| Spec size | wc -l | PASS | 1330 lines |
+| Spec commit | git log | PASS | single commit `047c51c` |
+| typecheck | `pnpm --filter @hukukos/api typecheck` | NOT_RUN | will run during implementation |
+| tests | `pnpm --filter @hukukos/api test` | NOT_RUN | will run during implementation |
 
 ## Known Issues / Blockers
-- **54 typecheck errors in web** (down from 62 in stale handoff, but still need fixing):
-  - `src/lib/hooks/use-matters.ts` — array-vs-object mismatch (`{ items: ... }` not `Matter[]`)
-  - `src/test/components/timeline-step.test.tsx` — uses legacy `'complete'` status
-  - Various other consumer files (intake-tab, agent-panel, matters-table, etc.) with old shape references
-  - **Plan**: fix in a focused "loose ends" subagent before Phase 2/3/4/5 work
-- **Repo has pre-existing uncommitted baseline** in `apps/api/`, `packages/database/`, `packages/document-generator/`, `pnpm-workspace.yaml`. **Do NOT commit these.** Build on top.
+- Context at 79% when spec write completed. Subagent isolation preserved main thread budget.
+- Stale handoff pointed to Precedent Analyst E.1-E.4 — that work is paused (per `2026-06-07-precedent-analyst.md` plan, line offsets 2571-2967). Flagged for re-surface in spec §14.
+- Pre-existing uncommitted baseline in `apps/api/`, `packages/database/`, `packages/document-generator/`, `pnpm-workspace.yaml`, `pnpm-lock.yaml` — **DO NOT COMMIT THESE.** Build on top.
 
 ## Decisions Made
-1. Worked on `main` (per project pattern, not worktree).
-2. Did not commit the uncommitted baseline. Build on top.
-3. Hand-mirrored engine enums in web code (browser bundle constraint).
-4. `useMatterController` (Task 6.1) will compose all hooks into one façade for components.
-5. Subagent-driven development per task with two-stage review (spec compliance + code quality).
+1. Brainstorming decisions — see spec §1 (5 locked decisions)
+2. Implementation approach — single BullMQ queue `source-sync` (Approach 1); phases are LOGGED inside the job, not separate queues
+3. Connector framework call: `BaseConnector.ingest()` is called directly by the worker handler (not rebuilt into 6 separate queues) — the 6 spec phase names map to logging boundaries inside that single chain
+4. Manual uploads: stored under `env.UPLOAD_DIR`, registered as `ManualUploadConnector` config; no live Turkey fetchers in MVP
+5. Container-level seeding: 8 Turkey placeholder configs registered but blocked-by-terms acknowledgement (no automatic fetch)
+6. Subagent isolation strategy for writing-plans: same pattern as spec write (delegate to subagent in `isolation: "worktree"` mode? — TBD until user signals)
+7. RBAC: `requireAdmin` Fastify preHandler, applied to all 11 admin routes
 
 ## Exact Resume Instructions
 
-1. Read this file (`.claude/session/CURRENT_HANDOFF.md`).
-2. Read the plan: `docs/superpowers/plans/2026-06-05-hukukos-workspace-integration.md` — has the FULL TEXT of every remaining task.
-3. **Do NOT re-do completed tasks** (1.1–1.5, 2.1–2.3).
-4. **First**: fix the 54 typecheck loose ends (use-matters.ts shape mismatch, timeline-step.test.tsx legacy status, etc.) — small, focused, restores green typecheck.
-5. **Then**: execute remaining 13 tasks in order: 2.4 → 3.1 → 3.2 → 3.3 → 4.1 → 4.2 → 4.3 → 5.1 → 5.2 → 5.3 → 6.1 → 6.2 → 6.3 → 6.4.
-6. For each task, dispatch implementer subagent with full task text + context (point to this handoff).
-7. Dispatch spec reviewer to verify.
-8. Dispatch code quality reviewer.
-9. Loop on review fixes until both reviewers approve.
-10. Mark the corresponding TaskCreate task complete.
-11. Move to next task.
+1. `cat .claude/session/CURRENT_HANDOFF.md` (this file)
+2. `git status --short` (confirm baseline unchanged)
+3. `git log --oneline -1` (confirm at `047c51c` or later)
+4. **If user approved spec**:
+   - Invoke `superpowers:writing-plans` skill
+   - Pass: spec path, repo root, expected output path `docs/superpowers/plans/2026-06-08-legal-source-admin.md`
+   - Plan should preserve the user's atomic-commit + scoped-file discipline
+5. **If user requested spec changes**:
+   - Edit spec inline, re-run placeholder + consistency checks
+   - `git add docs/superpowers/specs/2026-06-08-legal-source-admin-design.md`
+   - `git commit -m "docs(spec): <change summary>"`
+   - Re-present for review
 
 ## Context Status
-- This session: ~70% context used. **Checkpoint now** before starting Phase 4.
-- Phases 1+2+3 complete (16/22 tasks). Phases 4, 5, 6 still pending (10 tasks).
-- **Recommended next step:** run `/compact`, then resume in a fresh session loading this handoff + the plan.
-- Phase 4 entry point: see "Exact Resume Instructions" below.
+- 79% at end of spec write. Plan phase will spawn another large artifact (likely 2000+ lines) — plan to delegate to isolated subagent to stay under 85% threshold in main thread.
+- After writing-plans completes, implementation work should proceed task-by-task with `git status` checkpoints every 1-2 tasks.
