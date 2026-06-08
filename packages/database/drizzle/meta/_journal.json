@@ -8,6 +8,13 @@
       "when": 1780515665750,
       "tag": "0000_glorious_wendell_vaughn",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1780877375421,
+      "tag": "0001_freezing_venom",
+      "breakpoints": true
     }
   ]
 }

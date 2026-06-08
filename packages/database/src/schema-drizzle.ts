@@ -14,3 +14,5 @@ export * from './schema/legal_matters.ts';
 export * from './schema/legal_sources.ts';
 export * from './schema/documents.ts';
 export * from './schema/agent.ts';
+export * from './schema/precedent-feedback.ts';
+export * from './schema/matter-precedents.ts';
