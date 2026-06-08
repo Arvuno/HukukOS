@@ -12,6 +12,7 @@ export type Permission =
   | 'documents:read'
   | 'documents:write'
   | 'documents:finalize'
+  | 'precedents:write'
   | 'sources:read'
   | 'sources:write'
   | 'admin:users';
@@ -24,6 +25,7 @@ const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = {
     'documents:read',
     'documents:write',
     'documents:finalize',
+    'precedents:write',
     'sources:read',
   ]),
   agent: new Set<Permission>(['cases:read', 'documents:read', 'sources:read']),
@@ -33,6 +35,7 @@ const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = {
     'documents:read',
     'documents:write',
     'documents:finalize',
+    'precedents:write',
     'sources:read',
     'sources:write',
     'admin:users',
