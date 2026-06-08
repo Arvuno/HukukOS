@@ -80,6 +80,8 @@ export interface FinalizeStepDefinition extends StepDefinitionBase {
   invoke: 'finalize';
   /** Path into the run context to extract the final output. */
   from: string;
+  /** Optional named post-processor to run on the assembled output. */
+  postProcess?: 'validate-narrative' | string;
 }
 
 export type WorkflowStepDefinition =
