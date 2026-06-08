@@ -18,6 +18,17 @@ import type { RetrievalResultRow } from '../types/result.js';
 import type { RetrievalRun, RetrievalRunStep } from '../audit/run.js';
 import { formatFlag as formatFlagTr } from '../audit/explain.tr.js';
 import { formatFlag as formatFlagEn } from '../audit/explain.en.js';
+import {
+  groupPrecedents,
+  type GroupablePrecedent,
+  type GroupedPrecedents,
+} from '../pipeline/group-precedents.js';
+import {
+  compareToMatter,
+  type MatterFacts,
+  type ComparablePrecedent,
+  type ComparedPrecedent,
+} from '../pipeline/compare-to-matter.js';
 
 export interface RetrievalDeps {
   fts: FullTextSearchAdapter;
@@ -103,6 +114,40 @@ export class RetrievalService {
 
   buildCitations(rows: RetrievalResultRow[], options?: { includeUnofficial?: boolean; minCompositeScore?: number }): BuildCitationsResult {
     return buildCitations(rows, options);
+  }
+
+  /**
+   * Group a list of retrieval result rows by chamber and topic.
+   * Returns a pure data structure safe to bind into a PrecedentAnalysis.
+   */
+  groupByChamberAndTopic(rows: RetrievalResultRow[]): GroupedPrecedents {
+    const items: GroupablePrecedent[] = rows
+      .filter((r) => r.kind === 'precedent')
+      .map((r) => ({
+        id: r.precedentId ?? r.sourceId,
+        chamber: r.chamber,
+        topic: r.officialIdentifier ?? r.title, // topic fallback to identifier
+      }));
+    return groupPrecedents(items);
+  }
+
+  /**
+   * Compare precedent rows to a matter's facts (deterministic Jaccard overlap).
+   * Returns a per-precedent ComparedPrecedent array.
+   */
+  compareToMatter(
+    rows: RetrievalResultRow[],
+    matter: MatterFacts,
+  ): ComparedPrecedent[] {
+    const items: ComparablePrecedent[] = rows
+      .filter((r) => r.kind === 'precedent')
+      .map((r) => ({
+        id: r.precedentId ?? r.sourceId,
+        summary: r.matchedText,
+        compositeScore: r.compositeScore,
+        flags: r.flags as unknown as string[],
+      }));
+    return compareToMatter(items, matter);
   }
 
   explainRetrieval(run: RetrievalRun, options: ExplainOptions = {}): ExplainOutput {

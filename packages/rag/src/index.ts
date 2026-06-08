@@ -32,6 +32,9 @@ export * from './pipeline/cite.js';
 export * from './pipeline/flags.js';
 export * from './pipeline/normalize.js';
 export * from './pipeline/score.js';
+export * from './pipeline/group-precedents.js';
+export * from './pipeline/compare-to-matter.js';
+export * from './pipeline/validate-narrative.js';
 // pipeline.js re-exports COMPOSITE_WEIGHTS, and api/types.ts defines CompositeWeights as a type alias.
 // Both `export *` collide on the value `COMPOSITE_WEIGHTS` only if already exported elsewhere.
 // Use named re-export to be explicit and avoid duplicates.
