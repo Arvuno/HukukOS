@@ -84,14 +84,10 @@ export async function registerPrecedentRoutes(
     async (req, reply) => {
       const { id } = getValidated(req, 'params', IdParams);
       const body = getValidated(req, 'body', PrecedentAnalysisBody);
-      // D.2 placeholder: defer to c.llm.run if exposed, otherwise 503.
-      // D.3-D.5 wire the real engine wrapper and replace this call.
-      const runFn = (c.llm as unknown as { run?: (req: unknown) => Promise<unknown> }).run;
-      if (!runFn) {
-        return reply.code(503).send({ code: 'NO_ENGINE', message: 'Agent engine not configured' });
+      if (!c.precedentRuns) {
+        return reply.code(503).send({ code: 'NO_ENGINE', message: 'Precedent run service not configured' });
       }
-      const r = await runFn({ workflowId: 'precedent-analysis', matterId: id, input: body });
-      return r;
+      return c.precedentRuns.startPrecedentAnalysis({ matterId: id, ...body });
     },
   );
 
@@ -102,16 +98,10 @@ export async function registerPrecedentRoutes(
     async (req, reply) => {
       const { id } = getValidated(req, 'params', IdParams);
       const body = getValidated(req, 'body', ResearchMemoBody);
-      const runFn = (c.llm as unknown as { run?: (req: unknown) => Promise<unknown> }).run;
-      if (!runFn) {
-        return reply.code(503).send({ code: 'NO_ENGINE', message: 'Agent engine not configured' });
+      if (!c.precedentRuns) {
+        return reply.code(503).send({ code: 'NO_ENGINE', message: 'Precedent run service not configured' });
       }
-      const r = await runFn({
-        workflowId: 'research-memo',
-        matterId: id,
-        input: { matterId: id, ...body },
-      });
-      return r;
+      return c.precedentRuns.startResearchMemo({ matterId: id, ...body });
     },
   );
 
