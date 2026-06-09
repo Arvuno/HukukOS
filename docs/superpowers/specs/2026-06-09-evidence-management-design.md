@@ -535,13 +535,13 @@ For existing built-in templates (in `packages/templates/src/registry/built-in/`)
 
 | Template | `requiredEvidenceTypes` (proposed) |
 |---|---|
-| `tr-consumer-complaint` | `['invoice', 'contract', 'correspondence']` |
-| `tr-labor-complaint` | `['contract', 'correspondence', 'bank_record']` |
-| `tr-lease-dispute` | `['contract', 'correspondence', 'bank_record']` |
-| `tr-cease-and-desist` | `['correspondence']` |
-| `tr-administrative-objection` | `['official_response', 'correspondence']` |
-| `tr-trade-ministry-complaint` | `['invoice', 'contract', 'correspondence']` |
-| `tr-prosecutor-complaint-draft` | `['correspondence', 'identity_document']` |
+| `tr-consumer-complaint` | `['invoice', 'contract', 'email']` |
+| `tr-labor-complaint` | `['contract', 'email', 'bank_record']` |
+| `tr-lease-dispute` | `['contract', 'email', 'bank_record']` |
+| `tr-cease-and-desist` | `['email']` |
+| `tr-administrative-objection` | `['official_response', 'email']` |
+| `tr-trade-ministry-complaint` | `['invoice', 'contract', 'email']` |
+| `tr-prosecutor-complaint-draft` | `['email', 'identity_document']` |
 | `tr-generic-petition` | `[]` |
 
 The exact mapping is decided in the implementation phase; the field is what matters here.
@@ -632,10 +632,11 @@ Validation order in `EvidenceService.upload`:
 5. **Filename** — strip path components, cap at 512 chars, reject empty.
 6. **Evidence type** — must be one of the 20 DSL types.
 7. **Optional fields** — zod-validated.
-8. **Persist bytes** — stream to a `tmp/` path inside the storage root, compute SHA-256, run `MalwareScanner.scan`. **If scan returns `infected`, the tmp file is deleted and the request is rejected with `MalwareDetectedError` (→ 422).**
-9. **Write row** — `createEvidence` (transaction) inserts the `legal_evidence` row, writes the `evidence.added` event to `legal_matter_events`, and updates the matter's `structured_dsl_json.evidence` array.
-10. **Audit** — `evidence.upload` with the new id.
-11. **Response** — 201 with the new evidence row (same shape as `GET /v1/evidence/:id`).
+8. **Redaction-state permission gate** — if `redactionState` is `'redacted'` or `'safe_to_share'`, the caller MUST have `evidence:finalize`; otherwise reject with 403. `'needs_review'` is allowed for any `evidence:write` caller.
+9. **Persist bytes** — stream to a `tmp/` path inside the storage root, compute SHA-256, run `MalwareScanner.scan`. **If scan returns `infected`, the tmp file is deleted and the request is rejected with `MalwareDetectedError` (→ 422).**
+10. **Write row** — `createEvidence` (transaction) inserts the `legal_evidence` row, writes the `evidence.added` event to `legal_matter_events`, and updates the matter's `structured_dsl_json.evidence` array.
+11. **Audit** — `evidence.upload` with the new id.
+12. **Response** — 201 with the new evidence row (same shape as `GET /v1/evidence/:id`).
 
 The temporary-then-move pattern is what protects us from a malware-positive file ending up in the final storage location.
 
@@ -679,10 +680,10 @@ export class EvidenceService {
   constructor(private readonly deps: EvidenceServiceDeps) {}
   async upload(input: UploadEvidenceInput): Promise<UploadEvidenceResult>;
   async list(matterId: string, q: ListQuery): Promise<Result<Page<LegalEvidence>, HukukOSError>>;
-  async get(id: string): Promise<Result<LegalEvidenceWithMetadata, HukukOSError>>;
+  async get(id: string): Promise<Result<LegalEvidence, HukukOSError>>;
   async update(id: string, patch: EvidencePatch, actor): Promise<Result<LegalEvidence, HukukOSError>>;
   async softDelete(id: string, actor): Promise<Result<void, HukukOSError>>;
-  async getDownloadStream(id: string, actor): Promise<Result<{ stream, filename, mimeType }, HukukOSError>>;
+  async getDownloadStream(id: string, actor): Promise<Result<{ stream: Readable; filename: string; mimeType: string }, HukukOSError>>;
   async linkFact(evidenceId: string, factId: string, actor): Promise<Result<void, HukukOSError>>;
   async unlinkFact(evidenceId: string, factId: string, actor): Promise<Result<void, HukukOSError>>;
   async listFacts(evidenceId: string): Promise<Result<LegalFact[], HukukOSError>>;
@@ -695,24 +696,12 @@ Every public method returns `Result<...>`; unexpected errors are caught and wrap
 
 ```ts
 // apps/api/src/services/evidence-checklist.ts
-export interface ChecklistView {
-  matterId: string;
-  templateId: string;
-  templateTitle: string;
-  requiredTypes: Array<{
-    evidenceType: EvidenceType;
-    present: boolean;
-    evidenceIds: string[];
-    missingHint?: string;
-  }>;
-  coveragePct: number;
-  lastRecomputedAt: Date;
-  isStale: boolean;
-}
+import type { EvidenceChecklistView } from '@hukukos/legal-dsl';
+// Re-use the DSL `EvidenceChecklistView` as the API contract — single source of truth.
 
 export class EvidenceChecklistService {
-  async getOrCompute(matterId: string, templateId: string): Promise<Result<ChecklistView, HukukOSError>>;
-  async recompute(matterId: string, templateId: string): Promise<Result<ChecklistView, HukukOSError>>;
+  async getOrCompute(matterId: string, templateId: string): Promise<Result<EvidenceChecklistView, HukukOSError>>;
+  async recompute(matterId: string, templateId: string): Promise<Result<EvidenceChecklistView, HukukOSError>>;
 }
 ```
 
