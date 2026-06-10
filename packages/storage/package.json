@@ -21,7 +21,8 @@
     "clean": "rimraf dist"
   },
   "dependencies": {
-    "@hukukos/core": "workspace:*"
+    "@hukukos/core": "workspace:*",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
     "@hukukos/config": "workspace:*",
