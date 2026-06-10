@@ -629,13 +629,6 @@ importers:
         version: 2.1.9(@types/node@25.9.1)(jsdom@25.0.1)(msw@2.14.6(@types/node@25.9.1)(typescript@5.9.3))
 
   packages/storage:
-    dependencies:
-      '@hukukos/core':
-        specifier: workspace:*
-        version: link:../core
-      zod:
-        specifier: ^3.24.1
-        version: 3.25.76
     devDependencies:
       '@hukukos/config':
         specifier: workspace:*
