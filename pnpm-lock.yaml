@@ -80,6 +80,9 @@ importers:
       '@hukukos/rag':
         specifier: workspace:*
         version: link:../../packages/rag
+      '@hukukos/storage':
+        specifier: workspace:*
+        version: link:../../packages/storage
       '@hukukos/templates':
         specifier: workspace:*
         version: link:../../packages/templates

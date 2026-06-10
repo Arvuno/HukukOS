@@ -27,6 +27,7 @@
     "@hukukos/mcp-server": "workspace:*",
     "@hukukos/observability": "workspace:*",
     "@hukukos/rag": "workspace:*",
+    "@hukukos/storage": "workspace:*",
     "@hukukos/templates": "workspace:*",
     "fastify": "^5.2.0",
     "zod": "^3.24.1"
