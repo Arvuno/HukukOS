@@ -78,3 +78,12 @@ export class DraftRequiredError extends HukukOSError {
     super(message, 422);
   }
 }
+
+export class MalwareDetectedError extends HukukOSError {
+  public readonly code = 'MALWARE_DETECTED';
+  public override readonly details: { filename: string; reason: string };
+  constructor(filename: string, reason: string) {
+    super(`File "${filename}" failed malware scan: ${reason}`, 422, { filename, reason });
+    this.details = { filename, reason };
+  }
+}
