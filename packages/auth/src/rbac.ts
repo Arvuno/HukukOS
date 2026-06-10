@@ -15,10 +15,20 @@ export type Permission =
   | 'precedents:write'
   | 'sources:read'
   | 'sources:write'
-  | 'admin:users';
+  | 'admin:users'
+  | 'evidence:read'
+  | 'evidence:write'
+  | 'evidence:finalize';
 
 const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = {
-  user: new Set<Permission>(['cases:read', 'cases:write', 'documents:read', 'documents:write']),
+  user: new Set<Permission>([
+    'cases:read',
+    'cases:write',
+    'documents:read',
+    'documents:write',
+    'evidence:read',
+    'evidence:write',
+  ]),
   lawyer: new Set<Permission>([
     'cases:read',
     'cases:write',
@@ -27,8 +37,11 @@ const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = {
     'documents:finalize',
     'precedents:write',
     'sources:read',
+    'evidence:read',
+    'evidence:write',
+    'evidence:finalize',
   ]),
-  agent: new Set<Permission>(['cases:read', 'documents:read', 'sources:read']),
+  agent: new Set<Permission>(['cases:read', 'documents:read', 'sources:read', 'evidence:read']),
   admin: new Set<Permission>([
     'cases:read',
     'cases:write',
@@ -39,6 +52,9 @@ const ROLE_PERMISSIONS: Record<Role, ReadonlySet<Permission>> = {
     'sources:read',
     'sources:write',
     'admin:users',
+    'evidence:read',
+    'evidence:write',
+    'evidence:finalize',
   ]),
 };
 
