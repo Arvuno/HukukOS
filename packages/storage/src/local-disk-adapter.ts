@@ -103,7 +103,7 @@ export class LocalDiskStorageAdapter implements StorageAdapter {
       size: counter.size,
       uploadedAt: new Date().toISOString(),
     };
-    await writeFile(sidecarPath(this.cfg.root, bucket, key), JSON.stringify(sidecar), 'utf8');
+    await writeFile(sidecarPath(this.cfg.root, bucket, key), JSON.stringify(sidecar), { encoding: 'utf8', mode: 0o600 });
     return { key, size: counter.size, sha256 };
   }
 
@@ -114,7 +114,8 @@ export class LocalDiskStorageAdapter implements StorageAdapter {
     const side = await readSidecar(sidecarPath(this.cfg.root, bucket, key));
     if (!side) return null;
     try {
-      await stat(abs);
+      const s = await stat(abs);
+      if (s.size !== side.size) return null;
     } catch {
       return null;
     }
