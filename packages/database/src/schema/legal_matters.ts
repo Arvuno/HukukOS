@@ -142,8 +142,12 @@ export const legalFacts = pgTable(
 
 /**
  * Evidence items attached to a matter (documents, photos, recordings,
- * contracts, screenshots). `storage_key` references the object store;
+ * contracts, screenshots). `storageKey` references the object store;
  * `mimeType` and `checksum` are required to validate retrieval.
+ *
+ * The 2026-06-09 evidence-management extension added classification,
+ * lifecycle, redaction, sensitivity, malware-scan, and soft-delete
+ * columns. Defaults are non-breaking for legacy rows.
  */
 export const legalEvidence = pgTable(
   'legal_evidence',
@@ -163,11 +167,42 @@ export const legalEvidence = pgTable(
     /** Free-form structured data (chain-of-custody, source, etc.). */
     payload: jsonb('payload').$type<Record<string, unknown>>().notNull().default({}),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+
+    // ---- Evidence-management extension (2026-06-09) ----
+    /** Classification (e.g. 'contract', 'photo', 'receipt', 'other'). */
+    evidenceType: varchar('evidence_type', { length: 64 }).notNull().default('other'),
+    /** When the event captured by the evidence occurred in the real world. */
+    occurredAt: timestamp('occurred_at', { withTimezone: true }),
+    /** When HukukOS received the evidence. */
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+    /** Completeness signal: 'missing' | 'received' | 'weak' | 'strong'. */
+    status: varchar('status', { length: 16 }).notNull().default('received'),
+    /** PII / sharing state: 'none' | 'needs_review' | 'redacted' | 'safe_to_share'. */
+    redactionState: varchar('redaction_state', { length: 32 }).notNull().default('none'),
+    /** Reviewer notes for the redaction pipeline. */
+    redactionNotes: text('redaction_notes'),
+    /** Handling sensitivity: 'normal' | 'pii' | 'financial' | 'health'. */
+    sensitivity: varchar('sensitivity', { length: 32 }).notNull().default('normal'),
+    fileSizeBytes: integer('file_size_bytes').notNull().default(0),
+    /** User-supplied filename at upload time, if any. */
+    originalFilename: text('original_filename'),
+    /** Object store bucket (defaults to local-dev bucket). */
+    storageBucket: text('storage_bucket').notNull().default('hukukos-evidence-local'),
+    /** Malware scan result: 'pending' | 'clean' | 'infected' | 'error'. */
+    malwareScanStatus: varchar('malware_scan_status', { length: 16 })
+      .notNull()
+      .default('pending'),
+    malwareScanAt: timestamp('malware_scan_at', { withTimezone: true }),
+    /** Soft-delete tombstone. NULL means live. */
+    softDeletedAt: timestamp('soft_deleted_at', { withTimezone: true }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => ({
     matterDslUnique: uniqueIndex('legal_evidence_matter_dsl_unique').on(t.matterId, t.dslId),
     matterIdx: index('legal_evidence_matter_idx').on(t.matterId),
     checksumIdx: index('legal_evidence_checksum_idx').on(t.checksum),
+    matterStatusIdx: index('legal_evidence_matter_status_idx').on(t.matterId, t.status),
+    matterTypeIdx: index('legal_evidence_matter_type_idx').on(t.matterId, t.evidenceType),
   }),
 );
 

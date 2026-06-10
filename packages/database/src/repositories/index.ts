@@ -6,6 +6,8 @@
  */
 export * from './matters';
 export * from './documents';
+export * from './evidence';
+export * from './evidence-checklist';
 export * from './sources';
 export * from './agent';
 export * from './audit';
