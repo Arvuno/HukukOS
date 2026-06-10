@@ -20,6 +20,9 @@
     "test": "vitest run",
     "clean": "rimraf dist"
   },
+  "dependencies": {
+    "@hukukos/core": "workspace:*"
+  },
   "devDependencies": {
     "@hukukos/config": "workspace:*",
     "@types/node": "^22.10.5",
