@@ -9,8 +9,10 @@ export default async function MatterLayout({ children, params }: { children: Rea
     <div className="-mx-4 -my-6 flex h-[calc(100vh-3.5rem)] flex-col md:-mx-8 md:-my-8">
       <WorkspaceHeader matterId={matterId} />
       <div className="flex min-h-0 flex-1">
-        <MatterNav matterId={matterId} />
-        <div className="flex-1 overflow-auto px-4 py-6 md:px-8">
+        <div className="hidden md:block">
+          <MatterNav matterId={matterId} />
+        </div>
+        <div className="min-w-0 flex-1 overflow-auto px-4 py-6 md:px-8">
           {children}
         </div>
         <AgentPanel matterId={matterId} />

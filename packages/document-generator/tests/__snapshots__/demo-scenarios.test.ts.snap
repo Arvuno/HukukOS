@@ -1,0 +1,553 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`demo scenario document snapshots > renders deterministic markdown for cimer-public-institution 1`] = `
+"# T.C.
+
+> **CIMER Şikâyet Dilekçesi** — Şikayet Dilekçesi (v1.0.0)
+
+> ⚠️ **TASLAK — HUKUKİ TAVSİYE DEĞİLDİR**
+> Bu taslak avukat incelemesi gerektirir.
+> CIMER şikâyetleri yargı yolu açmaz; bilgilendirme amaçlıdır.
+> Kullanmadan önce bir avukat tarafından incelenmelidir.
+
+## Belge Bilgileri
+
+\`\`\`
+Şablon: tr-cimer-complaint
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: Şikayet Dilekçesi
+Üslup: Profesyonel (avukat)
+Oluşturulma: 14.06.2026 12:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+\`\`\`
+
+## BAŞLIK
+
+## T.C.
+
+CIMER Şikâyet Dilekçesi (Şikayet Dilekçesi)
+
+## BAŞVURAN
+
+- **Ad Soyad:** E.F.
+
+- **Adres:** Ankara / Türkiye
+
+## KARŞI TARAF
+
+- **Karşı Taraf:** Çankaya Belediyesi
+
+## KONU
+
+Belediye sokak aydınlatması — CİMER şikayeti
+
+## OLAYLAR ve AÇIKLAMALAR
+
+• 3 aydır sokak aydınlatması arızalı.
+
+• 5 telefon ve 2 internet başvurusu yanıtsız kaldı.
+
+## TALEPLER
+
+- Yukarıda belirtilen nedenlerle gereğini saygılarımla arz ederim.
+
+## TARİH ve İMZA
+
+*E.F.*
+
+İmza: ______________________
+Tarih: 14.06.2026
+
+## KAYNAKÇA
+
+- 1. 5393 sayılı Belediye K. m. 14 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5393.pdf
+        "Belediye, mahallî müşterek nitelikte olmak şartıyla... imar, su ve kanalizasyon, ulaşım gibi kentsel alt yapı; coğrafî ve kent bilgi sistemleri; çevre ve çevre sağlığı, temizlik ve katı atık; zabıta, itfaiye, acil yardım, kurtarma ve ambul…"
+
+## YASAL UYARI
+
+---
+
+> Bu taslak avukat incelemesi gerektirir.
+
+> CIMER şikâyetleri yargı yolu açmaz; bilgilendirme amaçlıdır.
+
+> Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+"
+`;
+
+exports[`demo scenario document snapshots > renders deterministic markdown for defective-product-consumer 1`] = `
+"# T.C.
+
+> **Tüketici Hakem Heyeti Başvurusu** — Şikayet Dilekçesi (v1.0.0)
+
+> ⚠️ **TASLAK — HUKUKİ TAVSİYE DEĞİLDİR**
+> 2026 yılı için 104.000 TL'ye kadar olan uyuşmazlıklar ilçe, üstü il hakem heyetindedir.
+> Başvuru öncesi satıcıya yazılı başvuru yapılması tavsiye edilir.
+> Kullanmadan önce bir avukat tarafından incelenmelidir.
+
+## Belge Bilgileri
+
+\`\`\`
+Şablon: tr-consumer-arbitration-application
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: Şikayet Dilekçesi
+Üslup: Profesyonel (avukat)
+Oluşturulma: 14.06.2026 12:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+\`\`\`
+
+## BAŞLIK
+
+## T.C.
+
+Tüketici Hakem Heyeti Başvurusu (Şikayet Dilekçesi)
+
+## BAŞVURAN
+
+- **Ad Soyad:** C.D.
+
+- **Adres:** Ankara / Türkiye
+
+## KARŞI TARAF
+
+- **Karşı Taraf:** Y Elektronik Tic. A.Ş.
+
+## KONU
+
+Garanti süresi içinde arızalanan akıllı telefon — iade talebi
+
+## OLAYLAR ve AÇIKLAMALAR
+
+• 35.000 TL ödenerek akıllı telefon satın alındı.
+
+• 1 ay sonra ekran kendiliğinden arızalandı.
+
+• Yetkili servis 'kullanıcı hatası' raporu ile onarımı reddetti.
+
+## TALEPLER
+
+- Yukarıda belirtilen nedenlerle gereğini saygılarımla arz ederim.
+
+## TARİH ve İMZA
+
+*C.D.*
+
+İmza: ______________________
+Tarih: 14.06.2026
+
+## KAYNAKÇA
+
+- 1. TKHK m. 11 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6502.pdf
+        "Malın ayıplı olduğunun anlaşılması halinde tüketici... satılanı geri vermeye hazır olduğunu bildirerek sözleşmeden dönme... haklarından birini kullanmakta serbesttir."
+
+## YASAL UYARI
+
+---
+
+> 2026 yılı için 104.000 TL'ye kadar olan uyuşmazlıklar ilçe, üstü il hakem heyetindedir.
+
+> Başvuru öncesi satıcıya yazılı başvuru yapılması tavsiye edilir.
+
+> Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+"
+`;
+
+exports[`demo scenario document snapshots > renders deterministic markdown for generic-administrative-objection 1`] = `
+"# T.C.
+
+> **İdari İtiraz Dilekçesi** — Dilekçe (v1.0.0)
+
+> ⚠️ **TASLAK — HUKUKİ TAVSİYE DEĞİLDİR**
+> İdari itiraz süreleri işlemin tebliğinden itibaren 60 gündür (genel kural).
+> Bazı işlemlere karşı doğrudan dava açılır; itiraz zorunlu değildir.
+> Kullanmadan önce bir avukat tarafından incelenmelidir.
+
+## Belge Bilgileri
+
+\`\`\`
+Şablon: tr-administrative-objection
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: Dilekçe
+Üslup: Profesyonel (avukat)
+Oluşturulma: 14.06.2026 12:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+\`\`\`
+
+## BAŞLIK
+
+## T.C.
+
+İdari İtiraz Dilekçesi (Dilekçe)
+
+## BAŞVURAN
+
+- **Ad Soyad:** İ.K.
+
+- **Adres:** Ankara / Türkiye
+
+## KARŞI TARAF
+
+- **Karşı Taraf:** Ankara Büyükşehir Belediyesi EGO Genel Müdürlüğü
+
+## KONU
+
+Öğrenci indirimli ulaşım kartı başvurusunun reddine itiraz
+
+## OLAYLAR ve AÇIKLAMALAR
+
+• Başvurucu 2025-2026 bahar döneminde aktif öğrencidir.
+
+• İndirimli kart başvurusu gerekçesiz şekilde reddedildi.
+
+• Ret yazısı 20 Mayıs 2026 tarihinde tebliğ edildi.
+
+## HUKUKİ DAYANAKLAR
+
+- **[1] 2577 sayılı İYUK m. 7** — "Danıştay ve idare mahkemelerinde dava açma süresi özel kanunlarda ayrı süre gösterilmeyen hâllerde altmış gündür." ([kaynak](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.pdf))
+
+## TALEPLER
+
+- Yukarıda belirtilen nedenlerle gereğini saygılarımla arz ederim.
+
+## TARİH ve İMZA
+
+*İ.K.*
+
+İmza: ______________________
+Tarih: 14.06.2026
+
+## KAYNAKÇA
+
+- 1. 2577 sayılı İYUK m. 7 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.pdf
+        "Danıştay ve idare mahkemelerinde dava açma süresi özel kanunlarda ayrı süre gösterilmeyen hâllerde altmış gündür."
+
+## YASAL UYARI
+
+---
+
+> İdari itiraz süreleri işlemin tebliğinden itibaren 60 gündür (genel kural).
+
+> Bazı işlemlere karşı doğrudan dava açılır; itiraz zorunlu değildir.
+
+> Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+"
+`;
+
+exports[`demo scenario document snapshots > renders deterministic markdown for iys-spam-bank-calls 1`] = `
+"# T.C.
+
+> **Banka İç Şikâyet Yazısı** — Şikayet Dilekçesi (v1.0.0)
+
+> ⚠️ **TASLAK — HUKUKİ TAVSİYE DEĞİLDİR**
+> Banka 20 iş günü içinde yazılı cevap vermek zorundadır (BDDK).
+> Olumsuz yanıt halinde BDDK ve Tüketici Hakem Heyeti yolları açılır.
+> Kullanmadan önce bir avukat tarafından incelenmelidir.
+
+## Belge Bilgileri
+
+\`\`\`
+Şablon: tr-bank-internal-complaint
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: Şikayet Dilekçesi
+Üslup: Profesyonel (avukat)
+Oluşturulma: 14.06.2026 12:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+\`\`\`
+
+## BAŞLIK
+
+## T.C.
+
+Banka İç Şikâyet Yazısı (Şikayet Dilekçesi)
+
+## BAŞVURAN
+
+- **Ad Soyad:** A.Y.
+
+- **Adres:** Ankara / Türkiye
+
+## KARŞI TARAF
+
+- **Karşı Taraf:** X Bankası A.Ş.
+
+## KONU
+
+Bankadan İYS opt-out sonrası ısrarlı pazarlama aramaları
+
+## OLAYLAR ve AÇIKLAMALAR
+
+• İYS üzerinden ticari ileti onayı geri çekildi.
+
+• Opt-out sonrası 11 ısrarlı pazarlama araması.
+
+## TALEPLER
+
+- Yukarıda belirtilen nedenlerle gereğini saygılarımla arz ederim.
+
+## TARİH ve İMZA
+
+*A.Y.*
+
+İmza: ______________________
+Tarih: 14.06.2026
+
+## KAYNAKÇA
+
+- 1. 6563 sayılı Kanun m. 6 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6563.pdf
+        "Ticari elektronik iletiler, alıcılara ancak önceden onayları alınmak kaydıyla gönderilebilir."
+- 2. KVKK — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf
+        "Kişisel veriler, ilgili kişinin açık rızası olmaksızın işlenemez."
+
+## YASAL UYARI
+
+---
+
+> Banka 20 iş günü içinde yazılı cevap vermek zorundadır (BDDK).
+
+> Olumsuz yanıt halinde BDDK ve Tüketici Hakem Heyeti yolları açılır.
+
+> Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+"
+`;
+
+exports[`demo scenario document snapshots > renders deterministic markdown for kvkk-data-deletion-request 1`] = `
+"# T.C.
+
+> **KVKK Başvuru Formu** — Şikayet Dilekçesi (v1.0.0)
+
+> ⚠️ **TASLAK — HUKUKİ TAVSİYE DEĞİLDİR**
+> Veri sorumlusu 30 gün içinde cevap vermek zorundadır (KVKK m.13).
+> Cevap verilmemesi halinde KVKK Kurulu'na şikâyet yolu açılır.
+> Kullanmadan önce bir avukat tarafından incelenmelidir.
+
+## Belge Bilgileri
+
+\`\`\`
+Şablon: tr-kvkk-application
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: Şikayet Dilekçesi
+Üslup: Profesyonel (avukat)
+Oluşturulma: 14.06.2026 12:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+\`\`\`
+
+## BAŞLIK
+
+## T.C.
+
+KVKK Başvuru Formu (Şikayet Dilekçesi)
+
+## BAŞVURAN
+
+- **Ad Soyad:** G.H.
+
+- **Adres:** Ankara / Türkiye
+
+## KARŞI TARAF
+
+- **Karşı Taraf:** SepetHızlı Elektronik Tic. A.Ş.
+
+## KONU
+
+Şikayet Dilekçesi talebine ilişkindir.
+
+## OLAYLAR ve AÇIKLAMALAR
+
+• 10 Nisan 2026 tarihinde veri silme talebi gönderildi.
+
+• Talebe 30 günü aşan sürede yanıt verilmedi.
+
+• Pazarlama e-postaları hesap kapatıldıktan sonra da sürdü.
+
+## HUKUKİ DAYANAKLAR
+
+- **[1] KVKK m. 7** — "İşlenmesini gerektiren sebeplerin ortadan kalkması hâlinde kişisel veriler resen veya ilgili kişinin talebi üzerine veri sorumlusu tarafından silinir, yok edilir veya anonim hâle getirilir." ([kaynak](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf))
+
+- **[2] KVKK m. 11** — "İlgili kişi veri sorumlusuna başvurarak kişisel verilerinin silinmesini veya yok edilmesini isteme hakkına sahiptir." ([kaynak](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf))
+
+## TALEPLER
+
+- Yukarıda belirtilen nedenlerle gereğini saygılarımla arz ederim.
+
+## TARİH ve İMZA
+
+*G.H.*
+
+İmza: ______________________
+Tarih: 14.06.2026
+
+## KAYNAKÇA
+
+- 1. KVKK m. 7 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf
+        "İşlenmesini gerektiren sebeplerin ortadan kalkması hâlinde kişisel veriler resen veya ilgili kişinin talebi üzerine veri sorumlusu tarafından silinir, yok edilir veya anonim hâle getirilir."
+- 2. KVKK m. 11 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf
+        "İlgili kişi veri sorumlusuna başvurarak kişisel verilerinin silinmesini veya yok edilmesini isteme hakkına sahiptir."
+
+## YASAL UYARI
+
+---
+
+> Veri sorumlusu 30 gün içinde cevap vermek zorundadır (KVKK m.13).
+
+> Cevap verilmemesi halinde KVKK Kurulu'na şikâyet yolu açılır.
+
+> Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+"
+`;
+
+exports[`demo scenario document snapshots > renders deterministic markdown for landlord-deposit-dispute 1`] = `
+"# T.C.
+
+> **İhtarname** — İhtarname (v1.0.0)
+
+> ⚠️ **TASLAK — HUKUKİ TAVSİYE DEĞİLDİR**
+> İhtarname gönderimi için noter yolu tercih edilebilir (tebligat ispatı).
+> Süreler karşı tarafın tebellüğ tarihinden itibaren işler.
+> Kullanmadan önce bir avukat tarafından incelenmelidir.
+
+## Belge Bilgileri
+
+\`\`\`
+Şablon: tr-cease-and-desist-notice
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: İhtarname
+Üslup: Profesyonel (avukat)
+Oluşturulma: 14.06.2026 12:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+\`\`\`
+
+## BAŞLIK
+
+## T.C.
+
+İhtarname (İhtarname)
+
+## BAŞVURAN
+
+- **Ad Soyad:** B.K.
+
+- **Adres:** Ankara / Türkiye
+
+## KARŞI TARAF
+
+- **Karşı Taraf:** M.Ö. (Ev Sahibi)
+
+## KONU
+
+Depozito iadesi anlaşmazlığı — eski ev sahibi
+
+## HUKUKİ DAYANAKLAR
+
+- **[1] TBK m. 342** — "Konut ve çatılı işyeri kiralarında sözleşmeyle kiracıya güvence verme borcu getirilmişse, bu güvence... sözleşme sona erdikten sonra kiracıya iade edilir." ([kaynak](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf))
+
+## TALEPLER
+
+- Yukarıda belirtilen nedenlerle gereğini saygılarımla arz ederim.
+
+## TARİH ve İMZA
+
+*B.K.*
+
+İmza: ______________________
+Tarih: 14.06.2026
+
+## KAYNAKÇA
+
+- 1. TBK m. 342 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6098.pdf
+        "Konut ve çatılı işyeri kiralarında sözleşmeyle kiracıya güvence verme borcu getirilmişse, bu güvence... sözleşme sona erdikten sonra kiracıya iade edilir."
+
+## YASAL UYARI
+
+---
+
+> İhtarname gönderimi için noter yolu tercih edilebilir (tebligat ispatı).
+
+> Süreler karşı tarafın tebellüğ tarihinden itibaren işler.
+
+> Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+"
+`;
+
+exports[`demo scenario document snapshots > renders deterministic markdown for unpaid-salary 1`] = `
+"# T.C.
+
+> **Genel Dilekçe** — Dilekçe (v1.0.0)
+
+> ⚠️ **TASLAK — HUKUKİ TAVSİYE DEĞİLDİR**
+> Bu taslak avukat incelemesi gerektirir.
+> Somut hukuki sonuç için dilekçeyi bir avukata inceletin.
+> Kullanmadan önce bir avukat tarafından incelenmelidir.
+
+## Belge Bilgileri
+
+\`\`\`
+Şablon: tr-generic-petition
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: Dilekçe
+Üslup: Vatandaş dostu
+Oluşturulma: 14.06.2026 12:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+\`\`\`
+
+## BAŞLIK
+
+## T.C.
+
+Genel Dilekçe (Dilekçe)
+
+## BAŞVURAN
+
+- **Ad Soyad:** D.E.
+
+- **Adres:** Ankara / Türkiye
+
+## KARŞI TARAF
+
+- **Karşı Taraf:** Z İnşaat Ltd. Şti.
+
+## KONU
+
+Ödenmeyen maaş ve fazla mesai alacağı
+
+## OLAYLAR ve AÇIKLAMALAR
+
+• Şubat ve Mart 2026 maaşları ödenmedi.
+
+• 6 aydır haftada 12+ saat ödenmeyen fazla mesai.
+
+• 1 Mayıs 2026'da haklı nedenle istifa edildi.
+
+## TARİH ve İMZA
+
+*D.E.*
+
+İmza: ______________________
+Tarih: 14.06.2026
+
+## KAYNAKÇA
+
+- 1. İş K. m. 32 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf
+        "Ücret, prim, ikramiye ve bu nitelikteki her çeşit istihkak kural olarak, Türk parası ile işyerinde veya... bir banka hesabına ödenir."
+- 2. İş K. m. 41 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf
+        "Fazla çalışma için ödenecek ücret normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir."
+- 3. 1475 sayılı İş K. m. 14 — https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1475.pdf
+        "Hizmet akdinin... haklı sebepe dayanarak işçi tarafından feshi... hallerinde işçi kıdem tazminatına hak kazanır."
+
+## YASAL UYARI
+
+---
+
+> Bu taslak avukat incelemesi gerektirir.
+
+> Somut hukuki sonuç için dilekçeyi bir avukata inceletin.
+
+> Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+"
+`;

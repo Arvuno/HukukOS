@@ -1,0 +1,258 @@
+{
+  "id": "mtr_kvk0001",
+  "schemaVersion": "1.0",
+  "jurisdiction": "TR",
+  "createdAt": "2026-05-28T09:00:00.000Z",
+  "updatedAt": "2026-05-28T09:45:00.000Z",
+  "title": "Veri silme talebi yanıtsız kalan e-ticaret hesabı",
+  "primaryDomain": "kvkk_data_protection",
+  "secondaryDomains": ["consumer_law"],
+  "workflow": {
+    "type": "kvkk_application",
+    "state": "drafting",
+    "history": [
+      { "from": "draft_intake", "to": "classified", "at": "2026-05-28T09:10:00.000Z", "actor": { "kind": "agent" } },
+      { "from": "classified", "to": "drafting", "at": "2026-05-28T09:28:00.000Z", "actor": { "kind": "agent" } }
+    ]
+  },
+  "intake": {
+    "rawInput": "Bir alışveriş sitesindeki hesabımı kapatmama rağmen şirket kişisel verilerimi silmiyor ve reklam e-postaları göndermeye devam ediyor. 10 Nisan 2026'da veri silme talebi gönderdim, cevap verilmedi. KVKK başvurusu hazırlamak istiyorum.",
+    "normalizedSummary": "İlgili kişi, veri sorumlusuna yaptığı silme talebine yanıt alamadığını ve pazarlama iletilerinin sürdüğünü bildiriyor.",
+    "language": "tr",
+    "channel": "web",
+    "submitterKind": "citizen",
+    "desiredOutcome": "Kişisel verilerin silinmesi, pazarlama iletilerinin durdurulması ve kurum nezdinde kayıt altına alınması.",
+    "workingTitle": "KVKK veri silme başvurusu",
+    "submittedAt": "2026-05-28T09:00:00.000Z",
+    "containsPII": true,
+    "metadata": {}
+  },
+  "parties": [
+    { "id": "pty_kvk0001", "role": "claimant", "kind": "natural_person", "displayName": "G.H.", "isSelf": true, "jurisdiction": "TR", "identifiers": [], "metadata": {} },
+    { "id": "pty_kvk0002", "role": "respondent", "kind": "legal_entity", "displayName": "SepetHızlı Elektronik Tic. A.Ş.", "isSelf": false, "jurisdiction": "TR", "identifiers": [], "metadata": {} }
+  ],
+  "facts": [
+    {
+      "id": "fct_kvk0001",
+      "kind": "communication",
+      "summary": "10 Nisan 2026 tarihinde veri silme talebi gönderildi.",
+      "narrative": "Başvurucu, 10 Nisan 2026 tarihinde veri sorumlusunun destek e-posta adresine KVKK kapsamındaki silme talebini iletti ve hesap kapatma isteğini yineledi.",
+      "occurredAt": "2026-04-10T11:00:00.000Z",
+      "involvedPartyIds": ["pty_kvk0001", "pty_kvk0002"],
+      "supportingEvidenceIds": ["evd_kvk0001"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_kvk0002",
+      "kind": "communication",
+      "summary": "Talebe 30 günü aşan sürede yanıt verilmedi.",
+      "narrative": "Veri sorumlusu, 10 Nisan 2026 tarihli silme talebine 30 günü aşan sürede hiçbir yanıt vermedi.",
+      "occurredAtDescription": "10 Nisan 2026 sonrası 30+ gün",
+      "involvedPartyIds": ["pty_kvk0001", "pty_kvk0002"],
+      "supportingEvidenceIds": ["evd_kvk0002"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_kvk0003",
+      "kind": "communication",
+      "summary": "Pazarlama e-postaları hesap kapatıldıktan sonra da sürdü.",
+      "narrative": "Nisan ve Mayıs 2026 boyunca başvurucunun e-posta adresine indirim ve kampanya içerikli ticari iletiler gönderilmeye devam edildi.",
+      "occurredAtDescription": "Nisan - Mayıs 2026",
+      "involvedPartyIds": ["pty_kvk0001", "pty_kvk0002"],
+      "supportingEvidenceIds": ["evd_kvk0003"],
+      "asserted": true,
+      "metadata": {}
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evd_kvk0001",
+      "type": "email",
+      "label": "10 Nisan 2026 veri silme talebi e-postası",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "kvkk/delete-request-email.eml", "contentType": "message/rfc822" },
+      "supportsFactIds": ["fct_kvk0001"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["kvkk", "email"],
+      "metadata": {}
+    },
+    {
+      "id": "evd_kvk0002",
+      "type": "webpage_snapshot",
+      "label": "Yanıtsız destek talebi ekran görüntüsü",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "kvkk/support-ticket.png", "contentType": "image/png" },
+      "supportsFactIds": ["fct_kvk0002"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["destek", "cevapsızlık"],
+      "metadata": {}
+    },
+    {
+      "id": "evd_kvk0003",
+      "type": "email",
+      "label": "Devam eden kampanya e-postaları",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "kvkk/marketing-mails.zip", "contentType": "application/zip" },
+      "supportsFactIds": ["fct_kvk0003"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["pazarlama", "email"],
+      "metadata": {}
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_kvk0001",
+      "kind": "data_deletion",
+      "title": "Kişisel verilerin silinmesi",
+      "description": "6698 sayılı Kanun uyarınca işlenmesini gerektiren sebepler ortadan kalkan verilerin silinmesi talep edilir.",
+      "supportingFactIds": ["fct_kvk0001", "fct_kvk0002"],
+      "supportingLegalSourceIds": ["src_kvk0001", "src_kvk0002"],
+      "ordinal": 0,
+      "metadata": {}
+    },
+    {
+      "id": "clm_kvk0002",
+      "kind": "cease_and_desist",
+      "title": "Pazarlama iletilerinin durdurulması",
+      "description": "Hesap kapatılmasına rağmen süren ticari iletişimlerin derhal sonlandırılması talep edilir.",
+      "supportingFactIds": ["fct_kvk0003"],
+      "supportingLegalSourceIds": ["src_kvk0002"],
+      "ordinal": 1,
+      "metadata": {}
+    }
+  ],
+  "issues": [
+    {
+      "id": "iss_kvk0001",
+      "domain": "kvkk_data_protection",
+      "code": "right_to_deletion_violation",
+      "title": "Veri silme hakkının ihlali",
+      "description": "İlgili kişinin silme talebine yanıt verilmemesi ve verilerin tutulmaya devam edilmesi KVKK kapsamında ihlal teşkil eder.",
+      "triggeringFactIds": ["fct_kvk0001", "fct_kvk0002"],
+      "agentConfidence": 0.93,
+      "reviewed": false,
+      "metadata": {}
+    },
+    {
+      "id": "iss_kvk0002",
+      "domain": "kvkk_data_protection",
+      "code": "unauthorised_processing",
+      "title": "Yetkisiz veri işleme ve pazarlama iletişimi",
+      "description": "Hesabın kapatılmasına rağmen pazarlama iletilerinin sürmesi veri işlemenin hukuki sebebini tartışmalı hâle getirir.",
+      "triggeringFactIds": ["fct_kvk0003"],
+      "agentConfidence": 0.81,
+      "reviewed": false,
+      "metadata": {}
+    }
+  ],
+  "routing": [
+    {
+      "id": "rtg_kvk0001",
+      "authority": "KVKK_AUTHORITY",
+      "authorityLabel": "Kişisel Verileri Koruma Kurumu",
+      "jurisdiction": "TR",
+      "channel": "online_portal",
+      "endpoint": "https://www.kvkk.gov.tr/",
+      "rationale": "Veri sorumlusuna yapılan başvurunun yanıtsız kalması sonrası kurum şikâyeti birincil yoldur.",
+      "confidence": 0.95,
+      "isPrimary": true
+    }
+  ],
+  "legalSources": [
+    {
+      "id": "src_kvk0001",
+      "ref": { "statute": { "source": "mevzuat", "number": "6698", "kind": "kanun" }, "article": "7" },
+      "label": "KVKK m. 7",
+      "passageQuote": "İşlenmesini gerektiren sebeplerin ortadan kalkması hâlinde kişisel veriler resen veya ilgili kişinin talebi üzerine veri sorumlusu tarafından silinir, yok edilir veya anonim hâle getirilir.",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf",
+      "usage": "primary_basis"
+    },
+    {
+      "id": "src_kvk0002",
+      "ref": { "statute": { "source": "mevzuat", "number": "6698", "kind": "kanun" }, "article": "11" },
+      "label": "KVKK m. 11",
+      "passageQuote": "İlgili kişi veri sorumlusuna başvurarak kişisel verilerinin silinmesini veya yok edilmesini isteme hakkına sahiptir.",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.pdf",
+      "usage": "primary_basis"
+    }
+  ],
+  "precedents": [],
+  "petitionSections": [
+    {
+      "id": "sec_kvk0001",
+      "type": "addressing_authority",
+      "title": "MUHATAP",
+      "body": "KİŞİSEL VERİLERİ KORUMA KURUMU BAŞKANLIĞI'NA",
+      "ordinal": 0,
+      "metadata": {}
+    },
+    {
+      "id": "sec_kvk0002",
+      "type": "facts",
+      "title": "OLAYLAR",
+      "body": "1) 10 Nisan 2026 tarihinde veri sorumlusuna silme talebi gönderilmiştir. 2) Talebe 30 günü aşan sürede yanıt verilmemiştir. 3) Hesap kapatılmasına rağmen pazarlama e-postaları devam etmiştir.",
+      "ordinal": 1,
+      "refersToFactIds": ["fct_kvk0001", "fct_kvk0002", "fct_kvk0003"],
+      "refersToEvidenceIds": ["evd_kvk0001", "evd_kvk0002", "evd_kvk0003"],
+      "metadata": {}
+    },
+    {
+      "id": "sec_kvk0003",
+      "type": "legal_basis",
+      "title": "HUKUKİ DAYANAK",
+      "body": "6698 sayılı Kanun m. 7 ve m. 11 uyarınca kişisel verilerin silinmesi ve ilgili kişi başvurusuna süresinde cevap verilmesi yükümlülüğü bulunmaktadır.",
+      "ordinal": 2,
+      "refersToLegalSourceIds": ["src_kvk0001", "src_kvk0002"],
+      "metadata": {}
+    },
+    {
+      "id": "sec_kvk0004",
+      "type": "request",
+      "title": "TALEP",
+      "body": "Kişisel verilerimin silinmesi, pazarlama iletilerinin durdurulması ve veri sorumlusu hakkında gerekli idari değerlendirmenin yapılmasını talep ederim.",
+      "ordinal": 3,
+      "refersToClaimIds": ["clm_kvk0001", "clm_kvk0002"],
+      "metadata": {}
+    }
+  ],
+  "riskFlags": [
+    {
+      "id": "rsk_kvk0001",
+      "level": "medium",
+      "category": "insufficient_evidence",
+      "title": "Başvuru kanalının ispatı önemli",
+      "description": "Veri sorumlusuna yapılan ilk başvurunun ispatı olmadan kurum şikâyeti zayıflayabilir.",
+      "mitigation": "Gönderim kayıtları ve teslim delili mutlaka eklenmelidir.",
+      "acknowledged": false,
+      "metadata": {}
+    }
+  ],
+  "missingQuestions": [
+    {
+      "id": "qst_kvk0001",
+      "kind": "date",
+      "prompt": "Veri sorumlusuna ilk başvurunun kesin gönderim tarihi nedir?",
+      "required": true,
+      "materialiseAs": "fact",
+      "resolved": false,
+      "metadata": {}
+    }
+  ],
+  "outputs": [
+    {
+      "id": "out_kvk0001",
+      "workflowType": "kvkk_application",
+      "format": "docx",
+      "language": "tr",
+      "title": "KVKK Veri Silme Başvurusu",
+      "status": "pending",
+      "isDraft": true,
+      "composedFromSectionIds": ["sec_kvk0001", "sec_kvk0002", "sec_kvk0003", "sec_kvk0004"],
+      "metadata": {}
+    }
+  ],
+  "tags": ["kvkk", "veri_silme", "ticari_ileti"],
+  "metadata": { "exampleId": "kvkk-data-deletion-request" }
+}

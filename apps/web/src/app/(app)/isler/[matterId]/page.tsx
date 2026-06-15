@@ -7,7 +7,7 @@ import { LoadingSkeleton, ErrorState, EmptyState } from '@/components/states';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { FileText, Folder, History, ArrowRight } from 'lucide-react';
+import { FileText, Folder, History, ArrowRight, Scale, Sparkles } from 'lucide-react';
 import { strings } from '@/lib/i18n/strings';
 import { useMode } from '@/lib/mode';
 import { deriveMatterUi } from '@/lib/matter/derive-ui';
@@ -30,13 +30,20 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">Genel</h1>
-        {m.summary && <p className="mt-2 max-w-2xl text-pretty text-muted-foreground">{m.summary}</p>}
-      </div>
+      <section className="surface-panel legal-grid overflow-hidden px-5 py-6 md:px-7">
+        <div className="max-w-3xl">
+          <p className="eyebrow">Dosya özeti</p>
+          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight md:text-4xl">Dosyanın hukuki çerçevesi</h1>
+          {m.summary && <p className="mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">{m.summary}</p>}
+        </div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <span className="legal-kicker"><Sparkles className="h-3.5 w-3.5" aria-hidden /> Ajan adımları izlenebilir</span>
+          <span className="legal-kicker"><Scale className="h-3.5 w-3.5" aria-hidden /> Avukat müdahalesi açık</span>
+        </div>
+      </section>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Card className="surface-panel shadow-none">
           <CardHeader className="pb-2">
             <CardDescription>Belgeler</CardDescription>
             <CardTitle className="flex items-center gap-2 text-2xl font-serif">
@@ -59,7 +66,7 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
             )}
           </CardContent>
         </Card>
-        <Card>
+        <Card className="surface-panel shadow-none">
           <CardHeader className="pb-2">
             <CardDescription>Alıntılar</CardDescription>
             <CardTitle className="flex items-center gap-2 text-2xl font-serif">
@@ -78,7 +85,7 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
             </Button>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="surface-panel shadow-none">
           <CardHeader className="pb-2">
             <CardDescription>İşlemler</CardDescription>
             <CardTitle className="flex items-center gap-2 text-2xl font-serif">
@@ -98,7 +105,7 @@ export default function WorkspaceOverviewPage({ params }: { params: Promise<{ ma
         <h2 className="mb-3 font-serif text-lg font-semibold">Taraflar</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {m.parties.map((p) => (
-            <Card key={p.id}>
+            <Card key={p.id} className="surface-panel shadow-none">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base">{p.name}</CardTitle>
                 <CardDescription>

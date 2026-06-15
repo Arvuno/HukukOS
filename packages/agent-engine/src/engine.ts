@@ -596,7 +596,7 @@ function substituteDeep(value: unknown, ctx: Record<string, unknown>): unknown {
 }
 
 function resolvePath(ctx: Record<string, unknown>, path: string): unknown {
-  const segments = path.split('.').flatMap((s) => s.split(/[\[\]]+/).filter(Boolean));
+  const segments = path.split('.').flatMap((s) => s.split(/[[\]]+/).filter(Boolean));
   let cur: unknown = ctx;
   for (const seg of segments) {
     if (cur === null || cur === undefined) return undefined;
@@ -609,7 +609,7 @@ function resolvePath(ctx: Record<string, unknown>, path: string): unknown {
 function walk(value: unknown, path: string): unknown {
   if (value === null || value === undefined) return undefined;
   if (!path) return value;
-  const segments = path.split('.').flatMap((s) => s.split(/[\[\]]+/).filter(Boolean));
+  const segments = path.split('.').flatMap((s) => s.split(/[[\]]+/).filter(Boolean));
   let cur: unknown = value;
   for (const seg of segments) {
     if (cur === null || cur === undefined) return undefined;

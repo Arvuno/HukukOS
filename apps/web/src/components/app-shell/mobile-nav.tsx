@@ -37,13 +37,13 @@ export function MobileNav() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-72 p-0">
-        <SheetHeader className="border-b border-border px-4 py-3">
+        <SheetHeader className="legal-grid border-b border-border/70 px-4 py-4">
           <SheetTitle className="font-serif text-base">
             <span aria-hidden className="mr-2 inline-block h-4 w-4 rounded-sm bg-primary align-middle" />
             {tApp('brand')}
           </SheetTitle>
         </SheetHeader>
-        <nav aria-label={t('navLabel')} className="flex-1 space-y-1 overflow-y-auto p-2 font-sans text-sm">
+        <nav aria-label={t('navLabel')} className="flex-1 space-y-1 overflow-y-auto p-3 font-sans text-sm">
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + '/');
             return (
@@ -53,7 +53,7 @@ export function MobileNav() {
                 data-active={active}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex items-center gap-2 rounded-md px-3 py-2 text-foreground/80 transition-colors hover:bg-muted',
+                  'flex items-center gap-3 rounded-xl px-3 py-3 text-foreground/80 transition-colors hover:bg-muted',
                   active && 'bg-muted font-medium text-foreground',
                 )}
               >

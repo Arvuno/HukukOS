@@ -19,6 +19,7 @@ import {
   createBundledWorkflowRegistry,
   createBuiltInToolRegistry,
   KNOWN_PERSONAS,
+  isTerminalRunStatus,
   type Persona,
   type AgentRun,
   type AgentEngineEvent,
@@ -152,6 +153,21 @@ export async function registerAgentRunRoutes(app: FastifyInstance, c: AppContain
       });
       if (!r.ok) throw r.error;
       handle.runs.set(r.value.id, r.value);
+      c.metrics.counter('agent_runs_total', 1, {
+        workflow: body.workflow,
+        persona: body.persona,
+        source: 'api',
+      });
+      c.log.info(
+        {
+          requestId: req.requestContext.requestId,
+          runId: r.value.id,
+          matterId: id,
+          workflow: body.workflow,
+          persona: body.persona,
+        },
+        'agent run started',
+      );
       return reply.code(202).send(publicRun(r.value));
     },
   );
@@ -224,6 +240,22 @@ export async function registerAgentRunRoutes(app: FastifyInstance, c: AppContain
       });
       if (!r.ok) throw r.error;
       handle.runs.set(r.value.id, r.value);
+      c.metrics.counter('agent_runs_total', 1, {
+        workflow: prev.workflow,
+        persona: String(prev.persona),
+        source: 'api_restart',
+      });
+      c.log.info(
+        {
+          requestId: req.requestContext.requestId,
+          previousRunId: prev.id,
+          runId: r.value.id,
+          matterId: prev.matterId,
+          workflow: prev.workflow,
+          restartFromStepId: body.stepId,
+        },
+        'agent run restarted',
+      );
       return reply.code(202).send(publicRun(r.value));
     },
   );
@@ -260,6 +292,11 @@ export async function registerAgentRunRoutes(app: FastifyInstance, c: AppContain
       // so we emit a synthetic `run:status` snapshot, then stream live).
       send({ type: 'run:status', at: new Date().toISOString(), runId: run.id, status: run.status });
       send({ type: 'run:finished', at: run.finishedAt ?? new Date().toISOString(), run });
+
+      if (isTerminalRunStatus(run.status)) {
+        reply.raw.end();
+        return reply;
+      }
 
       // Subscribe to new events. The emitter is process-global so we
       // forward every event that belongs to this run.

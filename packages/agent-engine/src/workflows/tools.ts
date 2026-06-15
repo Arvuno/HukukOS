@@ -154,6 +154,7 @@ export const SuggestAuthoritiesTool: Tool = defineTool(
 
 const PickTemplateInputSchema = z.object({
   domain: z.string().default('other'),
+  workflowType: z.string().optional(),
 });
 
 const PickTemplateOutputSchema = z.object({
@@ -172,15 +173,44 @@ export const PickTemplateTool: Tool = defineTool(
   },
   async (input) => {
     const i = input as z.infer<typeof PickTemplateInputSchema>;
-    // Map domain → template. Conservative defaults.
+    const preferredByWorkflow: Record<string, string> = {
+      cimer_complaint: 'tr-cimer-complaint',
+      kvkk_application: 'tr-kvkk-application',
+      consumer_arbitration_application: 'tr-consumer-arbitration-application',
+      bank_complaint: 'tr-bank-internal-complaint',
+      cease_and_desist_notice: 'tr-cease-and-desist-notice',
+      administrative_objection: 'tr-administrative-objection',
+    };
+
+    const preferredByDomain: Record<string, string> = {
+      consumer_law: 'tr-consumer-arbitration-application',
+      kvkk_data_protection: 'tr-kvkk-application',
+      commercial_electronic_communication: 'tr-bank-internal-complaint',
+      landlord_tenant: 'tr-cease-and-desist-notice',
+      labor_law: 'tr-generic-petition',
+      administrative_complaint: 'tr-cimer-complaint',
+      general_petition: 'tr-generic-petition',
+      other: 'tr-generic-petition',
+    };
+
+    const preferredId =
+      (i.workflowType ? preferredByWorkflow[i.workflowType] : undefined) ??
+      preferredByDomain[i.domain] ??
+      'tr-generic-petition';
+
     const t =
+      builtInTemplates.find((tpl) => tpl.template_id === preferredId) ??
+      builtInTemplates.find((tpl) => tpl.workflow_type === i.workflowType) ??
       builtInTemplates.find((tpl) => tpl.domain === i.domain) ??
-      builtInTemplates.find((tpl) => tpl.id === 'tr-dilekce-genel');
+      builtInTemplates.find((tpl) => tpl.template_id === 'tr-generic-petition');
     if (!t) throw new Error('No built-in template available');
     return {
-      templateId: t.id,
+      templateId: t.template_id,
       title: t.title,
-      placeholders: t.placeholders,
+      placeholders: t.required_fields.map((field) => ({
+        name: field.name,
+        description: field.hint,
+      })),
     };
   },
 );

@@ -33,7 +33,6 @@ export interface TestContext {
  * Create a test context.
  *
  * - Uses `DATABASE_URL_TEST` if set.
- * - Otherwise falls back to `DATABASE_URL` (the dev database).
  * - Applies migrations once on the first call.
  */
 let migrationsApplied = false;
@@ -50,10 +49,10 @@ export function getTestContext(): TestContext {
 
 /**
  * Initialise the shared test context. Safe to call multiple times.
- * Returns null if no DATABASE_URL is set; tests should skip in that case.
+ * Returns null if no DATABASE_URL_TEST is set; tests should skip in that case.
  */
 export async function setupTestContext(): Promise<TestContext | null> {
-  const url = process.env['DATABASE_URL_TEST'] ?? process.env['DATABASE_URL'];
+  const url = process.env['DATABASE_URL_TEST'];
   if (!url) return null;
   if (sharedDb && sharedPool && sharedUrl === url) {
     return { db: sharedDb, pool: sharedPool, url: sharedUrl };
@@ -107,11 +106,7 @@ export async function teardownTestContext(): Promise<void> {
 export function registerTestHooks(): void {
   beforeAll(async () => {
     const ctx = await setupTestContext();
-    if (!ctx) {
-      throw new Error(
-        'DATABASE_URL_TEST or DATABASE_URL must be set to run integration tests',
-      );
-    }
+    if (!ctx) return;
   });
   beforeEach(async () => {
     if (!sharedDb) return;

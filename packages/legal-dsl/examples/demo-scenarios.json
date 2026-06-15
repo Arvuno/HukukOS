@@ -1,0 +1,269 @@
+[
+  {
+    "id": "iys-spam-bank-calls",
+    "title": "İYS ret sonrası banka spam aramaları",
+    "dslExampleFile": "iys-spam-bank-calls.json",
+    "templateId": "tr-bank-internal-complaint",
+    "inputStory": "İYS üzerinden bankanın tüm ticari ileti izinlerini kapatmama rağmen banka beni tekrar tekrar aramaya devam ediyor. Aramaların durmasını, ihlalin kayıt altına alınmasını ve gerekiyorsa BTK ile KVKK başvurusunun hazırlanmasını istiyorum.",
+    "expectedAuthorityRoute": { "authority": "BTK", "channel": "online_portal" },
+    "expectedSuggestedAuthority": "BTK",
+    "missingQuestions": [
+      "Aramaların geldiği telefon numaralarını paylaşın.",
+      "İYS ret işleminin ekran görüntüsü veya referans numarasını yükleyin."
+    ],
+    "evidenceChecklist": [
+      { "label": "İYS ret ekran görüntüsü", "required": true },
+      { "label": "Çağrı dökümü veya çağrı kayıt ekranı", "required": true },
+      { "label": "SMS veya kampanya ekran görüntüleri", "required": false }
+    ],
+    "validationWarnings": [
+      "KVKK yönünden ayrı veri işleme ihlali başvurusu gerekebilir.",
+      "Aramaların bankaya ait olduğunun çağrı kayıtlarıyla desteklenmesi gerekir."
+    ],
+    "retrievalFixture": {
+      "query": "İYS ret sonrası banka ticari arama şikayeti",
+      "hits": [
+        {
+          "sourceId": "tr-mevzuat-6563",
+          "documentId": "doc_6563_m6",
+          "chunkId": "chunk_6563_m6",
+          "score": 0.88,
+          "text": "Ticari elektronik iletiler alıcının önceden onayı olmaksızın gönderilemez ve ret hakkı derhal uygulanır.",
+          "headingPath": ["6563 sayılı Kanun", "Madde 6"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "6563" }
+        },
+        {
+          "sourceId": "tr-iys-yonetmelik",
+          "documentId": "doc_iys_m12",
+          "chunkId": "chunk_iys_m12",
+          "score": 0.83,
+          "text": "Alıcının ret bildirimi sonrasında hizmet sağlayıcı ticari ileti gönderimini durdurur.",
+          "headingPath": ["İYS Yönetmeliği", "Madde 12"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "İYS-12" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "defective-product-consumer",
+    "title": "Ayıplı ürün tüketici başvurusu",
+    "dslExampleFile": "defective-product-consumer.json",
+    "templateId": "tr-consumer-arbitration-application",
+    "inputStory": "Garanti içindeki telefon kısa sürede bozuldu. Servis kullanıcı hatası deyip reddetti. Bedel iadesi veya ayıpsız ürünle değişim için tüketici başvurusu hazırlamak istiyorum.",
+    "expectedAuthorityRoute": { "authority": "CONSUMER_ARBITRATION_COMMITTEE", "channel": "online_portal" },
+    "expectedSuggestedAuthority": "CONSUMER_ARBITRATION_COMMITTEE",
+    "missingQuestions": [
+      "Satın alma tarihini ve faturadaki satıcı bilgisini doğrulayın."
+    ],
+    "evidenceChecklist": [
+      { "label": "Satış faturası", "required": true },
+      { "label": "Garanti belgesi", "required": true },
+      { "label": "Servis ret raporu", "required": true },
+      { "label": "Arızayı gösteren video veya fotoğraf", "required": true }
+    ],
+    "validationWarnings": [
+      "Servis raporuna karşı bağımsız teknik inceleme yoksa ihtilaf büyüyebilir."
+    ],
+    "retrievalFixture": {
+      "query": "ayıplı mal bedel iadesi tüketici hakem heyeti",
+      "hits": [
+        {
+          "sourceId": "tr-mevzuat-6502",
+          "documentId": "doc_6502_m11",
+          "chunkId": "chunk_6502_m11",
+          "score": 0.91,
+          "text": "Tüketici ayıplı mal hâlinde sözleşmeden dönme, bedel indirimi, ücretsiz onarım veya ayıpsız misli ile değişim haklarından birini seçebilir.",
+          "headingPath": ["6502 sayılı Kanun", "Madde 11"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "6502" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "landlord-deposit-dispute",
+    "title": "Ev sahibi depozito iadesi uyuşmazlığı",
+    "dslExampleFile": "landlord-deposit-dispute.json",
+    "templateId": "tr-cease-and-desist-notice",
+    "inputStory": "Kiradan çıktıktan sonra depozitom iade edilmedi. Çıkış tutanağım ve dekontlarım var. Önce noter ihtarı, gerekirse dava için dosyayı hazırlamak istiyorum.",
+    "expectedAuthorityRoute": { "authority": "OPPOSING_PARTY_DIRECT", "channel": "notary" },
+    "expectedSuggestedAuthority": "LANDLORD_DIRECT",
+    "missingQuestions": [
+      "Ev sahibinin tebligata elverişli adresini doğrulayın."
+    ],
+    "evidenceChecklist": [
+      { "label": "Kira sözleşmesi", "required": true },
+      { "label": "Depozito ödeme dekontu", "required": true },
+      { "label": "Çıkış tutanağı", "required": true },
+      { "label": "İletişim denemeleri ekran görüntüleri", "required": false }
+    ],
+    "validationWarnings": [
+      "Noter ihtarı için adres eksikse tebligat aşaması gecikir."
+    ],
+    "retrievalFixture": {
+      "query": "depozito iadesi TBK 342 noter ihtarı",
+      "hits": [
+        {
+          "sourceId": "tr-mevzuat-6098",
+          "documentId": "doc_6098_m342",
+          "chunkId": "chunk_6098_m342",
+          "score": 0.86,
+          "text": "Konut ve çatılı işyeri kiralarında güvence bedeli sözleşme sona erdikten sonra kiracıya iade edilir.",
+          "headingPath": ["6098 sayılı Kanun", "Madde 342"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "6098" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "unpaid-salary",
+    "title": "Ödenmeyen maaş için ön başvuru",
+    "dslExampleFile": "unpaid-salary.json",
+    "templateId": "tr-generic-petition",
+    "inputStory": "İşveren iki aydır maaşımı ve fazla mesaimi ödemedi. Haklı nedenle ayrıldım. Arabuluculuk öncesi kullanılacak başvuru ve delil listesi istiyorum.",
+    "expectedAuthorityRoute": { "authority": "EMPLOYMENT_AGENCY", "channel": "online_portal" },
+    "expectedSuggestedAuthority": "EMPLOYMENT_AGENCY",
+    "missingQuestions": [
+      "Aylık brüt ücretinizi ve banka hesabınıza son yatan maaşı belirtin."
+    ],
+    "evidenceChecklist": [
+      { "label": "Bordrolar", "required": true },
+      { "label": "Banka hesap özeti", "required": true },
+      { "label": "PDKS veya giriş-çıkış kayıtları", "required": false },
+      { "label": "İstifa veya fesih bildirimi", "required": true }
+    ],
+    "validationWarnings": [
+      "Dava şartı arabuluculuk atlanırsa iş mahkemesi aşaması usulden reddedilebilir."
+    ],
+    "retrievalFixture": {
+      "query": "ödenmeyen maaş fazla mesai arabuluculuk iş kanunu",
+      "hits": [
+        {
+          "sourceId": "tr-mevzuat-4857",
+          "documentId": "doc_4857_m32",
+          "chunkId": "chunk_4857_m32",
+          "score": 0.9,
+          "text": "Ücret, prim ve bu nitelikteki her çeşit istihkak kural olarak Türk parası ile banka hesabına ödenir.",
+          "headingPath": ["4857 sayılı Kanun", "Madde 32"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "4857" }
+        },
+        {
+          "sourceId": "tr-mevzuat-4857",
+          "documentId": "doc_4857_m41",
+          "chunkId": "chunk_4857_m41",
+          "score": 0.87,
+          "text": "Fazla çalışma için ödenecek ücret normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir.",
+          "headingPath": ["4857 sayılı Kanun", "Madde 41"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "4857" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "cimer-public-institution",
+    "title": "Kamu kurumu aleyhine CİMER başvurusu",
+    "dslExampleFile": "cimer-public-institution.json",
+    "templateId": "tr-cimer-complaint",
+    "inputStory": "Belediyeye yaptığım tekrar eden başvurular sonuçsuz kaldı. CİMER üzerinden kamu kurumunun eylemsizliği hakkında şikâyet başvurusu hazırlamak istiyorum.",
+    "expectedAuthorityRoute": { "authority": "CIMER", "channel": "online_portal" },
+    "expectedSuggestedAuthority": "CIMER",
+    "missingQuestions": [],
+    "evidenceChecklist": [
+      { "label": "Fotoğraf veya video", "required": true },
+      { "label": "Önceki başvuru numaraları", "required": true }
+    ],
+    "validationWarnings": [
+      "İdari sessizlik uzarsa ayrı dava takvimi değerlendirilmelidir."
+    ],
+    "retrievalFixture": {
+      "query": "belediye hizmet kusuru cimer başvurusu",
+      "hits": [
+        {
+          "sourceId": "tr-mevzuat-5393",
+          "documentId": "doc_5393_m14",
+          "chunkId": "chunk_5393_m14",
+          "score": 0.84,
+          "text": "Belediye, mahallî müşterek nitelikte olmak şartıyla kentsel alt yapı ve çevre hizmetlerini yapar veya yaptırır.",
+          "headingPath": ["5393 sayılı Kanun", "Madde 14"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "5393" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "kvkk-data-deletion-request",
+    "title": "KVKK veri silme başvurusu",
+    "dslExampleFile": "kvkk-data-deletion-request.json",
+    "templateId": "tr-kvkk-application",
+    "inputStory": "Hesabımı kapatmama rağmen bir şirket kişisel verilerimi işlemeye ve pazarlama e-postaları göndermeye devam ediyor. Veri silme talebim yanıtsız kaldı. KVKK başvurusu hazırlamak istiyorum.",
+    "expectedAuthorityRoute": { "authority": "KVKK_AUTHORITY", "channel": "online_portal" },
+    "expectedSuggestedAuthority": "KVKK_AUTHORITY",
+    "missingQuestions": [
+      "İlk veri silme talebinin tarihini ve iletim kanalını doğrulayın."
+    ],
+    "evidenceChecklist": [
+      { "label": "Silme talebi e-postası veya form çıktısı", "required": true },
+      { "label": "Şirketin cevabı veya cevapsızlık kaydı", "required": true },
+      { "label": "Devam eden pazarlama iletileri", "required": true }
+    ],
+    "validationWarnings": [
+      "Veri sorumlusuna başvuru yapılmadan kuruma şikâyet aşamasına geçilmemelidir."
+    ],
+    "retrievalFixture": {
+      "query": "KVKK veri silme hakkı başvuru cevapsızlık",
+      "hits": [
+        {
+          "sourceId": "tr-mevzuat-6698",
+          "documentId": "doc_6698_m11",
+          "chunkId": "chunk_6698_m11",
+          "score": 0.9,
+          "text": "İlgili kişi kişisel verilerinin silinmesini veya yok edilmesini isteme hakkına sahiptir.",
+          "headingPath": ["6698 sayılı Kanun", "Madde 11"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "6698" }
+        },
+        {
+          "sourceId": "tr-mevzuat-6698",
+          "documentId": "doc_6698_m7",
+          "chunkId": "chunk_6698_m7",
+          "score": 0.87,
+          "text": "İşlenmesini gerektiren sebeplerin ortadan kalkması hâlinde kişisel veriler resen veya ilgili kişinin talebi üzerine silinir.",
+          "headingPath": ["6698 sayılı Kanun", "Madde 7"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "6698" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "generic-administrative-objection",
+    "title": "Genel idari itiraz",
+    "dslExampleFile": "generic-administrative-objection.json",
+    "templateId": "tr-administrative-objection",
+    "inputStory": "Bir idari işlem başvurum gerekçesiz reddedildi. Ret yazısına karşı süresi içinde idari itiraz taslağı ve delil listesi hazırlamak istiyorum.",
+    "expectedAuthorityRoute": { "authority": "ADMINISTRATIVE_COURT", "channel": "uyap" },
+    "expectedSuggestedAuthority": "CIMER",
+    "missingQuestions": [
+      "Ret yazısının tebliğ tarihini doğrulayın."
+    ],
+    "evidenceChecklist": [
+      { "label": "Ret yazısı veya karar örneği", "required": true },
+      { "label": "Başvuru formu ve ekleri", "required": true },
+      { "label": "Tebligat zarfı veya tebliğ kayıtları", "required": true }
+    ],
+    "validationWarnings": [
+      "İtiraz veya dava süresi tebliğ tarihine göre hesaplanmalıdır."
+    ],
+    "retrievalFixture": {
+      "query": "idari işlem ret gerekçesiz itiraz dava süresi",
+      "hits": [
+        {
+          "sourceId": "tr-mevzuat-2577",
+          "documentId": "doc_2577_m7",
+          "chunkId": "chunk_2577_m7",
+          "score": 0.85,
+          "text": "Danıştay ve idare mahkemelerinde dava açma süresi özel kanunlarda ayrı süre gösterilmeyen hâllerde altmış gündür.",
+          "headingPath": ["2577 sayılı Kanun", "Madde 7"],
+          "sourceMeta": { "isActive": true, "officialIdentifier": "2577" }
+        }
+      ]
+    }
+  }
+]

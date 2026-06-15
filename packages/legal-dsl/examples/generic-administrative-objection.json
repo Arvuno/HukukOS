@@ -1,0 +1,229 @@
+{
+  "id": "mtr_adm0001",
+  "schemaVersion": "1.0",
+  "jurisdiction": "TR",
+  "createdAt": "2026-05-30T10:00:00.000Z",
+  "updatedAt": "2026-05-30T10:40:00.000Z",
+  "title": "Öğrenci indirimli ulaşım kartı başvurusunun reddine itiraz",
+  "primaryDomain": "administrative_complaint",
+  "secondaryDomains": [],
+  "workflow": {
+    "type": "administrative_objection",
+    "state": "drafting",
+    "history": [
+      { "from": "draft_intake", "to": "classified", "at": "2026-05-30T10:08:00.000Z", "actor": { "kind": "agent" } },
+      { "from": "classified", "to": "drafting", "at": "2026-05-30T10:25:00.000Z", "actor": { "kind": "agent" } }
+    ]
+  },
+  "intake": {
+    "rawInput": "Büyükşehir belediyesinin öğrenci ulaşım kartı başvurum, aktif öğrenci olmama rağmen gerekçe gösterilmeden reddedildi. Ret yazısı 20 Mayıs 2026 tarihinde tebliğ edildi. İşleme karşı süresi içinde idari itiraz hazırlamak istiyorum.",
+    "normalizedSummary": "Başvurucu, indirimli ulaşım kartı başvurusunun gerekçesiz reddine karşı idari itiraz hazırlamak istiyor.",
+    "language": "tr",
+    "channel": "web",
+    "submitterKind": "citizen",
+    "desiredOutcome": "Ret işleminin kaldırılması ve öğrenci kartının aktif edilmesi.",
+    "workingTitle": "İdari itiraz — öğrenci ulaşım kartı",
+    "submittedAt": "2026-05-30T10:00:00.000Z",
+    "containsPII": true,
+    "metadata": {}
+  },
+  "parties": [
+    { "id": "pty_adm0001", "role": "claimant", "kind": "natural_person", "displayName": "İ.K.", "isSelf": true, "jurisdiction": "TR", "identifiers": [], "metadata": {} },
+    { "id": "pty_adm0002", "role": "respondent", "kind": "public_authority", "displayName": "Ankara Büyükşehir Belediyesi EGO Genel Müdürlüğü", "isSelf": false, "jurisdiction": "TR", "identifiers": [], "metadata": {} }
+  ],
+  "facts": [
+    {
+      "id": "fct_adm0001",
+      "kind": "transaction",
+      "summary": "Başvurucu 2025-2026 bahar döneminde aktif öğrencidir.",
+      "narrative": "Başvurucu üniversitenin 2025-2026 bahar dönemi öğrencisi olup güncel öğrenci belgesine sahiptir.",
+      "occurredAtDescription": "2025-2026 bahar dönemi",
+      "involvedPartyIds": ["pty_adm0001"],
+      "supportingEvidenceIds": ["evd_adm0001"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_adm0002",
+      "kind": "communication",
+      "summary": "İndirimli kart başvurusu gerekçesiz şekilde reddedildi.",
+      "narrative": "EGO online portalı üzerinden yapılan indirimli ulaşım kartı başvurusu 18 Mayıs 2026 tarihinde 'uygun değil' ibaresiyle reddedildi; ret sebebi açıklanmadı.",
+      "occurredAt": "2026-05-18T14:00:00.000Z",
+      "involvedPartyIds": ["pty_adm0001", "pty_adm0002"],
+      "supportingEvidenceIds": ["evd_adm0002"],
+      "asserted": true,
+      "metadata": {}
+    },
+    {
+      "id": "fct_adm0003",
+      "kind": "document_received",
+      "summary": "Ret yazısı 20 Mayıs 2026 tarihinde tebliğ edildi.",
+      "narrative": "Başvurucuya 20 Mayıs 2026 tarihinde elektronik ortamda ret bildirimi tebliğ edildi.",
+      "occurredAt": "2026-05-20T09:30:00.000Z",
+      "involvedPartyIds": ["pty_adm0001", "pty_adm0002"],
+      "supportingEvidenceIds": ["evd_adm0003"],
+      "asserted": true,
+      "metadata": {}
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evd_adm0001",
+      "type": "official_response",
+      "label": "Güncel öğrenci belgesi",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "admin/student-certificate.pdf", "contentType": "application/pdf" },
+      "supportsFactIds": ["fct_adm0001"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["öğrenci_belgesi"],
+      "metadata": {}
+    },
+    {
+      "id": "evd_adm0002",
+      "type": "webpage_snapshot",
+      "label": "EGO portal ret ekranı",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "admin/ego-rejection.png", "contentType": "image/png" },
+      "supportsFactIds": ["fct_adm0002"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["ret_ekranı"],
+      "metadata": {}
+    },
+    {
+      "id": "evd_adm0003",
+      "type": "official_response",
+      "label": "Elektronik ret bildirimi",
+      "storage": { "kind": "object_storage", "bucket": "hukukos-evidence", "key": "admin/rejection-notice.pdf", "contentType": "application/pdf" },
+      "supportsFactIds": ["fct_adm0003"],
+      "source": { "kind": "user_upload" },
+      "releaseConsent": true,
+      "tags": ["tebligat"],
+      "metadata": {}
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_adm0001",
+      "kind": "administrative_remedy",
+      "title": "Ret işleminin kaldırılması",
+      "description": "Gerekçesiz ret işleminin kaldırılması ve indirimli öğrenci ulaşım kartı hakkının tanınması talep edilir.",
+      "supportingFactIds": ["fct_adm0001", "fct_adm0002", "fct_adm0003"],
+      "supportingLegalSourceIds": ["src_adm0001"],
+      "ordinal": 0,
+      "metadata": {}
+    }
+  ],
+  "issues": [
+    {
+      "id": "iss_adm0001",
+      "domain": "administrative_complaint",
+      "code": "permit_denial",
+      "title": "Gerekçesiz idari ret işlemi",
+      "description": "Başvurunun somut gerekçe gösterilmeksizin reddedilmesi işlemin hukuka uygunluğunu tartışmalı hâle getirir.",
+      "triggeringFactIds": ["fct_adm0002", "fct_adm0003"],
+      "agentConfidence": 0.84,
+      "reviewed": false,
+      "metadata": {}
+    }
+  ],
+  "routing": [
+    {
+      "id": "rtg_adm0001",
+      "authority": "ADMINISTRATIVE_COURT",
+      "authorityLabel": "Ankara İdare Mahkemesi",
+      "jurisdiction": "TR",
+      "channel": "uyap",
+      "rationale": "Tebliğ edilen idari ret işlemine karşı süresi içinde idare mahkemesinde itiraz/dava hazırlığı yapılmalıdır.",
+      "confidence": 0.89,
+      "isPrimary": true,
+      "deadlineAt": "2026-07-19T23:59:59.000Z"
+    }
+  ],
+  "legalSources": [
+    {
+      "id": "src_adm0001",
+      "ref": { "statute": { "source": "mevzuat", "number": "2577", "kind": "kanun" }, "article": "7" },
+      "label": "2577 sayılı İYUK m. 7",
+      "passageQuote": "Danıştay ve idare mahkemelerinde dava açma süresi özel kanunlarda ayrı süre gösterilmeyen hâllerde altmış gündür.",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.pdf",
+      "usage": "primary_basis"
+    }
+  ],
+  "precedents": [],
+  "petitionSections": [
+    {
+      "id": "sec_adm0001",
+      "type": "addressing_authority",
+      "title": "MUHATAP",
+      "body": "ANKARA İDARE MAHKEMESİ HAKİMLİĞİ'NE",
+      "ordinal": 0,
+      "metadata": {}
+    },
+    {
+      "id": "sec_adm0002",
+      "type": "facts",
+      "title": "OLAYLAR",
+      "body": "1) Başvurucu aktif öğrencidir. 2) İndirimli ulaşım kartı başvurusu 18 Mayıs 2026 tarihinde gerekçe gösterilmeksizin reddedilmiştir. 3) Ret bildirimi 20 Mayıs 2026 tarihinde tebliğ edilmiştir.",
+      "ordinal": 1,
+      "refersToFactIds": ["fct_adm0001", "fct_adm0002", "fct_adm0003"],
+      "refersToEvidenceIds": ["evd_adm0001", "evd_adm0002", "evd_adm0003"],
+      "metadata": {}
+    },
+    {
+      "id": "sec_adm0003",
+      "type": "legal_basis",
+      "title": "HUKUKİ DAYANAK",
+      "body": "2577 sayılı İYUK m. 7 uyarınca süresi içinde başvuru yapılmaktadır. Gerekçesiz ret işleminin hukuka uygunluğu denetlenmelidir.",
+      "ordinal": 2,
+      "refersToLegalSourceIds": ["src_adm0001"],
+      "metadata": {}
+    },
+    {
+      "id": "sec_adm0004",
+      "type": "request",
+      "title": "TALEP",
+      "body": "İndirimli öğrenci kartı başvurusunun reddine ilişkin işlemin kaldırılması ve öğrencilik durumum dikkate alınarak kartın aktif edilmesi talep olunur.",
+      "ordinal": 3,
+      "refersToClaimIds": ["clm_adm0001"],
+      "metadata": {}
+    }
+  ],
+  "riskFlags": [
+    {
+      "id": "rsk_adm0001",
+      "level": "high",
+      "category": "deadline_imminent",
+      "title": "Dava süresi tebliğ tarihine göre işler",
+      "description": "Tebliğ tarihinden itibaren dava/itiraz süresi kaçırılırsa işlem kesinleşebilir.",
+      "mitigation": "Tebligat belgesi ve son gün takvimi dosyada açıkça tutulmalıdır.",
+      "acknowledged": false,
+      "metadata": {}
+    }
+  ],
+  "missingQuestions": [
+    {
+      "id": "qst_adm0001",
+      "kind": "date",
+      "prompt": "Ret bildirimi size tam olarak hangi tarihte tebliğ edildi?",
+      "required": true,
+      "materialiseAs": "fact",
+      "resolved": false,
+      "metadata": {}
+    }
+  ],
+  "outputs": [
+    {
+      "id": "out_adm0001",
+      "workflowType": "administrative_objection",
+      "format": "docx",
+      "language": "tr",
+      "title": "İdari İtiraz Dilekçesi",
+      "status": "pending",
+      "isDraft": true,
+      "composedFromSectionIds": ["sec_adm0001", "sec_adm0002", "sec_adm0003", "sec_adm0004"],
+      "metadata": {}
+    }
+  ],
+  "tags": ["idari_itiraz", "öğrenci_kartı", "ret"],
+  "metadata": { "exampleId": "generic-administrative-objection" }
+}

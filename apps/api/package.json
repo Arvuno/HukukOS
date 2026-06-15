@@ -29,6 +29,7 @@
     "@hukukos/rag": "workspace:*",
     "@hukukos/storage": "workspace:*",
     "@hukukos/templates": "workspace:*",
+    "drizzle-orm": "^0.38.4",
     "fastify": "^5.2.0",
     "zod": "^3.24.1"
   },

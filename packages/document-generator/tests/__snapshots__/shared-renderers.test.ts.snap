@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderCitationAppendix > snapshot 1`] = `
+"KAYNAKÇA
+
+1. TBK m. 417 — https://www.mevzuat.gov.tr/mevzuat?mevzuatNo=6098
+      "İşçi, işverene ait makinaları, alet edevatı ve diğer eşya ve teslimata memur edilen malzemeyi kusuru olmaksızın korumak zorundadır.""
+`;
+
+exports[`renderVersionMetadata > snapshot 1`] = `
+"Şablon: tr-test-petition
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: Dilekçe
+Üslup: Profesyonel (avukat)
+Oluşturulma: 04.06.2026 10:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR"
+`;

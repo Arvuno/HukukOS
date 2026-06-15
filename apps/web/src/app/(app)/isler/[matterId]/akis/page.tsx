@@ -7,6 +7,8 @@ import { LoadingSkeleton, ErrorState, EmptyState } from '@/components/states';
 import { TimelineStepList } from '@/components/timeline';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Scale, Sparkles } from 'lucide-react';
 
 export default function AgentRunPage({ params }: { params: Promise<{ matterId: string }> }) {
   const { matterId } = use(params);
@@ -24,31 +26,48 @@ export default function AgentRunPage({ params }: { params: Promise<{ matterId: s
 
   const run = detail.data;
   const selectedStep = run.steps.find((s) => s.id === selected) ?? run.steps.find((s) => s.status === 'running');
+  const completedSteps = run.steps.filter((s) => s.status === 'succeeded').length;
+  const progress = run.steps.length ? (completedSteps / run.steps.length) * 100 : 0;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight">Ajan akışı</h1>
-          <p className="mt-1 font-sans text-sm text-muted-foreground">
+      <div className="surface-panel legal-grid flex flex-wrap items-end justify-between gap-4 px-5 py-5 md:px-7">
+        <div className="max-w-3xl">
+          <p className="eyebrow">Ajan çalışma kaydı</p>
+          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight">Ajan akışı</h1>
+          <p className="mt-2 font-sans text-sm text-muted-foreground">
             Ajanın adım adım ne yaptığını buradan izleyebilirsiniz.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="legal-kicker"><Sparkles className="h-3.5 w-3.5" aria-hidden /> Neden önemli açıklamaları açık</span>
+            <span className="legal-kicker"><Scale className="h-3.5 w-3.5" aria-hidden /> Avukat müdahalesi izlenebilir</span>
+          </div>
         </div>
         <Badge variant="outline" className="font-mono">{run.id}</Badge>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-        <Card>
+        <Card className="surface-panel shadow-none">
           <CardHeader>
             <CardTitle className="text-base">Adımlar</CardTitle>
             <CardDescription>Tamamlanmış, çalışan ve bekleyen adımlar.</CardDescription>
           </CardHeader>
           <CardContent>
+            <div className="mb-5 rounded-2xl border border-border/60 bg-muted/30 p-4">
+              <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
+                <span>Genel ilerleme</span>
+                <span className="font-mono">{completedSteps}/{run.steps.length}</span>
+              </div>
+              <div className="relative overflow-hidden rounded-full">
+                <Progress value={progress} className="h-2" />
+                <span className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/45 to-transparent animate-progress-sheen" />
+              </div>
+            </div>
             <TimelineStepList steps={run.steps} activeId={selectedStep?.id} onSelect={setSelected} />
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="surface-panel shadow-none">
           <CardHeader>
             <CardTitle className="text-base">Adım detayı</CardTitle>
             <CardDescription>{selectedStep?.label ?? 'Detay görüntülemek için bir adım seçin'}</CardDescription>

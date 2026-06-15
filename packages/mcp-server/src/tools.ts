@@ -113,7 +113,7 @@ export function createHukukosMcpServer(deps: McpServerDeps) {
               type: 'text',
               text: JSON.stringify(
                 builtInTemplates.map((t) => ({
-                  id: t.id,
+                  id: t.template_id,
                   title: t.title,
                   domain: t.domain,
                   description: t.description,

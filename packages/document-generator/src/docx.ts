@@ -1,6 +1,6 @@
 import { Document, Packer, Paragraph, HeadingLevel, TextRun, AlignmentType, type IRunOptions } from 'docx';
 import type { Citation } from '@hukukos/legal-dsl';
-import type { RenderResult } from '@hukukos/templates';
+import type { RenderedDocument } from '@hukukos/templates';
 
 /**
  * Generate a DOCX Buffer from a rendered template + citation set.
@@ -10,7 +10,7 @@ import type { RenderResult } from '@hukukos/templates';
  * text is mandatory; a document with zero citations is rejected.
  */
 export interface DocumentInput {
-  rendered: RenderResult;
+  rendered: RenderedDocument;
   citations: Citation[];
   /** Filename hint, e.g. "ihtarname-ayse-yilmaz". */
   filenameHint?: string;
@@ -130,13 +130,13 @@ export async function generateDocx(input: DocumentInput): Promise<DocumentOutput
 
   const doc = new Document({
     creator: 'HukukOS',
-    title: input.rendered.templateId,
+    title: input.rendered.template_id,
     description: 'Taslak hukuki belge — HukukOS tarafından üretilmiştir.',
     sections: [{ properties: {}, children }],
   });
 
   const buffer = await Packer.toBuffer(doc);
-  const filename = sanitize(`${input.filenameHint ?? input.rendered.templateId}.docx`);
+  const filename = sanitize(`${input.filenameHint ?? input.rendered.template_id}.docx`);
   return { buffer, filename };
 }
 

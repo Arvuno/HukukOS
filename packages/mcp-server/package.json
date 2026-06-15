@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run",
-    "start": "node dist/index.js",
+    "start": "node dist/cli.js",
     "clean": "rimraf .turbo dist coverage"
   },
   "dependencies": {
@@ -29,7 +29,8 @@
     "@hukukos/observability": "workspace:*",
     "@hukukos/rag": "workspace:*",
     "@hukukos/templates": "workspace:*",
-    "@modelcontextprotocol/sdk": "^1.0.4"
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
     "@hukukos/config": "workspace:*",

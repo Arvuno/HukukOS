@@ -31,7 +31,13 @@ const CreateDocumentBody = z.object({
   bodyJson: z.record(z.string(), z.unknown()).default({}),
   plainText: z.string().max(200_000).optional(),
   generatedFromSourcesJson: z
-    .array(z.object({ sourceId: z.string(), locator: z.string().optional(), quote: z.string().optional() }))
+    .array(
+      z.object({
+        sourceId: z.string(),
+        locator: z.string().optional(),
+        quote: z.string().optional(),
+      }),
+    )
     .default([]),
   generatedFromEvidenceJson: z
     .array(z.object({ evidenceId: z.string(), locator: z.string().optional() }))
@@ -95,6 +101,18 @@ export async function registerDocumentRoutes(app: FastifyInstance, c: AppContain
       if (!r.ok) throw r.error;
       const doc = await getGeneratedDocument(db as never, r.value.id);
       if (!doc) throw new ValidationError('Document was not created', { id: r.value.id });
+      c.metrics.counter('document_generation_runs_total', 1, {
+        document_type: body.documentType,
+      });
+      c.log.info(
+        {
+          requestId: req.requestContext.requestId,
+          documentId: doc.id,
+          matterId: id,
+          documentType: body.documentType,
+        },
+        'document generation recorded',
+      );
       return doc;
     },
   );
@@ -209,6 +227,15 @@ export async function registerDocumentRoutes(app: FastifyInstance, c: AppContain
       const db = requireDb(c);
       const doc = await getGeneratedDocument(db as never, id);
       if (!doc) throw new NotFoundError('GeneratedDocument', id);
+      c.log.info(
+        {
+          requestId: req.requestContext.requestId,
+          documentId: id,
+          format: body.format,
+          version: body.version ?? 1,
+        },
+        'document export queued',
+      );
       return {
         format: body.format,
         version: body.version ?? 1,

@@ -1,0 +1,16 @@
+{
+  "$comment": "Drop this in ~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%\\Claude\\claude_desktop_config.json (Windows).",
+  "mcpServers": {
+    "hukukos": {
+      "command": "npx",
+      "args": ["-y", "@hukukos/mcp-server"],
+      "env": {
+        "HUKUKOS_API_URL": "http://localhost:8132",
+        "HUKUKOS_MCP_TOKEN": "hkmcp_REPLACE_ME_WITH_A_TOKEN_FROM_POST_V1_MCP_TOKENS",
+        "HUKUKOS_MCP_RATE_PER_MIN": "120",
+        "HUKUKOS_MCP_HTTP_TIMEOUT_MS": "30000",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@
  * branch without try/catch.
  */
 
-import { and, eq } from 'drizzle-orm';
+import { and, desc, eq, lt } from 'drizzle-orm';
 import { ok, err, type Result } from '@hukukos/core';
 import { NotFoundError, ValidationError } from '@hukukos/core';
 import type { Database } from '../client';
@@ -95,6 +95,46 @@ export async function getLegalMatter(
   } catch (e) {
     return err(e instanceof Error ? e : new Error(String(e)));
   }
+}
+
+export interface ListLegalMattersInput {
+  status?: string;
+  jurisdiction?: 'TR' | 'EU' | 'INTL';
+  domain?: string;
+  limit?: number;
+  cursor?: string;
+  scope:
+    | { kind: 'all' }
+    | { kind: 'org'; organizationId: string }
+    | { kind: 'self'; userId: string };
+}
+
+export async function listLegalMatters(
+  db: Database,
+  input: ListLegalMattersInput,
+): Promise<Array<typeof legalMatters.$inferSelect>> {
+  const clauses = [];
+
+  if (input.status) clauses.push(eq(legalMatters.status, input.status as never));
+  if (input.jurisdiction) clauses.push(eq(legalMatters.jurisdiction, input.jurisdiction));
+  if (input.domain) clauses.push(eq(legalMatters.domain, input.domain as never));
+  if (input.cursor) clauses.push(lt(legalMatters.id, input.cursor));
+
+  switch (input.scope.kind) {
+    case 'org':
+      clauses.push(eq(legalMatters.organizationId, input.scope.organizationId));
+      break;
+    case 'self':
+      clauses.push(eq(legalMatters.createdBy, input.scope.userId));
+      break;
+    case 'all':
+    default:
+      break;
+  }
+
+  let query = db.select().from(legalMatters).$dynamic();
+  if (clauses.length > 0) query = query.where(and(...clauses));
+  return query.orderBy(desc(legalMatters.createdAt)).limit(input.limit ?? 20);
 }
 
 export interface UpdateLegalMatterDslInput {

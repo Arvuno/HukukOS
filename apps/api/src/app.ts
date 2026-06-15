@@ -16,12 +16,12 @@ import {
   registerAuth,
   registerAudit,
   registerErrorHandler,
+  registerObservability,
   registerRateLimit,
   type AuditService,
 } from './middleware/index.js';
 
 import { registerHealthRoutes } from './routes/health.js';
-import { registerSourceRoutes } from './routes/sources-legacy.js';
 import { registerDraftRoutes } from './routes/draft.js';
 import { registerTemplateRoutes } from './routes/templates.js';
 import { registerMatterRoutes } from './routes/matters.js';
@@ -44,7 +44,9 @@ export interface BuildAppOptions {
   skipSecurityPlugins?: boolean;
 }
 
-export async function buildApp(opts: BuildAppOptions): Promise<{ app: FastifyInstance; container: AppContainer }> {
+export async function buildApp(
+  opts: BuildAppOptions,
+): Promise<{ app: FastifyInstance; container: AppContainer }> {
   const c0 = buildContainer(opts.env);
   const c = opts.containerPatch ? opts.containerPatch(c0) : c0;
   if (opts.audit) c.audit = opts.audit;
@@ -59,7 +61,8 @@ export async function buildApp(opts: BuildAppOptions): Promise<{ app: FastifyIns
   registerAuth(app, { placeholder: true });
   registerRateLimit(app, { budgetPerMinute: 10_000, includeAnonymous: false });
   registerAudit(app, c.audit);
-  registerErrorHandler(app);
+  registerObservability(app, c);
+  registerErrorHandler(app, c);
 
   if (!opts.skipSecurityPlugins) {
     await app.register(helmet, { contentSecurityPolicy: false });
@@ -70,8 +73,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<{ app: FastifyIns
     await app.register(sensible);
   }
 
-  await registerHealthRoutes(app);
-  await registerSourceRoutes(app, c);
+  await registerHealthRoutes(app, c);
   await registerDraftRoutes(app, c);
   await registerTemplateRoutes(app);
   await registerOpenApiRoutes(app);

@@ -10,13 +10,18 @@ interface Props {
   className?: string;
 }
 
-export function EmptyState({ icon = <Inbox className="h-8 w-8" aria-hidden />, title, description, cta, className }: Props) {
+export function EmptyState({ icon = <Inbox className="h-7 w-7" aria-hidden />, title, description, cta, className }: Props) {
   return (
-    <div className={cn('flex flex-col items-center justify-center gap-3 px-6 py-12 text-center', className)}>
-      <div className="rounded-full bg-muted p-3 text-muted-foreground">{icon}</div>
-      <h3 className="font-serif text-lg font-medium">{title}</h3>
-      {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
-      {cta && <div className="mt-2">{cta}</div>}
+    <div className={cn('surface-panel flex flex-col items-center justify-center gap-4 px-6 py-14 text-center', className)}>
+      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-border/70 bg-muted/55 text-muted-foreground/70">
+        {icon}
+      </div>
+      <div className="space-y-2">
+        <p className="eyebrow">Bekleyen çalışma alanı</p>
+        <h3 className="font-serif text-xl font-medium">{title}</h3>
+      </div>
+      {description && <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{description}</p>}
+      {cta && <div className="mt-3">{cta}</div>}
     </div>
   );
 }

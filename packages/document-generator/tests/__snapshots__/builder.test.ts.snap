@@ -1,0 +1,228 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildDocument > snapshot — legal_research_memo builder output is deterministic 1`] = `
+{
+  "attachmentCount": 0,
+  "citationCount": 2,
+  "meta": {
+    "documentType": "legal_research_memo",
+    "generatedAt": "2026-06-04T10:00:00.000Z",
+    "isDraft": true,
+    "jurisdiction": "TR",
+    "safetyBanner": [
+      "Bu belge taslaktır; avukat incelemesi zorunludur.",
+    ],
+    "templateId": "tr-test-memo",
+    "title": "Hukuki Araştırma Notu",
+    "tone": "lawyer_professional",
+    "version": "1.0.0",
+  },
+  "sectionKeys": [
+    "header",
+    "authority",
+    "applicant",
+    "opposing_party",
+    "subject",
+    "explanations",
+    "legal_grounds",
+    "evidence",
+    "requests",
+    "attachments",
+    "date_signature",
+    "citations_appendix",
+    "disclaimer",
+  ],
+  "sectionNodeKinds": [
+    {
+      "key": "header",
+      "nodeKinds": [
+        "heading",
+        "paragraph",
+      ],
+    },
+    {
+      "key": "authority",
+      "nodeKinds": [],
+    },
+    {
+      "key": "applicant",
+      "nodeKinds": [
+        "kv",
+        "kv",
+        "kv",
+      ],
+    },
+    {
+      "key": "opposing_party",
+      "nodeKinds": [],
+    },
+    {
+      "key": "subject",
+      "nodeKinds": [
+        "paragraph",
+      ],
+    },
+    {
+      "key": "explanations",
+      "nodeKinds": [
+        "paragraph",
+        "paragraph",
+      ],
+    },
+    {
+      "key": "legal_grounds",
+      "nodeKinds": [
+        "paragraph",
+      ],
+    },
+    {
+      "key": "evidence",
+      "nodeKinds": [],
+    },
+    {
+      "key": "requests",
+      "nodeKinds": [
+        "list",
+      ],
+    },
+    {
+      "key": "attachments",
+      "nodeKinds": [],
+    },
+    {
+      "key": "date_signature",
+      "nodeKinds": [
+        "signature",
+      ],
+    },
+    {
+      "key": "citations_appendix",
+      "nodeKinds": [
+        "citation",
+        "citation",
+      ],
+    },
+    {
+      "key": "disclaimer",
+      "nodeKinds": [
+        "rule",
+        "paragraph",
+        "paragraph",
+      ],
+    },
+  ],
+}
+`;
+
+exports[`buildDocument > snapshot — petition builder output is deterministic 1`] = `
+{
+  "attachmentCount": 0,
+  "citationCount": 1,
+  "meta": {
+    "documentType": "petition",
+    "generatedAt": "2026-06-04T10:00:00.000Z",
+    "isDraft": true,
+    "jurisdiction": "TR",
+    "safetyBanner": [
+      "Bu belge taslaktır; avukat incelemesi zorunludur.",
+    ],
+    "templateId": "tr-test-petition",
+    "title": "Test Dilekçesi",
+    "tone": "lawyer_professional",
+    "version": "1.0.0",
+  },
+  "sectionKeys": [
+    "header",
+    "authority",
+    "applicant",
+    "opposing_party",
+    "subject",
+    "explanations",
+    "legal_grounds",
+    "evidence",
+    "requests",
+    "attachments",
+    "date_signature",
+    "citations_appendix",
+    "disclaimer",
+  ],
+  "sectionNodeKinds": [
+    {
+      "key": "header",
+      "nodeKinds": [
+        "heading",
+        "paragraph",
+      ],
+    },
+    {
+      "key": "authority",
+      "nodeKinds": [],
+    },
+    {
+      "key": "applicant",
+      "nodeKinds": [
+        "kv",
+      ],
+    },
+    {
+      "key": "opposing_party",
+      "nodeKinds": [],
+    },
+    {
+      "key": "subject",
+      "nodeKinds": [
+        "paragraph",
+      ],
+    },
+    {
+      "key": "explanations",
+      "nodeKinds": [
+        "paragraph",
+        "paragraph",
+      ],
+    },
+    {
+      "key": "legal_grounds",
+      "nodeKinds": [
+        "citation",
+      ],
+    },
+    {
+      "key": "evidence",
+      "nodeKinds": [
+        "list",
+      ],
+    },
+    {
+      "key": "requests",
+      "nodeKinds": [
+        "list",
+      ],
+    },
+    {
+      "key": "attachments",
+      "nodeKinds": [],
+    },
+    {
+      "key": "date_signature",
+      "nodeKinds": [
+        "signature",
+      ],
+    },
+    {
+      "key": "citations_appendix",
+      "nodeKinds": [
+        "citation",
+      ],
+    },
+    {
+      "key": "disclaimer",
+      "nodeKinds": [
+        "rule",
+        "paragraph",
+        "paragraph",
+      ],
+    },
+  ],
+}
+`;

@@ -116,6 +116,15 @@ export async function getGeneratedDocument(db: Database, documentId: string) {
   return row ?? null;
 }
 
+/** List the documents attached to a matter, most recent first. */
+export async function listMatterDocuments(db: Database, matterId: string) {
+  return db
+    .select()
+    .from(generatedDocuments)
+    .where(eq(generatedDocuments.matterId, matterId))
+    .orderBy(desc(generatedDocuments.updatedAt));
+}
+
 /** List the version history of a document, most recent first. */
 export async function listDocumentVersions(db: Database, documentId: string) {
   return db

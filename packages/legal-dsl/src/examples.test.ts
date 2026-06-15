@@ -13,7 +13,7 @@ import {
 const here = dirname(fileURLToPath(import.meta.url));
 const examplesDir = join(here, '..', 'examples');
 
-const exampleFiles = readdirSync(examplesDir).filter((f) => f.endsWith('.json'));
+const exampleFiles = readdirSync(examplesDir).filter((f) => f.endsWith('.json') && f !== 'demo-scenarios.json');
 
 describe('LegalMatter — example fixtures', () => {
   it('discovers at least 5 example matters', () => {

@@ -4,10 +4,10 @@ import { Button } from '@/components/ui/button';
 
 export function MarketingHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-serif text-lg font-semibold">
-          <span aria-hidden className="inline-block h-6 w-6 rounded-sm bg-primary" />
+          <span aria-hidden className="inline-block h-6 w-6 rounded-md bg-primary" />
           HukukOS
         </Link>
         <nav className="hidden items-center gap-8 font-sans text-sm text-muted-foreground md:flex">

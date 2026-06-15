@@ -25,7 +25,10 @@ const mcpTokens = structuredClone(mcpTokenFixtures);
 
 startScriptedRun();
 
-const BASE = process.env['NEXT_PUBLIC_API_URL'] ?? 'http://localhost:8132';
+const BASE =
+  globalThis.location?.origin ??
+  process.env['NEXT_PUBLIC_API_URL'] ??
+  'http://localhost:8132';
 
 export const handlers = [
   http.get(`${BASE}/health`, async () => {
@@ -35,12 +38,12 @@ export const handlers = [
 
   // ----- Matters --------------------------------------------------------
 
-  http.get(`${BASE}/v1/matters`, async () => {
+  http.get('*/v1/matters', async () => {
     await delay(200);
     return HttpResponse.json({ items: matterFixtures, nextCursor: null });
   }),
 
-  http.post(`${BASE}/v1/matters`, async ({ request }) => {
+  http.post('*/v1/matters', async ({ request }) => {
     await delay(400);
     const body = (await request.json()) as Partial<CreateLegalMatterT> & { title: string };
     const created: LegalMatterT = {
@@ -59,14 +62,14 @@ export const handlers = [
     return HttpResponse.json(created, { status: 201 });
   }),
 
-  http.get(`${BASE}/v1/matters/:id`, async ({ params }) => {
+  http.get('*/v1/matters/:id', async ({ params }) => {
     await delay(200);
     const m = matterFixtures.find((x) => x.id === params['id']);
     if (!m) return HttpResponse.json({ code: 'NOT_FOUND', message: 'Matter bulunamadı' }, { status: 404 });
     return HttpResponse.json(m);
   }),
 
-  http.patch(`${BASE}/v1/matters/:id`, async ({ params, request }) => {
+  http.patch('*/v1/matters/:id', async ({ params, request }) => {
     await delay(200);
     const idx = matterFixtures.findIndex((x) => x.id === params['id']);
     if (idx < 0) {
@@ -91,7 +94,7 @@ export const handlers = [
     return HttpResponse.json(patched);
   }),
 
-  http.post(`${BASE}/v1/matters/:id/intake`, async ({ params, request }) => {
+  http.post('*/v1/matters/:id/intake', async ({ params, request }) => {
     await delay(220);
     const idx = matterFixtures.findIndex((x) => x.id === params['id']);
     if (idx < 0) {

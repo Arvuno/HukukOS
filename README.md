@@ -1,155 +1,156 @@
 # HukukOS
 
-**A modular operating system for Turkish legal work.**
+> Turkish legal operations platform for source-grounded drafting, retrieval, workflow execution, and MCP-native agent access.
 
-HukukOS is a production-grade platform for citizens, lawyers, and external agents to run structured legal workflows. It is not a chatbot. It is a legal operating system: every output is traceable to facts, sources, templates, and reasoning steps; legal logic lives in dedicated packages, not in UI code; and external systems (LLM providers, vector stores, legal sources) are accessed through swappable adapters.
+HukukOS is a monorepo for structured legal work in Turkish. It combines a web workspace, Fastify API, background worker, MCP server, legal-domain packages, and deployment runbooks in one repository. The design goal is simple: legal workflows should be inspectable, composable, and operationally deployable.
 
-> ⚠️ **Disclaimer.** HukukOS produces **drafts**, not legal advice. Every generated document must be reviewed by a qualified lawyer before use. HukukOS does not provide legal representation.
+> Disclaimer: HukukOS produces drafts and workflow outputs, not legal advice or legal representation. Every generated artifact must be reviewed by a qualified lawyer before use.
 
----
+## What HukukOS includes
 
-## Why HukukOS
+- A Next.js web app for case work, source exploration, dashboard flows, and MCP token management
+- A Fastify API for matters, retrieval, documents, agent runs, sources, and MCP token issuance
+- A BullMQ worker for background processing
+- An MCP server that exposes HukukOS capabilities to MCP-compatible clients
+- Shared packages for legal DSL, RAG, templates, document generation, auth, database, storage, and observability
+- Runbooks for deployment, env vars, observability, backups, incident response, and MCP setup
 
-1. **Modular by design.** Web, API, and worker are deployable in isolation. Legal logic is split into 14 packages with clear contracts.
-2. **Sources are updatable.** Turkish legal sources (mevzuat.gov.tr, Yargıtay, Danıştay, Anayasa Mahkemesi, etc.) are accessed through adapters that can be replaced or extended.
-3. **MCP-first.** A first-class Model Context Protocol server exposes HukukOS tools to Claude Desktop, Claude Code, and any MCP-compatible agent.
-4. **Agent-ready.** Workflows are first-class citizens: a `user_intent` is decomposed into steps, each grounded in legal sources, and each traceable.
-5. **No unsupported claims.** Every legal citation in generated output is linked to a source. The system refuses to answer when sources are insufficient.
+## Product principles
 
----
+- Source-grounded outputs: legal claims are expected to tie back to retrieved sources
+- Modular architecture: apps are thin boundaries; domain logic lives in packages
+- Adapter-first integrations: legal sources, storage, vector search, and LLM providers are swappable
+- Workflow visibility: agent and retrieval behavior is intended to be observable and auditable
+- MCP-native extensibility: the product is designed to be usable by external agent runtimes
 
-## Repository Layout
+## Monorepo layout
 
-```
+```text
 hukukos/
 ├── apps/
-│   ├── api/              Fastify HTTP API (port 8132)
-│   ├── web/              Vite + React web app (port 3145)
-│   └── worker/           BullMQ background jobs
+│   ├── api/                  Fastify HTTP API
+│   ├── web/                  Next.js 15 web app
+│   └── worker/               BullMQ worker
 ├── packages/
-│   ├── core/             Domain types, Result, errors
-│   ├── legal-dsl/        Legal DSL types (Statute, Article, Case)
-│   ├── legal-sources/    Adapters for Turkish legal sources
-│   ├── rag/              Retrieval-Augmented Generation pipeline
-│   ├── mcp-server/       Model Context Protocol server
-│   ├── agent-engine/     LLM-powered agent workflows
-│   ├── document-generator/  DOCX/PDF document generation
-│   ├── templates/        Legal document templates
-│   ├── ui/               React component library
-│   ├── config/           Shared TS / ESLint configs
-│   ├── database/         Drizzle ORM + PostgreSQL
-│   ├── auth/             JWT issue/verify, RBAC
-│   ├── observability/    Pino logger, metrics
-│   └── test-utils/       Vitest helpers
-├── docs/                 Architecture and decision records
-├── docker-compose.yml    Local PostgreSQL / Redis / Meilisearch
-└── turbo.json            Turborepo task pipeline
+│   ├── agent-engine/         Agent workflows and runtime
+│   ├── auth/                 JWT helpers and RBAC
+│   ├── config/               Shared TypeScript and ESLint config
+│   ├── core/                 Shared result/error primitives
+│   ├── database/             Drizzle schema, migrations, repositories
+│   ├── document-generator/   DOCX/PDF/HTML/Text generation
+│   ├── legal-dsl/            Legal domain models and examples
+│   ├── legal-sources/        Source adapters and sync model
+│   ├── mcp-server/           Model Context Protocol server
+│   ├── observability/        Logging, metrics, error tracking hooks
+│   ├── rag/                  Retrieval and ranking pipeline
+│   ├── storage/              Evidence/document storage abstractions
+│   ├── templates/            Legal document templates
+│   ├── test-utils/           Shared test helpers
+│   └── ui/                   Shared React UI components
+├── docs/
+│   ├── architecture/         Architecture notes
+│   ├── runbooks/             Ops and deployment docs
+│   └── final-audit/          Final readiness audit reports
+├── docker-compose.prod.example.yml
+├── pnpm-workspace.yaml
+└── turbo.json
 ```
 
----
-
-## Quick Start
+## Local development
 
 ### Prerequisites
 
-- Node.js >= 20
+- Node.js 20+
 - pnpm 11+
-- Docker (for local PostgreSQL, Redis, Meilisearch)
+- Docker Engine with Compose
 
 ### Bootstrap
 
 ```bash
-# 1. Install dependencies
 pnpm install
 
-# 2. Copy env templates
 cp .env.example .env
 cp apps/api/.env.example apps/api/.env
-cp apps/worker/.env.example apps/worker/.env
 cp apps/web/.env.example apps/web/.env
+cp apps/worker/.env.example apps/worker/.env
+cp packages/mcp-server/.env.example packages/mcp-server/.env
 
-# 3. Start local infrastructure
 pnpm docker:up
-
-# 4. Run database migrations
-pnpm --filter @hukukos/database migrate
-
-# 5. Start all apps
 pnpm dev
 ```
 
-Open:
-- Web: http://localhost:3145
-- API: http://localhost:8132
-- API health: http://localhost:8132/health
+### Default local ports
 
-### Common commands
+- Web: `http://localhost:8131`
+- API: `http://localhost:8132`
+- MCP dev HTTP: `http://localhost:8133`
+- Worker health: `http://localhost:8134/health`
+- MCP health: `http://localhost:8135/health`
+
+### Useful commands
 
 ```bash
-pnpm dev          # Run all apps in dev mode
-pnpm build        # Build all packages and apps
-pnpm typecheck    # Run TypeScript checks across the monorepo
-pnpm lint         # Lint all packages
-pnpm test         # Run unit tests
-pnpm format       # Format with Prettier
-pnpm docker:up    # Start local infrastructure
-pnpm docker:down  # Stop local infrastructure
+pnpm dev
+pnpm build
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm format
+pnpm docker:up
+pnpm docker:down
+pnpm docker:logs
 ```
 
----
+## Deployment and operations
 
-## Architecture
+Production deployment assets are already in the repo:
 
-See [`docs/architecture/overview.md`](./docs/architecture/overview.md) for the full architecture overview.
+- `apps/api/Dockerfile`
+- `apps/web/Dockerfile`
+- `apps/worker/Dockerfile`
+- `packages/mcp-server/Dockerfile`
+- `docker-compose.prod.example.yml`
 
-See [`docs/decisions/0001-monorepo-architecture.md`](./docs/decisions/0001-monorepo-architecture.md) for the monorepo decision record.
+Start with these runbooks:
 
-### Layering
+- [`docs/runbooks/deployment.md`](./docs/runbooks/deployment.md)
+- [`docs/runbooks/env-vars.md`](./docs/runbooks/env-vars.md)
+- [`docs/runbooks/observability.md`](./docs/runbooks/observability.md)
+- [`docs/runbooks/backup-restore.md`](./docs/runbooks/backup-restore.md)
+- [`docs/runbooks/incident-response.md`](./docs/runbooks/incident-response.md)
+- [`docs/runbooks/mcp-setup.md`](./docs/runbooks/mcp-setup.md)
 
-```
-┌────────────────────────────────────────────────────┐
-│  apps/web          Thin React client                │
-│  apps/api          HTTP boundary (Fastify)          │
-│  apps/worker       Background jobs (BullMQ)         │
-├────────────────────────────────────────────────────┤
-│  packages/mcp-server   MCP tool surface             │
-│  packages/agent-engine Agent workflow loop          │
-├────────────────────────────────────────────────────┤
-│  packages/rag              RAG pipeline             │
-│  packages/document-generator  DOCX/PDF              │
-│  packages/legal-sources    Source adapters          │
-│  packages/templates        Legal templates          │
-│  packages/legal-dsl        Domain types             │
-├────────────────────────────────────────────────────┤
-│  packages/auth            JWT + RBAC                │
-│  packages/database        Drizzle + PostgreSQL      │
-│  packages/observability   Logger, metrics          │
-│  packages/core            Shared domain primitives │
-├────────────────────────────────────────────────────┤
-│  packages/ui              React components          │
-│  packages/config          Shared TS/ESLint configs  │
-│  packages/test-utils      Test helpers              │
-└────────────────────────────────────────────────────┘
-```
+## Architecture references
 
-**Rules:**
+- [`docs/architecture/overview.md`](./docs/architecture/overview.md)
+- [`docs/architecture/agent-engine.md`](./docs/architecture/agent-engine.md)
+- [`docs/architecture/legal-dsl.md`](./docs/architecture/legal-dsl.md)
+- [`docs/architecture/rag.md`](./docs/architecture/rag.md)
+- [`docs/architecture/database.md`](./docs/architecture/database.md)
+- [`docs/architecture/mcp.md`](./docs/architecture/mcp.md)
+- [`docs/decisions/0001-monorepo-architecture.md`](./docs/decisions/0001-monorepo-architecture.md)
 
-- Apps depend on packages. Packages never depend on apps.
-- Domain packages (`core`, `legal-dsl`, `legal-sources`, `rag`, `agent-engine`, `document-generator`, `templates`, `mcp-server`) do not depend on infrastructure packages unless explicitly needed.
-- All external systems (LLM, vector store, legal sources) are accessed through adapters in `packages/*/src/adapters/`.
-- Legal logic never lives in `apps/web`. The web app is a presentation layer.
+## Readiness snapshot
 
----
+The repository now includes:
 
-## Safety Boundaries
+- health checks for `web`, `api`, `worker`, and `mcp-server`
+- metrics and structured logging foundations
+- request IDs
+- deployment and incident runbooks
+- a final audit under [`docs/final-audit`](./docs/final-audit)
 
-- **Drafts, not advice.** Every generated document is marked as a draft.
-- **Source-grounded.** Legal claims in outputs are linked to retrieved sources. The agent engine refuses to answer when retrieval returns nothing.
-- **No unverified citations.** A citation that cannot be linked to a retrieved source is dropped.
-- **No legal representation.** HukukOS does not replace a lawyer; it augments one.
+If you need the current readiness position before deployment, read:
 
----
+- [`docs/final-audit/00_EXECUTIVE_SUMMARY.md`](./docs/final-audit/00_EXECUTIVE_SUMMARY.md)
+- [`docs/final-audit/13_GO_NO_GO_DECISION.md`](./docs/final-audit/13_GO_NO_GO_DECISION.md)
+
+## Safety boundary
+
+- HukukOS should be treated as a drafting and workflow system, not a legal decision-maker.
+- Generated content must be lawyer-reviewed before filing, dispatch, or client use.
+- Unsupported or weakly grounded outputs should not be presented as verified legal conclusions.
 
 ## License
 
-UNLICENSED — proprietary. See license terms with the project owner.
+`UNLICENSED`. Proprietary repository unless the project owner states otherwise.

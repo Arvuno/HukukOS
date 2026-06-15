@@ -36,27 +36,34 @@ const audiences: Audience[] = [
 
 export function AudienceSection() {
   return (
-    <section id="vatandaslar" className="container py-16">
-      <h2 className="font-serif text-3xl font-semibold tracking-tight">İki farklı kullanıcı, tek temel.</h2>
+    <section id="vatandaslar" className="container py-20">
+      <p className="eyebrow">Kullanım bağlamları</p>
+      <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight md:text-4xl">
+        İki farklı kullanıcı, tek temel.
+      </h2>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Modu değiştirdiğinizde HukukOS sizinle konuşma biçimini değiştirir; altyapı aynı kalır.
       </p>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
         {audiences.map((a) => (
-          <Card key={a.id} id={a.id === 'avukatlar' ? 'avukatlar' : undefined}>
+          <Card key={a.id} id={a.id === 'avukatlar' ? 'avukatlar' : undefined} className="surface-panel transition-colors hover:border-primary/20">
             <CardHeader>
-              <div className="flex items-center gap-2 text-primary">
-                {a.icon}
-                <CardTitle>{a.title}</CardTitle>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/8 text-primary">
+                  {a.icon}
+                </div>
+                <div>
+                  <CardTitle>{a.title}</CardTitle>
+                  <CardDescription className="mt-0.5">{a.for}</CardDescription>
+                </div>
               </div>
-              <CardDescription>{a.for}</CardDescription>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2 font-sans text-sm">
+              <ul className="space-y-3 font-sans text-sm">
                 {a.bullets.map((b, i) => (
-                  <li key={i} className="flex gap-2">
-                    <span aria-hidden className="mt-1 h-1.5 w-1.5 rounded-full bg-primary" />
-                    <span>{b}</span>
+                  <li key={i} className="flex gap-3">
+                    <span aria-hidden className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary/60" />
+                    <span className="leading-relaxed">{b}</span>
                   </li>
                 ))}
               </ul>

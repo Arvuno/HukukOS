@@ -12,19 +12,33 @@ const features = [
 
 export function FeatureGrid() {
   return (
-    <section id="ozellikler" className="container py-16">
-      <h2 className="font-serif text-3xl font-semibold tracking-tight">Altyapının temel taşları.</h2>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((f) => (
-          <Card key={f.title}>
+    <section id="ozellikler" className="container py-20">
+      <div className="max-w-2xl">
+        <p className="eyebrow">Çalışma yüzeyi ilkeleri</p>
+        <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight md:text-4xl">
+          Altyapının temel taşları.
+        </h2>
+        <p className="mt-3 text-muted-foreground">
+          HukukOS, kaynak doğrulama ve taslak üretimi için tasarlanmış modüler bir altyapıdır.
+        </p>
+      </div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((f, i) => (
+          <Card
+            key={f.title}
+            className="surface-panel group relative overflow-hidden p-1 shadow-none transition-colors hover:border-primary/20 hover:bg-primary/[0.02]"
+            style={{ animationDelay: `${i * 60}ms` }}
+          >
             <CardHeader>
-              <div className="flex items-center gap-2 text-primary">
-                <f.icon className="h-5 w-5" aria-hidden />
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary/8 text-primary transition-colors group-hover:bg-primary/12">
+                  <f.icon className="h-[18px] w-[18px]" aria-hidden />
+                </div>
                 <CardTitle className="text-base">{f.title}</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <CardDescription className="text-foreground/80">{f.desc}</CardDescription>
+              <CardDescription className="text-sm leading-relaxed text-foreground/70">{f.desc}</CardDescription>
             </CardContent>
           </Card>
         ))}

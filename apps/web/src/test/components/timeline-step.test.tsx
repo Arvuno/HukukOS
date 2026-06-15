@@ -31,7 +31,26 @@ describe('TimelineStep', () => {
   it('invokes onClick when clicked', () => {
     const onClick = vi.fn();
     render(<TimelineStep step={baseStep} onClick={onClick} />);
-    fireEvent.click(screen.getByTestId('timeline-step-s1'));
+    const el = screen.getByTestId('timeline-step-s1');
+    fireEvent.click(el.querySelector('button')!);
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the canonical stage label and why-this-matters explanation when expanded', () => {
+    const step: AgentStepT = {
+      ...baseStep,
+      id: 's2',
+      kind: 'intake',
+      label: 'Bilgi alma',
+      status: 'running',
+    };
+
+    render(<TimelineStep step={step} />);
+    const el = screen.getByTestId('timeline-step-s2');
+    fireEvent.click(el.querySelector('button')!);
+
+    expect(screen.getByText('Sorununuzu anlama')).toBeInTheDocument();
+    expect(screen.getByText(/Neden önemli:/)).toBeInTheDocument();
+    expect(screen.getByText(/olay örgüsündeki hukuki açıdan ilgili unsurlar/i)).toBeInTheDocument();
   });
 });

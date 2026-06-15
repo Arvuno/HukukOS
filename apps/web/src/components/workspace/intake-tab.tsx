@@ -17,7 +17,8 @@ import { extractClassification, extractEvidenceChecklist } from '@/lib/agent/ext
 import { useMode } from '@/lib/mode';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Sparkles, Loader2, CheckCircle2, XCircle } from 'lucide-react';
+import { Sparkles, Loader2 } from 'lucide-react';
+import { TimelineStepList } from '@/components/timeline';
 import { cn } from '@/lib/utils';
 
 interface IntakeTabProps {
@@ -105,16 +106,7 @@ export function IntakeTab({ matterId }: IntakeTabProps) {
             </div>
             <Progress value={progress} aria-label="İlerleme" />
             {active.steps.length > 0 && (
-              <ul className="space-y-1 font-sans text-xs">
-                {active.steps.map((s) => (
-                  <li key={s.id} className="flex items-center gap-2">
-                    {s.status === 'succeeded' && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden />}
-                    {s.status === 'failed' && <XCircle className="h-3.5 w-3.5 text-destructive" aria-hidden />}
-                    {s.status === 'running' && <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden />}
-                    <span className="text-muted-foreground">{s.label}</span>
-                  </li>
-                ))}
-              </ul>
+              <TimelineStepList steps={active.steps} vertical />
             )}
           </CardContent>
         </Card>

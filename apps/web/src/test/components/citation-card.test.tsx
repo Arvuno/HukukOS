@@ -42,4 +42,27 @@ describe('CitationCard', () => {
     const el = screen.getByTestId('citation-c1');
     expect(el).toHaveAttribute('data-active', 'true');
   });
+
+  it('infers precedent, evidence, and template source badges from the citation reference', () => {
+    const { rerender } = render(
+      <CitationCard
+        citation={{ ...baseCitation, id: 'c2', reference: 'Yargıtay 9. HD 2024/1234 E.' }}
+      />,
+    );
+    expect(screen.getByText('İçtihat')).toBeInTheDocument();
+
+    rerender(
+      <CitationCard
+        citation={{ ...baseCitation, id: 'c3', reference: 'Delil eki - ihtarname fotokopisi' }}
+      />,
+    );
+    expect(screen.getByText('Kullanıcı delili')).toBeInTheDocument();
+
+    rerender(
+      <CitationCard
+        citation={{ ...baseCitation, id: 'c4', reference: 'Şablon kuralı - genel yetki metni' }}
+      />,
+    );
+    expect(screen.getByText('Şablon kuralı')).toBeInTheDocument();
+  });
 });

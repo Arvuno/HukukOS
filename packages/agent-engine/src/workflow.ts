@@ -155,7 +155,7 @@ export class WorkflowRegistry {
  */
 export function substituteTemplate(template: string, context: Record<string, unknown>): string {
   return template.replace(/\{\{\s*([\w.[\]]+)\s*\}\}/g, (_match, path: string) => {
-    const segments = path.split('.').flatMap((s) => s.split(/[\[\]]+/).filter(Boolean));
+    const segments = path.split('.').flatMap((s) => s.split(/[[\]]+/).filter(Boolean));
     let cur: unknown = context;
     for (const seg of segments) {
       if (cur === null || cur === undefined) return '';

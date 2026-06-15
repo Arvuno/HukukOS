@@ -1,7 +1,13 @@
 import type { Env } from './config.js';
 import type { LlmProvider } from '@hukukos/agent-engine';
 import { StubLlmProvider } from '@hukukos/agent-engine';
-import { createLogger } from '@hukukos/observability';
+import {
+  createLogger,
+  createMetrics,
+  createErrorTracker,
+  type MetricsRegistry,
+  type ErrorTracker,
+} from '@hukukos/observability';
 import { SourceRegistry, FixtureAdapter } from '@hukukos/legal-sources';
 import { HashEmbeddingProvider, InMemoryVectorStore, HybridRetriever } from '@hukukos/rag';
 import { createTokenService, type TokenService } from '@hukukos/auth';
@@ -19,11 +25,14 @@ import {
   type WorkflowRegistry,
   type AgentRunStore,
 } from '@hukukos/agent-engine';
+import type { AuditService } from './middleware/index.js';
 import { PrecedentRunService } from './services/precedent-runs.js';
 
 export interface AppContainer {
   env: Env;
   log: ReturnType<typeof createLogger>;
+  metrics: MetricsRegistry;
+  errorTracker: ErrorTracker;
   sources: SourceRegistry;
   retriever: HybridRetriever;
   llm: LlmProvider;
@@ -35,10 +44,23 @@ export interface AppContainer {
   engineRegistry: WorkflowRegistry | null;
   engineStore: AgentRunStore | null;
   precedentRuns: PrecedentRunService | null;
+  audit: AuditService;
 }
 
 export function buildContainer(env: Env): AppContainer {
   const log = createLogger({ service: env.SERVICE_NAME, level: env.LOG_LEVEL });
+  const metrics = createMetrics({ service: env.SERVICE_NAME });
+  const errorTracker = createErrorTracker({
+    adapter: env.ERROR_TRACKING_ADAPTER,
+    dsn: env.ERROR_TRACKING_DSN,
+    service: env.SERVICE_NAME,
+    log,
+  });
+  const audit: AuditService = {
+    async record() {
+      return undefined;
+    },
+  };
 
   const sources = new SourceRegistry();
   // Register a minimal fixture source so the API is usable out of the box.
@@ -151,6 +173,8 @@ export function buildContainer(env: Env): AppContainer {
   return {
     env,
     log,
+    metrics,
+    errorTracker,
     sources,
     retriever,
     llm,
@@ -162,5 +186,6 @@ export function buildContainer(env: Env): AppContainer {
     engineRegistry,
     engineStore,
     precedentRuns,
+    audit,
   };
 }

@@ -11,14 +11,17 @@ interface Props {
 
 export function ErrorState({ code, message, onRetry, className }: Props) {
   return (
-    <div role="alert" className={cn('flex flex-col items-center gap-3 px-6 py-12 text-center', className)}>
-      <div className="rounded-full bg-destructive/10 p-3 text-destructive">
-        <AlertCircle className="h-8 w-8" aria-hidden />
+    <div role="alert" className={cn('surface-panel flex flex-col items-center gap-4 px-6 py-14 text-center', className)}>
+      <div className="flex h-14 w-14 items-center justify-center rounded-full border border-destructive/20 bg-destructive/8 text-destructive">
+        <AlertCircle className="h-7 w-7" aria-hidden />
       </div>
-      {code && <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">{code}</p>}
-      <p className="max-w-md text-sm text-foreground">{message}</p>
+      <div className="space-y-2">
+        <p className="eyebrow text-destructive/70">İşlem tamamlanamadı</p>
+        {code && <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted-foreground">{code}</p>}
+      </div>
+      <p className="max-w-md text-sm leading-relaxed text-foreground">{message}</p>
       {onRetry && (
-        <Button variant="secondary" size="sm" onClick={onRetry}>
+        <Button variant="secondary" size="sm" onClick={onRetry} className="mt-1">
           Tekrar dene
         </Button>
       )}

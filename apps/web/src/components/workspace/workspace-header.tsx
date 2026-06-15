@@ -20,7 +20,7 @@ export function WorkspaceHeader({ matterId }: { matterId: string }) {
   }
 
   return (
-    <div className="flex h-auto items-center gap-3 border-b border-border bg-background px-4 py-3">
+    <div className="legal-grid flex h-auto items-center gap-3 border-b border-border/70 bg-background/90 px-4 py-4 md:px-6">
       <div className="min-w-0 flex-1">
         <LegalMatterHeader matter={matter.data as unknown as LegalMatterT} />
       </div>

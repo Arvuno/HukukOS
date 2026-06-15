@@ -48,7 +48,7 @@ export class AgentEventEmitter {
 
   /** Return an async iterator that yields events until the run is finished. */
   events(): AsyncIterable<AgentEngineEvent> {
-    const self = this;
+    const subscribe = this.subscribe.bind(this);
     return {
       [Symbol.asyncIterator](): AsyncIterator<AgentEngineEvent> {
         const iter = (async function* () {
@@ -56,7 +56,7 @@ export class AgentEventEmitter {
           let resolveNext: (() => void) | null = null;
           let done = false;
 
-          const unsubscribe = self.subscribe((e) => {
+          const unsubscribe = subscribe((e) => {
             queue.push(e);
             const r = resolveNext;
             resolveNext = null;
@@ -94,7 +94,6 @@ export class AgentEventEmitter {
         h(event);
       } catch (err) {
         // A bad subscriber must not break the engine. Log and continue.
-        // eslint-disable-next-line no-console
         console.error('[AgentEventEmitter] subscriber threw', err);
       }
     }

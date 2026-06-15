@@ -1,6 +1,10 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, it, expect } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
 import { Button } from './Button.js';
+
+afterEach(() => {
+  cleanup();
+});
 
 describe('Button', () => {
   it('renders its children', () => {

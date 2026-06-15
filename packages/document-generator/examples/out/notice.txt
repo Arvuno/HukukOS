@@ -1,0 +1,95 @@
+==============================================================================
+                       TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+             Bu belge HukukOS tarafından üretilmiş bir taslaktır.
+            Kullanmadan önce bir avukat tarafından incelenmelidir.
+==============================================================================
+
+Şablon: tr-example-notice
+Sürüm: 1.0.0
+Yargı Birimi: TR
+Belge Türü: İhtarname
+Üslup: Profesyonel (avukat)
+Oluşturulma: 04.06.2026 10:00
+Durum: TASLAK — HUKUKİ TAVSİYE DEĞİLDİR
+
+------------------------------------------------------------------------------
+
+BAŞLIK
+======
+
+T.C.
+----
+Örnek İhtarname (İhtarname)
+
+
+HITAP / YETKİLİ MAKAM
+=====================
+  —
+
+BAŞVURAN
+========
+  Davacı              : Ali Kaya
+
+KARŞI TARAF
+===========
+  —
+
+KONU
+====
+Ödemenin yapılması ihtarı
+
+
+OLAYLAR ve AÇIKLAMALAR
+======================
+• Borçlu, vadesi geçmiş borcunu ödememiştir.
+
+
+HUKUKİ DAYANAKLAR
+=================
+[KAYNAK EKSİK — hukuki dayanak için en az bir kaynak gereklidir]
+
+
+DELİLLER
+========
+  1. Henüz delil eklenmedi.
+
+
+TALEPLER
+========
+  • Yukarıda belirtilen nedenlerle gereğini saygılarımla arz ederim.
+
+
+EKLER
+=====
+  —
+
+TARİH ve İMZA
+=============
+
+  Ali Kaya
+  İmza: ______________________
+  Tarih: 04.06.2026
+
+
+KAYNAKÇA
+========
+  —
+
+YASAL UYARI
+===========
+------------------------------------------------------------------------------
+Bu belge taslaktır; avukat incelemesi zorunludur.
+
+Bu belge HukukOS tarafından üretilmiş bir taslaktır. Hukuki tavsiye niteliği
+taşımaz; kullanmadan önce bir avukat tarafından incelenmelidir.
+
+
+------------------------------------------------------------------------------
+KAYNAKÇA
+========
+  (Bu belgede kaynak gösterilmemiştir.)
+
+------------------------------------------------------------------------------
+Bu çıktı HukukOS document-generator tarafından üretilmiştir.
+Taslak niteliğindedir; hukuki tavsiye yerine geçmez.
+==============================================================================
